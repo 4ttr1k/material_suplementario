@@ -1,10 +1,14 @@
-VALIDACIÓN FINAL DE LA APLICACIÓN JAVA
+VALIDACION DE LA APLICACION Y DEL MATERIAL SUPLEMENTARIO
 
-- Se compararon conjuntos completos de nodos y aristas contra los ocho grafos de referencia: coincidencia exacta en los ocho proyectos.
-- Se reemplazó la búsqueda de ciclos O(V(V+E)) por Tarjan O(V+E), ejecutado mediante DFS.
-- Se compara el conjunto de módulos cíclicos obtenido por Tarjan con la diagonal de la clausura de Warshall.
-- Se corrigió la lectura de CSV entrecomillado y se probó el round-trip de aristas con comas y comillas.
-- La aplicación realiza 10 calentamientos y 30 ejecuciones medidas; informa medianas.
-- La memoria n*n es solo el payload teórico de la matriz. BenchmarkRunner mide bytes asignados durante Warshall con ThreadMXBean, no el pico de memoria JVM/RSS.
+- Los conjuntos de nodos y aristas de los ocho grafos Java coinciden con los grafos de referencia: 1,504 modulos y 5,117 aristas en total.
+- DFS identifica aristas de retorno y Tarjan identifica componentes fuertemente conexas.
+- La diagonal de la clausura de Warshall se contrasta con el conjunto de modulos ciclicos obtenido mediante Tarjan.
+- Se probo la lectura y exportacion de grafos CSV.
+- El protocolo del benchmark Java utiliza 10 calentamientos y 30 ejecuciones medidas, y reporta medianas.
+- El payload n*n de la matriz es una estimacion teorica; los bytes asignados durante Warshall no representan el pico de memoria JVM ni RSS.
+- El manuscrito describe el benchmark Java como ejecutado en Windows con JDK 24. El modelo exacto de CPU, la compilacion de Windows y la memoria disponible no quedaron registrados en la salida del benchmark.
+- El benchmark separado de Madge y dependency-cruiser se describe con Node.js v22.23.5 en Windows x64, cinco repeticiones por repositorio y medianas. Incluye el inicio de Node.js y no es directamente comparable con el benchmark Java.
+- La auditoria AST integrada utiliza TypeScript 5.9.3. La concordancia AST-Java representa acuerdo entre extractores bajo un alcance alineado, no exactitud absoluta.
 
-IMPORTANTE: los tiempos incluidos en el informe de auditoría se obtuvieron en Linux x86_64 con OpenJDK 21 y AMD EPYC 9V74. Para publicar tiempos como resultados del experimento, ejecutar BenchmarkRunner en el equipo experimental y registrar su entorno.
+NOTA
+Este archivo resume el protocolo descrito en el manuscrito. No sustituye los CSV crudos, registros de ejecucion ni identificacion de commits de los ocho repositorios fuente.

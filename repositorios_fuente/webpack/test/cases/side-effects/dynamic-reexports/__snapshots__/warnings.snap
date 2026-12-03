@@ -1,0 +1,7 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`warnings 1`] = `
+Array [
+  "export 'default' (imported as 'Default1') was not found in './direct-export' (possible exports unknown)",
+]
+`;

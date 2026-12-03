@@ -1,0 +1,9 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`warnings 1`] = `
+Array [
+  "System.register is not supported by webpack.",
+  "System.get is not supported by webpack.",
+  "System.set is not supported by webpack.",
+]
+`;

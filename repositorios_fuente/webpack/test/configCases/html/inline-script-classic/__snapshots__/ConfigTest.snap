@@ -1,0 +1,36 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ConfigTestCases html inline-script-classic exported tests should emit IIFE-wrapped chunks for inline <script type=module> too (no output.module) 1`] = `
+"/******/ (() => { // webpackBootstrap
+/******/ 	\\"use strict\\";
+/*!****************************************************************************************************************************************************************************!*\\\\
+  !*** data:text/javascript;base64,CmNvbnN0IGFyciA9IFsxLCAyLCAzXTsKY29uc3Qgc3VtID0gYXJyLnJlZHVjZSgoYSwgYikgPT4gYSArIGIsIDApOwp3aW5kb3cuX19pbmxpbmVNb2R1bGVTdW0gPSBzdW07Cg== ***!
+  \\\\****************************************************************************************************************************************************************************/
+
+const arr = [1, 2, 3];
+const sum = arr.reduce((a, b) => a + b, 0);
+window.__inlineModuleSum = sum;
+
+/******/ })()
+;"
+`;
+
+exports[`ConfigTestCases html inline-script-classic exported tests should rewrite inline <script> tags and drop \`type=module\` when output.module is off 1`] = `
+"<!DOCTYPE html>
+<html>
+<head>
+<title>Inline Script Classic Test</title>
+<script src=\\"page.js\\"></script>
+<script src=\\"page1.js\\"></script>
+<!-- Non-JS type stays untouched -->
+<script type=\\"application/ld+json\\">
+{\\"@context\\": \\"https://schema.org\\"}
+</script>
+</head>
+<body>
+<p>Hi</p>
+<script src=\\"page2.js\\" type=\\"text/javascript\\"></script>
+</body>
+</html>
+"
+`;

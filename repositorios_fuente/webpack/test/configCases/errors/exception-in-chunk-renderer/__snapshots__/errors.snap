@@ -1,0 +1,9 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`errors 1`] = `
+Array [
+  "Generating the runtime module webpack/runtime/compat (CompatRuntimeModule) for hashing failed: Test exception",
+  "Generating the runtime module webpack/runtime/compat (CompatRuntimeModule) for hashing failed: Test exception",
+  "Test exception",
+]
+`;

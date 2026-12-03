@@ -1,0 +1,8 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`warnings 1`] = `
+Array [
+  "configuration
+The value 'hashed' for option 'optimization.moduleIds' is deprecated. Use 'deterministic' instead.",
+]
+`;

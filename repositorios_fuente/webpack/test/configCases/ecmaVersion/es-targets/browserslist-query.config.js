@@ -1,0 +1,57 @@
+"use strict";
+
+/** @type {import("../../../../").Configuration} */
+module.exports = {
+	target: "browserslist: ie 9",
+	plugins: [
+		(compiler) => {
+			compiler.hooks.compilation.tap("Test", (compilation) => {
+				expect(compilation.outputOptions.environment).toMatchInlineSnapshot(`
+			Object {
+			  "arrowFunction": false,
+			  "asyncFunction": false,
+			  "bigIntLiteral": false,
+			  "const": false,
+			  "deferImport": false,
+			  "destructuring": false,
+			  "document": true,
+			  "dynamicImport": false,
+			  "dynamicImportInWorker": false,
+			  "forOf": false,
+			  "generator": false,
+			  "globalThis": false,
+			  "hasOwn": false,
+			  "importMetaDirnameAndFilename": false,
+			  "let": false,
+			  "logicalAssignment": false,
+			  "methodShorthand": false,
+			  "module": false,
+			  "modulePreload": false,
+			  "nodeBuiltinModuleGetter": false,
+			  "nodePrefixForCoreModules": false,
+			  "optionalChaining": false,
+			  "sourceImport": false,
+			  "spread": false,
+			  "symbol": false,
+			  "templateLiteral": false,
+			  "topLevelAwait": false,
+			}
+		`);
+				expect(compilation.options.externalsPresets).toMatchInlineSnapshot(`
+			Object {
+			  "bun": false,
+			  "deno": false,
+			  "electron": false,
+			  "electronMain": false,
+			  "electronPreload": false,
+			  "electronRenderer": false,
+			  "node": false,
+			  "nodeModules": false,
+			  "nwjs": false,
+			  "web": true,
+			}
+		`);
+			});
+		}
+	]
+};

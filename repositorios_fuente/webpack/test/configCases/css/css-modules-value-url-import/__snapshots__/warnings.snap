@@ -1,0 +1,8 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`warnings 1`] = `
+Array [
+  "'@value' identifier 'externalImport' was imported from another module and cannot be used as the URL of '@import' — only locally defined values are supported here",
+  "'@value' identifier 'externalBg' was imported from another module and cannot be used inside 'url()' — only locally defined values are supported here",
+]
+`;

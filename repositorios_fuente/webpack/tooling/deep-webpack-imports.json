@@ -1,0 +1,477 @@
+{
+  "sampledAt": "2026-10-27",
+  "perKeyword": 200,
+  "removed": {
+    "lib/AsyncDependenciesBlock": "Only hard-source-webpack-plugin imports it, and that is webpack 4 only — it also imports lib/DependenciesBlockVariable and lib/JavascriptGenerator, both removed in webpack 5.",
+    "lib/ChunkGroup": "No package the scan reaches imports it; it moved out of `lib/` root with nothing to re-export to.",
+    "lib/ConcatenationScope": "No package the scan reaches imports it; it moved out of `lib/` root with nothing to re-export to.",
+    "lib/DefinePlugin": "No package the scan reaches imports it; it moved out of `lib/` root with nothing to re-export to.",
+    "lib/DependenciesBlock": "No package the scan reaches imports it; it moved out of `lib/` root with nothing to re-export to.",
+    "lib/DependenciesBlockVariable": "Removed in webpack 5 with block variables.",
+    "lib/DotenvPlugin": "No package the scan reaches imports it; it moved out of `lib/` root with nothing to re-export to.",
+    "lib/EnvironmentPlugin": "No package the scan reaches imports it; it moved out of `lib/` root with nothing to re-export to.",
+    "lib/ExternalModule": "Only @beisen/webpack-compile-plugin imports it, and that is webpack 1 only — it imports lib/OriginalSource and lib/RawSource, which webpack 2 removed.",
+    "lib/FunctionModulePlugin": "Removed in webpack 5.",
+    "lib/Generator": "Only hard-source-webpack-plugin imports it, and that is webpack 4 only — it also imports lib/DependenciesBlockVariable and lib/JavascriptGenerator, both removed in webpack 5.",
+    "lib/JavascriptGenerator": "@sector-labs/lingui-loader probes for it to detect webpack 4, so a re-export would send it down the wrong branch; its other importer, hard-source-webpack-plugin, is webpack 4 only.",
+    "lib/JsonGenerator": "Only hard-source-webpack-plugin imports it, and that is webpack 4 only.",
+    "lib/JsonParser": "Only hard-source-webpack-plugin imports it, and that is webpack 4 only.",
+    "lib/LazyBarrel": "No package the scan reaches imports it; it moved out of `lib/` root with nothing to re-export to.",
+    "lib/LoaderTargetPlugin": "Only miniprogram-webpack-plugin imports it, and that package also imports lib/FunctionModulePlugin and lib/MultiEntryPlugin, both removed in webpack 5.",
+    "lib/Module": "Only hard-source-webpack-plugin imports it, and that is webpack 4 only — it also imports lib/DependenciesBlockVariable and lib/JavascriptGenerator, both removed in webpack 5.",
+    "lib/ModuleDependencyWarning": "Moved to lib/errors/ before this record; kept unresolved deliberately.",
+    "lib/ModuleError": "Only hard-source-webpack-plugin imports it, and that is webpack 4 only.",
+    "lib/ModuleInfoHeaderPlugin": "No package the scan reaches imports it; it moved out of `lib/` root with nothing to re-export to.",
+    "lib/ModuleWarning": "Only hard-source-webpack-plugin imports it, and that is webpack 4 only.",
+    "lib/MultiEntryPlugin": "Removed in webpack 5 with MultiEntry; EntryPlugin takes an array.",
+    "lib/MultiModuleFactory": "Removed in webpack 5 with MultiModule; the package is webpack 4 only.",
+    "lib/OriginalSource": "Only @beisen/webpack-compile-plugin imports it, and that is webpack 1 only — it imports lib/OriginalSource and lib/RawSource, which webpack 2 removed.",
+    "lib/Parser": "Both importers require it inside a `try` to detect webpack 4 — hard-source-webpack-plugin pairs it with `lib/JsonParser`, and @sector-labs/lingui-loader with `lib/JavascriptGenerator` — so a re-export would pick the webpack 4 branch.",
+    "lib/ParserHelpers": "Replaced in webpack 5 by javascript/JavascriptParserHelpers.",
+    "lib/RawSource": "Only @beisen/webpack-compile-plugin imports it, and that is webpack 1 only — it imports lib/OriginalSource and lib/RawSource, which webpack 2 removed.",
+    "lib/RuleSet": "Replaced in webpack 5 by lib/rules/RuleSetCompiler.",
+    "lib/SizeFormatHelpers": "Removed in webpack 5; nothing in lib/ formats sizes under that name.",
+    "lib/Template": "Only @beisen/webpack-compile-plugin imports it, and that is webpack 1 only — it imports lib/OriginalSource and lib/RawSource, which webpack 2 removed.",
+    "lib/WebAssemblyGenerator": "Only hard-source-webpack-plugin imports it, and that is webpack 4 only.",
+    "lib/WebAssemblyParser": "Only hard-source-webpack-plugin imports it, and that is webpack 4 only.",
+    "lib/dependencies/${dependency[0]}": "Not a path: a template literal the scanner reads from a dynamic require.",
+    "lib/dependencies/AMDDefineDependency": "Grouped under lib/dependencies/amd/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/AMDRequireArrayDependency": "Grouped under lib/dependencies/amd/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/AMDRequireContextDependency": "Grouped under lib/dependencies/amd/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/AMDRequireDependenciesBlock": "Grouped under lib/dependencies/amd/; only hard-source-webpack-plugin imports it, inside a `try` to detect webpack 4, where a re-export would pick the wrong branch.",
+    "lib/dependencies/AMDRequireDependency": "Grouped under lib/dependencies/amd/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/AMDRequireItemDependency": "Grouped under lib/dependencies/amd/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/CommonJsRequireContextDependency": "Grouped under lib/dependencies/commonjs/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/CommonJsRequireDependency": "Grouped under lib/dependencies/commonjs/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/ContextDependency": "Grouped under lib/dependencies/context/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/CriticalDependencyWarning": "Moved to lib/errors/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/DelegatedExportsDependency": "Removed in webpack 5.",
+    "lib/dependencies/DelegatedSourceDependency": "Moved to lib/dll/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/DllEntryDependency": "Moved to lib/dll/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/HarmonyAcceptDependency": "Renamed to lib/dependencies/esm/ESMAcceptDependency; only hard-source-webpack-plugin imports it, and that is webpack 4 only.",
+    "lib/dependencies/HarmonyAcceptImportDependency": "Renamed to lib/dependencies/esm/ESMAcceptImportDependency; only hard-source-webpack-plugin imports it, and that is webpack 4 only.",
+    "lib/dependencies/HarmonyCompatibilityDependency": "Renamed to lib/dependencies/esm/ESMCompatibilityDependency; only hard-source-webpack-plugin imports it, and that is webpack 4 only.",
+    "lib/dependencies/HarmonyExportExpressionDependency": "Renamed to lib/dependencies/esm/ESMExportExpressionDependency; only hard-source-webpack-plugin imports it, and that is webpack 4 only.",
+    "lib/dependencies/HarmonyExportHeaderDependency": "Renamed to lib/dependencies/esm/ESMExportHeaderDependency; only hard-source-webpack-plugin imports it, and that is webpack 4 only.",
+    "lib/dependencies/HarmonyExportImportedSpecifierDependency": "Renamed to lib/dependencies/esm/ESMExportImportedSpecifierDependency; only hard-source-webpack-plugin imports it, and that is webpack 4 only.",
+    "lib/dependencies/HarmonyExportSpecifierDependency": "Renamed to lib/dependencies/esm/ESMExportSpecifierDependency; only hard-source-webpack-plugin imports it, and that is webpack 4 only.",
+    "lib/dependencies/HarmonyImportDependency": "Renamed to lib/dependencies/esm/ESMImportDependency; only hard-source-webpack-plugin imports it, and that is webpack 4 only.",
+    "lib/dependencies/HarmonyImportSideEffectDependency": "Renamed to lib/dependencies/esm/ESMImportSideEffectDependency; only hard-source-webpack-plugin imports it, and that is webpack 4 only.",
+    "lib/dependencies/HarmonyImportSpecifierDependency": "Renamed to lib/dependencies/esm/ESMImportSpecifierDependency without a re-export; its importers are hard-source-webpack-plugin, which is webpack 4 only, and worker-plugin.",
+    "lib/dependencies/HarmonyInitDependency": "Removed in webpack 5.",
+    "lib/dependencies/ImportContextDependency": "Grouped under lib/dependencies/import/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/ImportDependenciesBlock": "Removed in webpack 5.",
+    "lib/dependencies/ImportDependency": "Grouped under lib/dependencies/import/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/ImportEagerDependency": "Grouped under lib/dependencies/import/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/ImportWeakDependency": "Grouped under lib/dependencies/import/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/JsonExportsDependency": "Moved to lib/json/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/LoaderDependency": "Moved to lib/loaders/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/LocalModule": "Grouped under lib/dependencies/amd/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/LocalModuleDependency": "Grouped under lib/dependencies/amd/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/ModuleHotAcceptDependency": "Grouped under lib/dependencies/hmr/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/ModuleHotDeclineDependency": "Grouped under lib/dependencies/hmr/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/MultiEntryDependency": "Removed in webpack 5 with MultiEntry; EntryPlugin takes an array.",
+    "lib/dependencies/PrefetchDependency": "Moved to lib/prefetch/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/RequireContextDependency": "Grouped under lib/dependencies/context/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/RequireEnsureDependenciesBlock": "Grouped under lib/dependencies/commonjs/; only hard-source-webpack-plugin imports it, inside a `try` to detect webpack 4, where a re-export would pick the wrong branch.",
+    "lib/dependencies/RequireEnsureDependency": "Grouped under lib/dependencies/commonjs/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/RequireEnsureItemDependency": "Grouped under lib/dependencies/commonjs/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/RequireHeaderDependency": "Grouped under lib/dependencies/commonjs/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/RequireIncludeDependency": "Grouped under lib/dependencies/commonjs/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/RequireResolveContextDependency": "Grouped under lib/dependencies/commonjs/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/RequireResolveDependency": "Grouped under lib/dependencies/commonjs/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/RequireResolveHeaderDependency": "Grouped under lib/dependencies/commonjs/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/SingleEntryDependency": "Renamed in webpack 5 to dependencies/EntryDependency.",
+    "lib/dependencies/UnsupportedDependency": "Grouped under lib/dependencies/amd/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/WebAssemblyImportDependency": "Grouped under lib/dependencies/wasm/; only hard-source-webpack-plugin imports it, from its lib/schema-4 module, which is webpack 4 only and requires 14 paths webpack 5 deleted.",
+    "lib/dependencies/WebpackMissingModule": "Only @beisen/webpack-compile-plugin imports it, and that is webpack 1 only — it imports lib/OriginalSource and lib/RawSource, which webpack 2 removed.",
+    "lib/wasm/WebAssemblyGenerator": "Only hard-source-webpack-plugin imports it, and that is webpack 4 only.",
+    "lib/wasm/WebAssemblyJavascriptGenerator": "Only hard-source-webpack-plugin imports it, and that is webpack 4 only.",
+    "lib/wasm/WebAssemblyParser": "Only hard-source-webpack-plugin imports it, and that is webpack 4 only.",
+    "lib/web/FetchCompileWasmTemplatePlugin": "Renamed in webpack 5 to web/FetchCompileWasmPlugin."
+  },
+  "requests": {
+    "lib/Chunk": {
+      "weekly": 826,
+      "packages": [
+        "@pixolith/external-svg-sprite-loader",
+        "external-svg-sprite-loader",
+        "sequisimilique",
+        "webpack-svg-icon-system"
+      ]
+    },
+    "lib/ChunkGraph": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/Compilation": {
+      "weekly": 4532970,
+      "packages": [
+        "@aiot-toolkit/dsl-xvm",
+        "@hap-toolkit-xiaomi/dsl-xvm",
+        "@hap-toolkit/dsl-xvm",
+        "@module-federation/enhanced",
+        "external-svg-sprite-loader"
+      ]
+    },
+    "lib/Compiler.js": {
+      "weekly": 28,
+      "packages": ["billd-html-webpack-plugin"]
+    },
+    "lib/container/ModuleFederationPlugin": {
+      "weekly": 2354468,
+      "packages": ["@module-federation/node"]
+    },
+    "lib/css/CssModulesPlugin": {
+      "weekly": 17721738,
+      "packages": ["mini-css-extract-plugin"]
+    },
+    "lib/dependencies/ConstDependency": {
+      "weekly": 188582,
+      "packages": [
+        "@zainulbr/i18n-webpack-plugin",
+        "hard-source-webpack-plugin",
+        "webpack-extract-translation-keys-plugin",
+        "webpack-svgstore"
+      ]
+    },
+    "lib/dependencies/ContextElementDependency": {
+      "weekly": 187348,
+      "packages": ["context-map-webpack-plugin", "hard-source-webpack-plugin"]
+    },
+    "lib/dependencies/EntryDependency": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/dependencies/ModuleDependency": {
+      "weekly": 4723567,
+      "packages": [
+        "@module-federation/enhanced",
+        "hard-source-webpack-plugin",
+        "webpack-babel-multi-target-plugin"
+      ]
+    },
+    "lib/dependencies/NullDependency": {
+      "weekly": 190092,
+      "packages": ["hard-source-webpack-plugin", "react-display-name-plugin"]
+    },
+    "lib/dependencies/NullDependency.js": {
+      "weekly": 5130858,
+      "packages": [
+        "@storybook/react-docgen-typescript-plugin",
+        "react-docgen-typescript-plugin"
+      ]
+    },
+    "lib/dependencies/StaticExportsDependency": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/Dependency": {
+      "weekly": 4538482,
+      "packages": [
+        "@module-federation/enhanced",
+        "ignore-webpack-plugin",
+        "webpack-babel-multi-target-plugin"
+      ]
+    },
+    "lib/DependencyTemplate": {
+      "weekly": 2223,
+      "packages": ["ignore-webpack-plugin"]
+    },
+    "lib/Entrypoint": {
+      "weekly": 266641,
+      "packages": ["@vue/preload-webpack-plugin"]
+    },
+    "lib/ExternalsPlugin": {
+      "weekly": 826665,
+      "packages": ["worker-loader"]
+    },
+    "lib/FileSystemInfo": {
+      "weekly": 19945808,
+      "packages": ["@module-federation/enhanced", "html-webpack-plugin"]
+    },
+    "lib/hmr/JavascriptHotModuleReplacement.runtime.js": {
+      "weekly": 2354468,
+      "packages": ["@module-federation/node"]
+    },
+    "lib/HotUpdateChunk": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/ids/IdHelpers": {
+      "weekly": 25,
+      "packages": ["@automattic/i18n-check-webpack-plugin"]
+    },
+    "lib/InitFragment": {
+      "weekly": 2223,
+      "packages": ["ignore-webpack-plugin"]
+    },
+    "lib/javascript/ChunkHelpers": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/javascript/JavascriptModulesPlugin": {
+      "weekly": 6886692,
+      "packages": [
+        "@aiot-toolkit/dsl-xvm",
+        "@hap-toolkit-xiaomi/dsl-xvm",
+        "@hap-toolkit/dsl-xvm",
+        "@module-federation/enhanced",
+        "@module-federation/node"
+      ]
+    },
+    "lib/javascript/JavascriptParserHelpers": {
+      "weekly": 133094,
+      "packages": ["worker-plugin"]
+    },
+    "lib/LibraryTemplatePlugin": {
+      "weekly": 176633,
+      "packages": [
+        "@aiot-toolkit/dsl-xvm",
+        "@hap-toolkit-xiaomi/dsl-xvm",
+        "@hap-toolkit/dsl-xvm",
+        "extract-css-chunks-webpack-plugin",
+        "styling"
+      ]
+    },
+    "lib/ModuleFactory": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/ModuleFilenameHelpers": {
+      "weekly": 701370,
+      "packages": [
+        "@amoo-miki/terser-webpack-plugin",
+        "babel-minify-webpack-plugin",
+        "butternut-webpack-plugin",
+        "lightningcss-loader",
+        "terser-webpack-plugin-legacy",
+        "uglifyjs-3-webpack-plugin",
+        "uglifyjs-webpack-plugin",
+        "uglifyjs-webpack-plugin-new",
+        "webpack-parallel-uglify-plugin"
+      ]
+    },
+    "lib/ModuleFilenameHelpers.js": {
+      "weekly": 1571405,
+      "packages": ["esbuild-loader"]
+    },
+    "lib/ModuleNotFoundError": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/node/NodeEnvironmentPlugin": {
+      "weekly": 2354468,
+      "packages": ["@module-federation/node"]
+    },
+    "lib/node/NodeTargetPlugin": {
+      "weekly": 3357766,
+      "packages": [
+        "@aiot-toolkit/dsl-xvm",
+        "@hap-toolkit-xiaomi/dsl-xvm",
+        "@hap-toolkit/dsl-xvm",
+        "@module-federation/node",
+        "extract-css-chunks-webpack-plugin",
+        "styling",
+        "worker-loader"
+      ]
+    },
+    "lib/node/NodeTemplatePlugin": {
+      "weekly": 176633,
+      "packages": [
+        "@aiot-toolkit/dsl-xvm",
+        "@hap-toolkit-xiaomi/dsl-xvm",
+        "@hap-toolkit/dsl-xvm",
+        "extract-css-chunks-webpack-plugin",
+        "styling"
+      ]
+    },
+    "lib/NormalModule": {
+      "weekly": 419849,
+      "packages": [
+        "@aiot-toolkit/dsl-xvm",
+        "@hap-toolkit-xiaomi/dsl-xvm",
+        "@hap-toolkit/dsl-xvm",
+        "hard-source-webpack-plugin",
+        "san-loader",
+        "svg-sprite-loader"
+      ]
+    },
+    "lib/NullFactory": {
+      "weekly": 1274,
+      "packages": [
+        "@zainulbr/i18n-webpack-plugin",
+        "webpack-extract-translation-keys-plugin",
+        "webpack-svgstore"
+      ]
+    },
+    "lib/optimize/ConcatenatedModule": {
+      "weekly": 232212,
+      "packages": ["svg-sprite-loader"]
+    },
+    "lib/optimize/LimitChunkCountPlugin": {
+      "weekly": 176633,
+      "packages": [
+        "@aiot-toolkit/dsl-xvm",
+        "@hap-toolkit-xiaomi/dsl-xvm",
+        "@hap-toolkit/dsl-xvm",
+        "extract-css-chunks-webpack-plugin",
+        "styling"
+      ]
+    },
+    "lib/ProgressPlugin": {
+      "weekly": 301978,
+      "packages": ["grunt-webpack", "webpack-stream"]
+    },
+    "lib/RawModule": {
+      "weekly": 1117,
+      "packages": ["google-fonts-plugin"]
+    },
+    "lib/RequestShortener": {
+      "weekly": 2128322,
+      "packages": [
+        "@amoo-miki/terser-webpack-plugin",
+        "@nuxt/friendly-errors-webpack-plugin",
+        "@soda/friendly-errors-webpack-plugin",
+        "hard-source-webpack-plugin",
+        "terser-webpack-plugin-legacy",
+        "uglifyjs-3-webpack-plugin",
+        "uglifyjs-webpack-plugin",
+        "uglifyjs-webpack-plugin-new",
+        "v8-lazy-parse-webpack-plugin"
+      ]
+    },
+    "lib/ResolverFactory": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/rules/BasicEffectRulePlugin": {
+      "weekly": 64,
+      "packages": ["san-loader"]
+    },
+    "lib/rules/BasicMatcherRulePlugin": {
+      "weekly": 64,
+      "packages": ["san-loader"]
+    },
+    "lib/rules/RuleSetCompiler": {
+      "weekly": 64,
+      "packages": ["san-loader"]
+    },
+    "lib/rules/UseEffectRulePlugin": {
+      "weekly": 64,
+      "packages": ["san-loader"]
+    },
+    "lib/runtime/StartupChunkDependenciesPlugin": {
+      "weekly": 2354468,
+      "packages": ["@module-federation/node"]
+    },
+    "lib/runtime/StartupEntrypointRuntimeModule": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/RuntimeGlobals": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/RuntimeModule": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/RuntimeTemplate": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/serialization/ObjectMiddleware": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/SingleEntryPlugin": {
+      "weekly": 1136829,
+      "packages": [
+        "@aiot-toolkit/dsl-xvm",
+        "@hap-toolkit-xiaomi/dsl-xvm",
+        "@hap-toolkit/dsl-xvm",
+        "extract-css-chunks-webpack-plugin",
+        "service-worker-loader",
+        "styling",
+        "worker-loader",
+        "worker-plugin"
+      ]
+    },
+    "lib/util/comparators": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/util/compileBooleanMatcher": {
+      "weekly": 6886427,
+      "packages": ["@module-federation/enhanced", "@module-federation/node"]
+    },
+    "lib/util/createHash": {
+      "weekly": 187308,
+      "packages": ["hard-source-webpack-plugin"]
+    },
+    "lib/util/extractUrlAndGlobal": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/util/fs": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/util/identifier": {
+      "weekly": 8133840,
+      "packages": [
+        "@module-federation/enhanced",
+        "@module-federation/node",
+        "thread-loader"
+      ]
+    },
+    "lib/util/LazySet": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/util/makeSerializable": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/util/makeSerializable.js": {
+      "weekly": 5130858,
+      "packages": [
+        "@storybook/react-docgen-typescript-plugin",
+        "react-docgen-typescript-plugin"
+      ]
+    },
+    "lib/util/memoize": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/util/semver": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/util/SetHelpers": {
+      "weekly": 4531959,
+      "packages": ["@module-federation/enhanced"]
+    },
+    "lib/util/SortableSet": {
+      "weekly": 6886427,
+      "packages": ["@module-federation/enhanced", "@module-federation/node"]
+    },
+    "lib/web/FetchCompileAsyncWasmPlugin": {
+      "weekly": 826665,
+      "packages": ["worker-loader"]
+    },
+    "lib/web/FetchCompileWasmPlugin": {
+      "weekly": 959759,
+      "packages": ["worker-loader", "worker-plugin"]
+    },
+    "lib/WebpackError": {
+      "weekly": 4719267,
+      "packages": ["@module-federation/enhanced", "hard-source-webpack-plugin"]
+    },
+    "lib/webworker/WebWorkerTemplatePlugin": {
+      "weekly": 960196,
+      "packages": ["service-worker-loader", "worker-loader", "worker-plugin"]
+    }
+  }
+}

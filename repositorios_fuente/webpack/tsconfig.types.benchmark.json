@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig",
+  "compilerOptions": {
+    "module": "es2022",
+    "moduleResolution": "bundler"
+  },
+  "include": [
+    "test/*.benchmark.mjs",
+    "test/harness/benchmark/**/*.mjs",
+    "test/benchmarkCases/**/webpack.config.mjs",
+    "test/benchmarkCases/**/options.mjs"
+  ]
+}

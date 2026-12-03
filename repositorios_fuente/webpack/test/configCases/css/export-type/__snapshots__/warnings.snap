@@ -1,0 +1,8 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`warnings 1`] = `
+Array [
+  "Should not import the named export 'no-esm-text' (imported as 'moduleTextNoEsm') from default-exporting module (only default export is available soon)",
+  "Should not import the named export 'no-esm-text' (imported as 'moduleTextNoEsm') from default-exporting module (only default export is available soon)",
+]
+`;

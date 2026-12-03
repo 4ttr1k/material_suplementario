@@ -1,0 +1,100 @@
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+
+const PLUGIN_NAME = "BuildSymlinkedTreePlugin";
+
+/**
+ * Removes the tree, unlinking a symbolic link rather than descending into what
+ * it points at. `fs.rmSync` is newer than the Node version a fixture runs on.
+ * @param {string} target path to remove
+ * @returns {void}
+ */
+const removeTree = (target) => {
+	/** @type {import("fs").Stats} */
+	let stats;
+	try {
+		stats = fs.lstatSync(target);
+	} catch (_err) {
+		return;
+	}
+	if (stats.isSymbolicLink()) {
+		try {
+			fs.unlinkSync(target);
+		} catch (_err) {
+			// a junction on Windows unlinks as a directory
+			fs.rmdirSync(target);
+		}
+		return;
+	}
+	if (stats.isDirectory()) {
+		for (const entry of fs.readdirSync(target)) {
+			removeTree(path.join(target, entry));
+		}
+		fs.rmdirSync(target);
+		return;
+	}
+	fs.unlinkSync(target);
+};
+
+/**
+ * Builds `real/a.txt`, a `link` to that directory, a `loop` inside it pointing
+ * back at the base, and a relative link to the file.
+ * @param {string} source where the tree is built
+ * @returns {void}
+ */
+const buildTree = (source) => {
+	removeTree(source);
+	fs.mkdirSync(path.join(source, "real"), { recursive: true });
+	fs.writeFileSync(path.join(source, "real/a.txt"), "a");
+	fs.symlinkSync(
+		path.join(source, "real"),
+		path.join(source, "link"),
+		"junction"
+	);
+	fs.symlinkSync(source, path.join(source, "real/loop"), "junction");
+	// relative, so it still resolves once the link and its target are copied
+	fs.symlinkSync("real/a.txt", path.join(source, "relative.txt"), "file");
+};
+
+/**
+ * The tree carries symlinks, so it is built outside the repository, next to the
+ * suite's own output: two suites rebuild it while the other may be copying it.
+ * @type {(env: unknown, argv: { testPath: string }) => import("../../../../").Configuration}
+ */
+module.exports = (env, { testPath }) => {
+	const source = `${testPath}-source`;
+	return {
+		output: {
+			copy: [
+				{ from: source },
+				{
+					from: source,
+					globOptions: { followSymlinks: false },
+					to: "no-follow"
+				},
+				// `stat` reports a file link as a plain file, so nothing but `lstat`
+				// says a `from` naming it names a link
+				{
+					from: path.join(source, "relative.txt"),
+					globOptions: { followSymlinks: false },
+					to: "named-link"
+				},
+				{ from: path.join(source, "relative.txt"), to: "named-followed" },
+				{
+					// `ignore` is resolved from the context, which the tree is outside of
+					context: source,
+					from: source,
+					globOptions: { followSymlinks: false, ignore: ["**/relative.txt"] },
+					to: "ignored-link"
+				}
+			]
+		},
+		plugins: [
+			(compiler) => {
+				compiler.hooks.environment.tap(PLUGIN_NAME, () => buildTree(source));
+			}
+		]
+	};
+};

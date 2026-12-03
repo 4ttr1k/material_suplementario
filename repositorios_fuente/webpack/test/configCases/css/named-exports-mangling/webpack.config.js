@@ -1,0 +1,85 @@
+"use strict";
+
+const webpack = require("../../../../");
+
+/**
+ * @import {
+ * 	Configuration,
+ * 	ParserOptionsByModuleTypeKnown,
+ * 	GeneratorOptionsByModuleTypeKnown
+ * } from "../../../../"
+ */
+/** @typedef {NonNullable<GeneratorOptionsByModuleTypeKnown["css/module"]>["exportsConvention"]} ExportsConvention */
+/** @typedef {Extract<ExportsConvention, string>} ExportsConventionLiteral */
+
+/** @type {ExportsConventionLiteral[]} */
+const conventions = [
+	"as-is",
+	"camel-case",
+	"camel-case-only",
+	"dashes",
+	"dashes-only"
+];
+
+/**
+ * @param {boolean} namedExports value of parser.namedExports
+ * @returns {Configuration["module"]} module config
+ */
+const makeModule = (namedExports) => ({
+	rules: [
+		{
+			test: /\.module\.css$/,
+			type: "css/module",
+			oneOf: conventions.map((convention) => ({
+				resourceQuery: new RegExp(`\\?${convention}$`),
+				/** @type {ParserOptionsByModuleTypeKnown["css/module"]} */
+				parser: { namedExports },
+				/** @type {GeneratorOptionsByModuleTypeKnown["css/module"]} */
+				generator: { exportsConvention: convention }
+			}))
+		}
+	]
+});
+
+/**
+ * @param {{ namedExports: boolean, outputModule: boolean }} options matrix cell
+ * @returns {Configuration} a single config
+ */
+const makeConfig = ({ namedExports, outputModule }) => {
+	/** @type {Configuration} */
+	const config = {
+		// Two entry files: only one form of static import works per `namedExports` value,
+		// so the entry is switched rather than having one file whose imports fail to
+		// resolve in the other config.
+		entry: namedExports ? "./index-named.js" : "./index-default.js",
+		mode: "production",
+		// target: node so the test code can `require("fs")` to inspect the
+		// emitted bundle without needing externals plumbing.
+		target: "node",
+		devtool: false,
+		optimization: {
+			chunkIds: "named",
+			moduleIds: "named",
+			concatenateModules: true
+		},
+		module: makeModule(namedExports),
+		plugins: [
+			new webpack.DefinePlugin({
+				"process.env.NAMED_EXPORTS": JSON.stringify(namedExports),
+				"process.env.OUTPUT_MODULE": JSON.stringify(outputModule)
+			})
+		],
+		experiments: { css: true }
+	};
+	if (outputModule) {
+		config.output = { module: true, chunkFormat: "module" };
+	}
+	return config;
+};
+
+module.exports = [
+	makeConfig({ namedExports: true, outputModule: false }),
+	makeConfig({ namedExports: false, outputModule: false }),
+	makeConfig({ namedExports: true, outputModule: true }),
+	makeConfig({ namedExports: false, outputModule: true })
+];

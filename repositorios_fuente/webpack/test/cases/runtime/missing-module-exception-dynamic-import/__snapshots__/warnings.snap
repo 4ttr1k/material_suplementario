@@ -1,0 +1,9 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`warnings 1`] = `
+Array [
+  "Module not found: Error: Can't resolve './fail-1' in '<TEST_DIR>'",
+  "Module not found: Error: Can't resolve './fail-2' in '<TEST_DIR>'",
+  "Module not found: Error: Can't resolve './fail-3' in '<TEST_DIR>'",
+]
+`;

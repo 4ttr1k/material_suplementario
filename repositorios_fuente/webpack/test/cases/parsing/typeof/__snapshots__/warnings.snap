@@ -1,0 +1,8 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`warnings 1`] = `
+Array [
+  "require.include() is deprecated and will be removed soon.",
+  "require.include() is deprecated and will be removed soon.",
+]
+`;

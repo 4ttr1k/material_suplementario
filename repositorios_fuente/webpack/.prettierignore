@@ -1,0 +1,60 @@
+package.json
+# npm writes these; reformatting one only makes the next `npm ci` rewrite it.
+package-lock.json
+
+# Ignore some test files
+test/**/*.*
+!test/*.js
+!test/*.cjs
+!test/*.mjs
+!test/**/webpack.config.js
+!test/**/webpack.config.cjs
+!test/**/webpack.config.mjs
+!test/**/test.config.js
+!test/**/test.filter.js
+!test/**/errors.js
+!test/**/warnings.js
+!test/**/deprecations.js
+!test/**/infrastructure-log.js
+!test/*.md
+!test/helpers/*.*
+!test/harness/**/*.*
+!test/benchmarkCases/**/*.mjs
+test/js/**/*.*
+test/external/test262-cases/**/*.*
+test/external/wpt/**
+test/external/css-parsing-tests/**
+test/external/html5lib-tests/**
+test/external/terser/**
+test/external/swc/**
+test/external/oxc/**
+test/external/xml-conformance-suite/**
+
+# Ignore some folders
+benchmark/
+coverage/
+
+# Ignore generated files
+*.check.js
+*.check.d.ts
+types.d.ts
+declarations/WebpackOptions.d.ts
+
+# Ignore precompiled schemas
+schemas/**/*.check.js
+
+# Ignore example fixtures
+examples/**
+!examples/*/
+!examples/**/internals/
+!examples/**/internals/**
+!examples/**/webpack.config.js
+!examples/**/webpack.config.cjs
+!examples/**/webpack.config.mjs
+!examples/**/test.filter.js
+
+.vscode/**/*.*
+
+# Ignore local working files
+pr.md
+issue.md

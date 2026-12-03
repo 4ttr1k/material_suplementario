@@ -1,0 +1,27 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ConfigCacheTestCases html inline-script exported tests should bundle inline <script> bodies as entry chunks and rewrite their tags to \`<script src>\` 1`] = `
+"<!DOCTYPE html>
+<html>
+<head>
+<title>Inline Script Test</title>
+<script src=\\"page.mjs\\" type=\\"module\\"></script>
+
+
+<!-- Non-JS type stays untouched -->
+<script type=\\"application/ld+json\\">
+{\\"@context\\": \\"https://schema.org\\"}
+</script>
+<script type=\\"importmap\\">
+{\\"imports\\": {\\"foo\\": \\"./foo.js\\"}}
+</script>
+</head>
+<body>
+<p>Hi</p>
+<script src=\\"page1.mjs\\" type=\\"module\\"></script>
+<!-- A legacy JavaScript MIME essence: still executable JS, so still bundled. -->
+
+</body>
+</html>
+"
+`;

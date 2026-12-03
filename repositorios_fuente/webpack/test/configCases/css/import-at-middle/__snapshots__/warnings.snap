@@ -1,0 +1,10 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`warnings 1`] = `
+Array [
+  "Any '@import' rules must precede all other rules",
+  "Any '@import' rules must precede all other rules",
+  "Any '@import' rules must precede all other rules",
+  "Any '@import' rules must precede all other rules",
+]
+`;

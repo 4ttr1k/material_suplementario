@@ -1,0 +1,12 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`warnings 1`] = `
+Array [
+  "export '__esModule' (imported as 'm1') was not found in './analyzable-module.js' (possible exports: nonEnumerable, prop)",
+  "export 'default' (imported as 'm3') was not found in './esModule.js' (possible exports: __esModule, nonEnumerable, prop)",
+  "export 'default' (imported as 'd3') was not found in './esModule.js' (possible exports: __esModule, nonEnumerable, prop)",
+  "export '__esModule' (imported as 'm1') was not found in './analyzable-module.js' (possible exports: nonEnumerable, prop)",
+  "export 'default' (imported as 'm3') was not found in './esModule.js' (possible exports: __esModule, nonEnumerable, prop)",
+  "export 'default' (imported as 'd3') was not found in './esModule.js' (possible exports: __esModule, nonEnumerable, prop)",
+]
+`;

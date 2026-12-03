@@ -1,0 +1,14 @@
+"use strict";
+
+/** @type {import("../../../../").Configuration} */
+module.exports = {
+	devtool: false,
+	target: ["web", "node"],
+	mode: "development",
+	experiments: {
+		css: true
+	},
+	output: {
+		module: true
+	}
+};

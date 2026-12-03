@@ -1,0 +1,1266 @@
+# Resource hints
+
+This example gathers every way to configure `<link rel="preload">` /
+`<link rel="prefetch">` / `<link rel="modulepreload">` emission in one place.
+Each scenario is a separate compiler in the `webpack.config.js` array; pick
+the one that fits your app and copy from it.
+
+Two surfaces are involved:
+
+- `output.resourceHints` — the emission config. It accepts the **initial chunk
+  graph** shorthand directly (`true` / `"prefetch"` / `"none"` /
+  `HtmlResourceHint[]` / a function — equivalent to `{ initial: … }`) **or** the
+  full object `{ initial, urlHints, preconnect, modulePreloadPolyfill, manifest }`.
+  Hints land in an HTML entry's `<head>` (or `stats.entrypoints[name].resourceHints`
+  / the `manifest` file for SSR). `initial` **defaults on for ESM output**
+  (`output.module`) — like Vite, since native `import()` would otherwise
+  waterfall; classic output stays opt-in.
+- `module.parser.<type>.urlHints` — controls per-**URL-referenced-asset**
+  defaults (fonts, images, workers) for `new URL(...)`, CSS `url(...)`,
+  HTML `<img src>`, etc. Per-URL `webpackPreload` / `webpackPrefetch` magic
+  comments still win. `output.resourceHints.urlHints` is a project-wide shorthand
+  that seeds the same list under every parser at once.
+
+## Scenarios
+
+1. **auto** — `output.resourceHints: true`. Auto-emit
+   `<link rel="modulepreload">` (ESM) or `<link rel="preload" as="script">`
+   (classic) for the HTML entry's initial dependency chunks.
+2. **prefetch** — `output.resourceHints: "prefetch"`. Same as above but with
+   `<link rel="prefetch">` (idle-time hint).
+3. **custom-array** — `output.resourceHints: [{...}, ...]`. Supply your own
+   `<link>` list (preconnect, custom font, chunk/entry references).
+4. **callback** — `output.resourceHints: fn`. One hook that receives the auto
+   `defaultHints` plus `{ entryName, entrypoint, hostType, compilation }` and
+   returns the final list. Each hint carries `hostChunks` (the referencing chunk
+   names — Vite's `hostId`) so you can rewrite per origin chunk. Replaces both
+   the old `chunks: fn` and `resolveDependencies` hooks; runs for HTML pages
+   (`hostType === "html"`) and JS-only entries (`hostType === "js"`).
+5. **url-hints** — `module.parser.javascript.urlHints`. Rule-based
+   `preload`/`prefetch` defaults for JS `new URL(...)` references. Same
+   shape works under `parser.css.urlHints` (CSS `url(...)`) and
+   `parser.html.urlHints` (HTML `<img src>` / `<link href>`).
+6. **url-hints-scoped** — `module.rules[].parser.urlHints`. Because parser
+   options are scope-aware, a rule can narrow `urlHints` to a subtree
+   (e.g. critical routes upgrade `prefetch` → `preload`).
+7. **ssr** — `output.resourceHints.manifest` + `output.resourceHints`. JS-only
+   build; hints are written to a JSON file (`{ [entry]: descriptors }`) and are
+   also on `stats.entrypoints[name].resourceHints`. The server renders them into
+   the initial HTML shell.
+8. **font-preload** — `module.parser.css.fontPreload: true`. Auto-emit
+   `<link rel="preload" as="font">` for the primary `@font-face` `src` in the
+   initial CSS. Only the first url per `@font-face` is preloaded.
+9. **none** — `output.resourceHints: "none"`. Hard off switch: no `<link>`
+   anywhere and empty stats / manifest. (`false` only disables the auto chunk
+   hints; URL-asset hints keep firing.)
+10. **url-hints-global** — `output.resourceHints.urlHints`. Project-wide shorthand for the
+    same `urlHints` list under every parser (JS / CSS / HTML). Parser-scoped
+    rules and magic comments still override it.
+11. **async-css-preload** — `module.parser.javascript.dynamicImportCssPreload`.
+    Auto `<link rel="preload" as="style">` for a dynamically imported chunk's
+    CSS (parallel with the chunk; the JS itself is not preloaded).
+12. **auto-preconnect** — `output.resourceHints.preconnect`. Emit
+    `<link rel="preconnect">` for a cross-origin `output.publicPath` origin
+    (the CDN serving your bundles / assets).
+13. **object-form** — every knob in one object: `{ initial, urlHints,
+    preconnect, modulePreloadPolyfill, manifest }`.
+14. **csp-no-polyfill** — `modulePreloadPolyfill: false`. The polyfill default
+    is derived from `output.environment.modulePreload`; opt out under a strict
+    CSP that forbids inline scripts.
+15. **async-js-css-preload** — `module.parser.javascript.dynamicImportPreload`.
+    Couples JS **and** CSS of an async chunk (Vite parity) — contrast with
+    scenario 11's CSS-only `dynamicImportCssPreload`.
+16. **esm-default** — nothing set. ESM output (`output.module`) enables
+    `initial` by default, so initial chunks get `<link rel="modulepreload">`
+    with no `resourceHints` config.
+
+# webpack.config.js
+
+```javascript
+"use strict";
+
+/*
+ * Every scenario is its own compilation so each config below is small and
+ * self-contained. Pick whichever pattern fits your app.
+ */
+
+const path = require("path");
+
+/**
+ * @param {string} name compilation name
+ * @returns {string} per-scenario output directory
+ */
+const distFor = (name) => path.join(__dirname, "dist", name);
+
+/** @type {import("webpack").Configuration[]} */
+module.exports = [
+	/*
+	 * 1. AUTO — the simplest opt-in.
+	 * `output.resourceHints: true` auto-emits `<link rel="modulepreload">` (ESM
+	 * output) or `<link rel="preload" as="script">` (classic) for each of the
+	 * HTML entry's initial dependency chunks (runtime, vendor, split). The entry
+	 * chunk itself is skipped — it's already the `<script src>`.
+	 */
+	{
+		name: "auto",
+		mode: "production",
+		entry: { home: { import: "./src/routes/home.js", html: true } },
+		output: {
+			path: distFor("auto"),
+			filename: "[name].[contenthash:8].js",
+			chunkFilename: "[name].[contenthash:8].chunk.js",
+			module: true,
+			resourceHints: true
+		},
+		optimization: { runtimeChunk: "single", chunkIds: "named" },
+		experiments: { html: true }
+	},
+
+	/*
+	 * 2. PREFETCH — idle-time hint instead of preload.
+	 * Use for chunks that aren't needed for the first paint but the browser
+	 * should download when it has spare cycles.
+	 */
+	{
+		name: "prefetch",
+		mode: "production",
+		entry: { home: { import: "./src/routes/home.js", html: true } },
+		output: {
+			path: distFor("prefetch"),
+			filename: "[name].[contenthash:8].js",
+			chunkFilename: "[name].[contenthash:8].chunk.js",
+			module: true,
+			resourceHints: "prefetch"
+		},
+		optimization: { runtimeChunk: "single", chunkIds: "named" },
+		experiments: { html: true }
+	},
+
+	/*
+	 * 3. CUSTOM ARRAY — you supply the exact `<link>` list.
+	 * Each descriptor is one `HtmlResourceHint`. Reference an entry/chunk by
+	 * name (webpack resolves the URL) or pass a literal `href` for third-party
+	 * resources like `preconnect` / prefetched fonts.
+	 */
+	{
+		name: "custom-array",
+		mode: "production",
+		entry: {
+			home: { import: "./src/routes/home.js", html: true },
+			settings: "./src/routes/settings.js"
+		},
+		output: {
+			path: distFor("custom-array"),
+			filename: "[name].[contenthash:8].js",
+			chunkFilename: "[name].[contenthash:8].chunk.js",
+			module: true,
+			resourceHints: [
+				{ rel: "preconnect", href: "https://cdn.example.com" },
+				{ rel: "preconnect", href: "https://api.example.com" },
+				{
+					rel: "preload",
+					href: "/fonts/inter.woff2",
+					as: "font",
+					type: "font/woff2",
+					crossorigin: true
+				},
+				// Chunk / entry references — webpack fills in the emitted filename.
+				{ rel: "modulepreload", chunk: "runtime" },
+				// `fetchPriority` is emitted on prefetch too (spec draft allows it).
+				{ rel: "prefetch", entry: "settings", fetchPriority: "low" }
+			]
+		},
+		optimization: { runtimeChunk: "single", chunkIds: "named" },
+		experiments: { html: true }
+	},
+
+	/*
+	 * 4. CALLBACK — full control per entrypoint.
+	 * Receives the auto `defaultHints` plus context. Same function serves
+	 * HTML pages (`hostType === "html"`) and JS-only entries whose hints are
+	 * exposed via `stats.entrypoints[name].resourceHints` (`hostType === "js"`).
+	 * Use for CDN swap, per-route pruning, or adding SSR-only descriptors.
+	 */
+	{
+		name: "callback",
+		mode: "production",
+		entry: { home: { import: "./src/routes/home.js", html: true } },
+		output: {
+			path: distFor("callback"),
+			filename: "[name].[contenthash:8].js",
+			chunkFilename: "[name].[contenthash:8].chunk.js",
+			module: true,
+			resourceHints: ({ entryName, hostType, defaultHints }) => {
+				// Full control: drop / keep / add. `d.hostChunks` names the
+				// referencing chunk(s) (Vite's `hostId`) so you can act per origin.
+				// (In the HTML build path kept auto hints render with their prebuilt
+				// tag; the SSR / manifest path — scenario 7 — also honors rewrites.)
+				const cdn = "https://cdn.example.com";
+				return [
+					...defaultHints,
+					{
+						rel: "preload",
+						href: `${cdn}/hero-${entryName}-${hostType}.jpg`,
+						as: "image",
+						fetchPriority: "high"
+					}
+				];
+			}
+		},
+		optimization: { runtimeChunk: "single", chunkIds: "named" },
+		experiments: { html: true }
+	},
+
+	/*
+	 * 5. URL HINT RULES — `webpackPreload`/`webpackPrefetch` defaults matched
+	 * per URL request. Set on the parser that owns the URL: JS for
+	 * `new URL(...)`, CSS for `url(...)`, HTML for `<img src>` / `<link href>`.
+	 * Magic comments on individual URLs still win.
+	 */
+	{
+		name: "url-hints",
+		mode: "production",
+		entry: { home: { import: "./src/routes/home-with-assets.js", html: true } },
+		output: {
+			path: distFor("url-hints"),
+			filename: "[name].[contenthash:8].js",
+			chunkFilename: "[name].[contenthash:8].chunk.js",
+			assetModuleFilename: "assets/[name].[hash:8][ext]",
+			module: true,
+			// Combine with the auto chunks preload above.
+			resourceHints: true
+		},
+		module: {
+			parser: {
+				javascript: {
+					urlHints: [
+						{
+							test: /\.woff2$/,
+							preload: true,
+							as: "font",
+							type: "font/woff2",
+							fetchPriority: "high"
+						},
+						{
+							include: /\/hero\//,
+							preload: true,
+							as: "image",
+							fetchPriority: "high"
+						},
+						{
+							test: /\.(png|jpg|webp)$/,
+							exclude: /\/hero\//,
+							prefetch: true,
+							fetchPriority: "low"
+						}
+					]
+				}
+			},
+			rules: [{ test: /\.(png|jpg|webp|woff2)$/, type: "asset/resource" }]
+		},
+		optimization: { runtimeChunk: "single", chunkIds: "named" },
+		experiments: { html: true }
+	},
+
+	/*
+	 * 6. PER-MODULE-RULE SCOPING — because `urlHints` is a parser option, a
+	 * `module.rules[].parser` entry narrows the ruleset to a subtree. Here the
+	 * project-wide default is `prefetch`, but critical routes upgrade to
+	 * `preload`.
+	 */
+	{
+		name: "url-hints-scoped",
+		mode: "production",
+		entry: { home: { import: "./src/routes/home-with-assets.js", html: true } },
+		output: {
+			path: distFor("url-hints-scoped"),
+			filename: "[name].[contenthash:8].js",
+			chunkFilename: "[name].[contenthash:8].chunk.js",
+			assetModuleFilename: "assets/[name].[hash:8][ext]",
+			module: true
+		},
+		module: {
+			rules: [
+				{ test: /\.(png|jpg|woff2)$/, type: "asset/resource" },
+				{
+					test: /\.js$/,
+					include: /\/routes\/critical\//,
+					parser: {
+						// Overrides the project-wide rule below for critical-route JS.
+						urlHints: [{ test: /\.woff2$/, preload: true, as: "font" }]
+					}
+				}
+			],
+			parser: {
+				javascript: {
+					urlHints: [{ test: /\.woff2$/, prefetch: true }]
+				}
+			}
+		},
+		optimization: { runtimeChunk: "single", chunkIds: "named" },
+		experiments: { html: true }
+	},
+
+	/*
+	 * 7. SSR MANIFEST — a JS-only build (no HTML entry). The callback tags the
+	 * runtime chunk high-priority using `hostChunks` (Vite's `hostId`);
+	 * `output.resourceHints.manifest` writes the result to a JSON file
+	 * (`{ [entry]: descriptors }`) so the server can inject the `<link>`s without
+	 * walking the chunk graph. The same data is on
+	 * `stats.entrypoints[name].resourceHints` (`stats: { chunkGroupResourceHints: true }`).
+	 */
+	{
+		name: "ssr",
+		mode: "production",
+		target: "web",
+		entry: {
+			home: "./src/routes/home-with-assets.js",
+			product: "./src/routes/product.js"
+		},
+		output: {
+			path: distFor("ssr"),
+			filename: "[name].[contenthash:8].js",
+			chunkFilename: "[name].[contenthash:8].chunk.js",
+			assetModuleFilename: "assets/[name].[hash:8][ext]",
+			publicPath: "/static/",
+			module: true,
+			resourceHints: {
+				initial: ({ defaultHints }) =>
+					defaultHints.map((d) =>
+						d.hostChunks.includes("runtime")
+							? { ...d, fetchPriority: "high" }
+							: d
+					),
+				manifest: "ssr-hints.json"
+			}
+		},
+		module: {
+			parser: {
+				javascript: {
+					urlHints: [
+						{
+							test: /\.woff2$/,
+							preload: true,
+							as: "font",
+							fetchPriority: "high"
+						}
+					]
+				}
+			},
+			rules: [{ test: /\.(png|woff2)$/, type: "asset/resource" }]
+		},
+		optimization: { runtimeChunk: "single", chunkIds: "named" },
+		stats: { chunkGroupResourceHints: true }
+	},
+
+	/*
+	 * 8. FONT PRELOAD — `module.parser.css.fontPreload: true` auto-emits
+	 * `<link rel="preload" as="font">` for the primary `src` of each
+	 * `@font-face` reachable from an HTML entry's initial CSS. Only the first
+	 * url per `@font-face` is preloaded (preloading every format would
+	 * double-download); `urlHints` rules / magic comments still override.
+	 */
+	{
+		name: "font-preload",
+		mode: "production",
+		entry: { home: { import: "./src/routes/home-with-css.js", html: true } },
+		output: {
+			path: distFor("font-preload"),
+			filename: "[name].[contenthash:8].js",
+			chunkFilename: "[name].[contenthash:8].chunk.js",
+			assetModuleFilename: "assets/[name].[hash:8][ext]",
+			module: true,
+			resourceHints: true
+		},
+		module: {
+			parser: { css: { fontPreload: true } },
+			rules: [{ test: /\.woff2?$/, type: "asset/resource" }]
+		},
+		optimization: { runtimeChunk: "single", chunkIds: "named" },
+		experiments: { html: true, css: true }
+	},
+
+	/*
+	 * 9. OFF — `output.resourceHints: "none"` is a hard off switch: no `<link>`
+	 * is emitted anywhere (chunk hints and URL-asset hints), and the stats /
+	 * manifest lists are empty. `false` only disables the auto chunk hints —
+	 * URL-asset hints from magic comments / `urlHints` keep firing.
+	 */
+	{
+		name: "none",
+		mode: "production",
+		entry: { home: { import: "./src/routes/home.js", html: true } },
+		output: {
+			path: distFor("none"),
+			filename: "[name].[contenthash:8].js",
+			chunkFilename: "[name].[contenthash:8].chunk.js",
+			module: true,
+			resourceHints: "none"
+		},
+		optimization: { runtimeChunk: "single", chunkIds: "named" },
+		experiments: { html: true }
+	},
+
+	/*
+	 * 10. GLOBAL URL HINTS — `output.resourceHints.urlHints` is a project-wide shorthand for
+	 * the same rule list under every parser (JS `new URL`, CSS `url()`, HTML
+	 * `<img src>`), so you write it once. Parser-scoped `parser.<type>.urlHints`
+	 * and per-URL magic comments still override it.
+	 */
+	{
+		name: "url-hints-global",
+		mode: "production",
+		entry: { home: { import: "./src/routes/home-with-assets.js", html: true } },
+		output: {
+			path: distFor("url-hints-global"),
+			filename: "[name].[contenthash:8].js",
+			chunkFilename: "[name].[contenthash:8].chunk.js",
+			assetModuleFilename: "assets/[name].[hash:8][ext]",
+			module: true,
+			resourceHints: {
+				initial: true,
+				urlHints: [
+					{
+						test: /\.woff2$/,
+						preload: true,
+						as: "font",
+						fetchPriority: "high"
+					},
+					{ test: /\.(png|jpg|webp)$/, prefetch: true, fetchPriority: "low" }
+				]
+			}
+		},
+		module: {
+			rules: [{ test: /\.(png|jpg|webp|woff2)$/, type: "asset/resource" }]
+		},
+		optimization: { runtimeChunk: "single", chunkIds: "named" },
+		experiments: { html: true }
+	},
+
+	/*
+	 * 11. ASYNC-CHUNK CSS PRELOAD — `parser.javascript.dynamicImportCssPreload`.
+	 * Auto-emit `<link rel="preload" as="style">` for a dynamically imported
+	 * chunk's CSS so it fetches in parallel with the chunk instead of after its
+	 * JS parses. Unlike `dynamicImportPreload`, the JS itself is not preloaded.
+	 */
+	{
+		name: "async-css-preload",
+		mode: "production",
+		entry: { home: { import: "./src/routes/async-host.js", html: true } },
+		output: {
+			path: distFor("async-css-preload"),
+			filename: "[name].[contenthash:8].js",
+			chunkFilename: "[name].[contenthash:8].chunk.js",
+			module: true,
+			resourceHints: true
+		},
+		module: {
+			parser: { javascript: { dynamicImportCssPreload: true } }
+		},
+		optimization: { runtimeChunk: "single", chunkIds: "named" },
+		experiments: { html: true, css: true }
+	},
+
+	/*
+	 * 12. AUTO PRECONNECT — `output.resourceHints.preconnect`. When bundles/assets are
+	 * served from a cross-origin CDN (`output.publicPath`), emit a
+	 * `<link rel="preconnect">` for that origin so the browser opens the
+	 * connection early. Mirrors `output.crossOriginLoading`.
+	 */
+	{
+		name: "auto-preconnect",
+		mode: "production",
+		entry: { home: { import: "./src/routes/home.js", html: true } },
+		output: {
+			path: distFor("auto-preconnect"),
+			filename: "[name].[contenthash:8].js",
+			chunkFilename: "[name].[contenthash:8].chunk.js",
+			publicPath: "https://cdn.example.com/static/",
+			crossOriginLoading: "anonymous",
+			module: true,
+			resourceHints: { initial: true, preconnect: true }
+		},
+		optimization: { runtimeChunk: "single", chunkIds: "named" },
+		experiments: { html: true }
+	},
+
+	/*
+	 * 13. FULL OBJECT — every knob in one place. `initial` is the chunk-hint
+	 * behavior; `urlHints` seeds URL-asset defaults under every parser;
+	 * `preconnect` warms the CDN; `modulePreloadPolyfill` toggles the polyfill;
+	 * `manifest` writes the SSR JSON file.
+	 */
+	{
+		name: "object-form",
+		mode: "production",
+		entry: { home: { import: "./src/routes/home-with-assets.js", html: true } },
+		output: {
+			path: distFor("object-form"),
+			filename: "[name].[contenthash:8].js",
+			chunkFilename: "[name].[contenthash:8].chunk.js",
+			assetModuleFilename: "assets/[name].[hash:8][ext]",
+			publicPath: "https://cdn.example.com/static/",
+			crossOriginLoading: "anonymous",
+			module: true,
+			resourceHints: {
+				initial: true,
+				urlHints: [
+					{ test: /\.woff2$/, preload: true, as: "font", fetchPriority: "high" }
+				],
+				preconnect: true,
+				modulePreloadPolyfill: true,
+				manifest: "ssr-hints.json"
+			}
+		},
+		module: {
+			rules: [{ test: /\.(png|jpg|webp|woff2)$/, type: "asset/resource" }]
+		},
+		optimization: { runtimeChunk: "single", chunkIds: "named" },
+		experiments: { html: true }
+	},
+
+	/*
+	 * 14. STRICT CSP — `modulePreloadPolyfill: false`. The polyfill default is
+	 * derived from `output.environment.modulePreload`; on a target without native
+	 * support it would inject an inline `<script>`. Under a CSP that forbids
+	 * inline scripts, opt out — the `<link rel="modulepreload">` tags still emit.
+	 */
+	{
+		name: "csp-no-polyfill",
+		mode: "production",
+		target: ["web", "es2015"],
+		entry: { home: { import: "./src/routes/home.js", html: true } },
+		output: {
+			path: distFor("csp-no-polyfill"),
+			filename: "[name].[contenthash:8].js",
+			chunkFilename: "[name].[contenthash:8].chunk.js",
+			module: true,
+			environment: { modulePreload: false },
+			resourceHints: { initial: true, modulePreloadPolyfill: false }
+		},
+		optimization: { runtimeChunk: "single", chunkIds: "named" },
+		experiments: { html: true }
+	},
+
+	/*
+	 * 15. ASYNC JS + CSS PRELOAD — `parser.javascript.dynamicImportPreload`
+	 * couples both (like Vite): a dynamically imported chunk's JS and CSS are
+	 * preloaded together. Contrast with scenario 11 (`dynamicImportCssPreload`),
+	 * which preloads only the CSS.
+	 */
+	{
+		name: "async-js-css-preload",
+		mode: "production",
+		entry: { home: { import: "./src/routes/async-host.js", html: true } },
+		output: {
+			path: distFor("async-js-css-preload"),
+			filename: "[name].[contenthash:8].js",
+			chunkFilename: "[name].[contenthash:8].chunk.js",
+			module: true,
+			resourceHints: true
+		},
+		module: {
+			parser: { javascript: { dynamicImportPreload: true } }
+		},
+		optimization: { runtimeChunk: "single", chunkIds: "named" },
+		experiments: { html: true, css: true }
+	},
+
+	/*
+	 * 16. ESM DEFAULT — nothing set. Because `output.module` is on, `initial`
+	 * defaults to `true` (Vite-style), so the entry's initial chunks get
+	 * `<link rel="modulepreload">` with no `resourceHints` config at all.
+	 * Classic output stays opt-in.
+	 */
+	{
+		name: "esm-default",
+		mode: "production",
+		entry: { home: { import: "./src/routes/home.js", html: true } },
+		output: {
+			path: distFor("esm-default"),
+			filename: "[name].[contenthash:8].js",
+			chunkFilename: "[name].[contenthash:8].chunk.js",
+			module: true
+			// no `resourceHints` — ESM output enables it by default
+		},
+		optimization: { runtimeChunk: "single", chunkIds: "named" },
+		experiments: { html: true }
+	}
+];
+```
+
+# src/routes/home.js
+
+```javascript
+// Basic JS-only entry — no URL-referenced assets.
+// Uses `import()` for a code-split settings route so there's a real vendor
+// / async chunk for the resource-hint machinery to hint about.
+async function loadSettings() {
+	const mod = await import("./settings.js");
+	return mod.default;
+}
+
+console.log("home", loadSettings);
+```
+
+# src/routes/home-with-assets.js
+
+```javascript
+// Entry that references URL-based assets, so the `urlHints` parser rules
+// have something to match. With the rules in `webpack.config.js`:
+//   - font.woff2 → preload, as="font", type="font/woff2", fetchpriority="high"
+//   - hero/banner.jpg → preload, as="image", fetchpriority="high"
+//   - thumb.png → prefetch, fetchpriority="low"
+const font = new URL("../fonts/inter.woff2", import.meta.url);
+const hero = new URL("../hero/banner.jpg", import.meta.url);
+const thumb = new URL("../thumb.png", import.meta.url);
+
+// Explicit magic comment — wins over any `urlHints` rule for this URL.
+const iconOverride = new URL(
+	/* webpackPreload: true, webpackAs: "image" */ "../icon.png",
+	import.meta.url
+);
+
+console.log(font.href, hero.href, thumb.href, iconOverride.href);
+```
+
+# src/routes/home-with-css.js
+
+```javascript
+// The initial-graph CSS declares an `@font-face`; `parser.css.fontPreload`
+// auto-emits a `<link rel="preload" as="font">` for its primary src.
+import "../styles/app.css";
+
+console.log("home with css");
+```
+
+# src/styles/app.css
+
+```css
+@font-face {
+	font-family: "Inter";
+	src:
+		url("../fonts/inter.woff2") format("woff2"),
+		url("../fonts/inter.woff") format("woff");
+}
+
+body {
+	font-family: "Inter", sans-serif;
+}
+```
+
+# SSR: the manifest file
+
+With `output.resourceHints.manifest: "ssr-hints.json"`, webpack writes the
+manifest for you during the build — no stats plumbing needed:
+
+```js
+// dist/ssr/ssr-hints.json
+const manifest = require("./dist/ssr/ssr-hints.json");
+// { "home": [ { rel, href, as?, type?, media?, fetchPriority? }, ... ], "product": [ ... ] }
+```
+
+Prefer computing it in-process (e.g. custom filtering)? The same data is on
+`stats.entrypoints[name].resourceHints`:
+
+```js
+const webpack = require("webpack");
+const fs = require("fs");
+
+webpack(require("./webpack.config").find((c) => c.name === "ssr"), (err, stats) => {
+  if (err || stats.hasErrors()) return console.error(err || stats.toJson().errors);
+
+  const json = stats.toJson({
+    all: false,
+    entrypoints: true,
+    chunkGroupResourceHints: true
+  });
+  const manifest = {};
+  for (const [name, ep] of Object.entries(json.entrypoints)) {
+    manifest[name] = ep.resourceHints || [];
+  }
+  fs.writeFileSync("dist/ssr/hints.json", JSON.stringify(manifest, null, 2));
+});
+```
+
+Server:
+
+```js
+const escape = (s) => String(s).replace(/"/g, "&quot;");
+
+const renderHint = (h) => {
+  const attrs = [];
+  if (h.as) attrs.push(`as="${escape(h.as)}"`);
+  if (h.type) attrs.push(`type="${escape(h.type)}"`);
+  if (h.media) attrs.push(`media="${escape(h.media)}"`);
+  if (h.fetchPriority) attrs.push(`fetchpriority="${escape(h.fetchPriority)}"`);
+  return `<link rel="${h.rel}" href="${escape(h.href)}"${attrs.length ? " " + attrs.join(" ") : ""}>`;
+};
+
+app.get("/product/:id", (req, res) => {
+  res.type("html").send(`<!doctype html>
+<html>
+  <head>
+    ${(manifest.product || []).map(renderHint).join("\n    ")}
+    <title>Product</title>
+  </head>
+  <body>
+    <div id="root">${renderToString(<App id={req.params.id} />)}</div>
+    <script type="module" src="/static/product.js"></script>
+  </body>
+</html>`);
+});
+```
+
+# Async chunks
+
+`output.resourceHints` and `module.parser.<type>.urlHints` cover the
+**initial** graph only. Hints for chunks loaded via `import()` are their
+own subsystem — use `module.parser.javascript.dynamicImportPrefetch` /
+`dynamicImportPreload` / `dynamicImportFetchPriority`, or per-call
+`/* webpackPrefetch: true */` magic comments. Those route through
+webpack's existing on-demand chunk-load runtime. `dynamicImportCssPreload`
+is a CSS-only variant: it preloads a dynamically imported chunk's stylesheet
+(`as="style"`) in parallel with the chunk, without preloading its JS.
+
+# Precedence
+
+Highest wins:
+
+1. Per-URL magic comment (`webpackPreload: true`, `webpackAs: "font"`, …)
+2. `module.parser.<type>.urlHints` rule match
+3. Nothing (no hint emitted for that URL)
+
+For chunk hints, `output.resourceHints` is a single source of truth — the
+callback form receives auto defaults and can filter / add / rewrite them
+however you need.
+
+# Info
+
+## webpack output
+
+```
+auto:
+  asset runtime.5f6b82a0.js 5.38 KiB [emitted] [immutable] [javascript module] (name: runtime)
+  asset home.d194b971.js 1.12 KiB [emitted] [immutable] [javascript module] (name: data-9b425bba-0)
+  asset src_routes_settings_js.5d2b0446.chunk.js 883 bytes [emitted] [immutable] [javascript module]
+  asset home.374ae0f7.html 218 bytes [emitted] [immutable] (auxiliary name: home)
+  Entrypoint home 5.38 KiB (218 bytes) = runtime.5f6b82a0.js 1 auxiliary asset
+  Entrypoint data-9b425bba-0 6.5 KiB = runtime.5f6b82a0.js 5.38 KiB home.d194b971.js 1.12 KiB
+  runtime modules 2.91 KiB 6 modules
+  cacheable modules 98 bytes (html) 362 bytes (javascript)
+    data:text/html,<!doctype html><html><head><script src="./src/routes/home.js"></script></head><bod...(truncated) 98 bytes [built] [code generated]
+      [exports: default]
+      [used exports unknown]
+      entry data:text/html,<!doctype html><.. home
+    ./src/routes/home.js 328 bytes [built] [code generated]
+      [used exports unknown]
+      entry ./src/routes/home.js data-9b425bba-0
+    ./src/routes/settings.js 34 bytes [built] [code generated]
+      [exports: default]
+      [used exports unknown]
+      import() ./settings.js ./src/routes/home.js 5:19-42
+  auto (webpack X.X.X) compiled successfully
+
+prefetch:
+  asset runtime.5f6b82a0.js 5.38 KiB [emitted] [immutable] [javascript module] (name: runtime)
+  asset home.d194b971.js 1.12 KiB [emitted] [immutable] [javascript module] (name: data-9b425bba-0)
+  asset src_routes_settings_js.5d2b0446.chunk.js 883 bytes [emitted] [immutable] [javascript module]
+  asset home.1b7ad862.html 213 bytes [emitted] [immutable] (auxiliary name: home)
+  Entrypoint home 5.38 KiB (213 bytes) = runtime.5f6b82a0.js 1 auxiliary asset
+  Entrypoint data-9b425bba-0 6.5 KiB = runtime.5f6b82a0.js 5.38 KiB home.d194b971.js 1.12 KiB
+  runtime modules 2.91 KiB 6 modules
+  cacheable modules 98 bytes (html) 362 bytes (javascript)
+    data:text/html,<!doctype html><html><head><script src="./src/routes/home.js"></script></head><bod...(truncated) 98 bytes [built] [code generated]
+      [exports: default]
+      [used exports unknown]
+      entry data:text/html,<!doctype html><.. home
+    ./src/routes/home.js 328 bytes [built] [code generated]
+      [used exports unknown]
+      entry ./src/routes/home.js data-9b425bba-0
+    ./src/routes/settings.js 34 bytes [built] [code generated]
+      [exports: default]
+      [used exports unknown]
+      import() ./settings.js ./src/routes/home.js 5:19-42
+  prefetch (webpack X.X.X) compiled successfully
+
+custom-array:
+  asset runtime.fec1292a.js 5.38 KiB [emitted] [immutable] [javascript module] (name: runtime)
+  asset settings.eb9f5425.js 1.13 KiB [emitted] [immutable] [javascript module] (name: settings)
+  asset home.4f46cac0.js 1.1 KiB [emitted] [immutable] [javascript module] (name: data-9b425bba-0)
+  asset src_routes_settings_js.829bacee.chunk.js 901 bytes [emitted] [immutable] [javascript module]
+  asset home.b01c9c7f.html 585 bytes [emitted] [immutable] (auxiliary name: home)
+  Entrypoint home 5.38 KiB (585 bytes) = runtime.fec1292a.js 1 auxiliary asset
+  Entrypoint settings 6.51 KiB = runtime.fec1292a.js 5.38 KiB settings.eb9f5425.js 1.13 KiB
+  Entrypoint data-9b425bba-0 6.48 KiB = runtime.fec1292a.js 5.38 KiB home.4f46cac0.js 1.1 KiB
+  runtime modules 2.91 KiB 6 modules
+  cacheable modules 98 bytes (html) 362 bytes (javascript)
+    data:text/html,<!doctype html><html><head><script src="./src/routes/home.js"></script></head><bod...(truncated) 98 bytes [built] [code generated]
+      [exports: default]
+      [used exports unknown]
+      entry data:text/html,<!doctype html><.. home
+    ./src/routes/home.js 328 bytes [built] [code generated]
+      [used exports unknown]
+      entry ./src/routes/home.js data-9b425bba-0
+    ./src/routes/settings.js 34 bytes [built] [code generated]
+      [exports: default]
+      [used exports unknown]
+      import() ./settings.js ./src/routes/home.js 5:19-42
+      entry ./src/routes/settings.js settings
+  custom-array (webpack X.X.X) compiled successfully
+
+callback:
+  asset runtime.5f6b82a0.js 5.38 KiB [emitted] [immutable] [javascript module] (name: runtime)
+  asset home.d194b971.js 1.12 KiB [emitted] [immutable] [javascript module] (name: data-9b425bba-0)
+  asset src_routes_settings_js.5d2b0446.chunk.js 883 bytes [emitted] [immutable] [javascript module]
+  asset home.e32999a3.html 320 bytes [emitted] [immutable] (auxiliary name: home)
+  Entrypoint home 5.38 KiB (320 bytes) = runtime.5f6b82a0.js 1 auxiliary asset
+  Entrypoint data-9b425bba-0 6.5 KiB = runtime.5f6b82a0.js 5.38 KiB home.d194b971.js 1.12 KiB
+  runtime modules 2.91 KiB 6 modules
+  cacheable modules 98 bytes (html) 362 bytes (javascript)
+    data:text/html,<!doctype html><html><head><script src="./src/routes/home.js"></script></head><bod...(truncated) 98 bytes [built] [code generated]
+      [exports: default]
+      [used exports unknown]
+      entry data:text/html,<!doctype html><.. home
+    ./src/routes/home.js 328 bytes [built] [code generated]
+      [used exports unknown]
+      entry ./src/routes/home.js data-9b425bba-0
+    ./src/routes/settings.js 34 bytes [built] [code generated]
+      [exports: default]
+      [used exports unknown]
+      import() ./settings.js ./src/routes/home.js 5:19-42
+  callback (webpack X.X.X) compiled successfully
+
+url-hints:
+  assets by path assets/ 0 bytes
+    assets by path assets/*.png 0 bytes
+      asset assets/icon.31d6cfe0.png 0 bytes [emitted] [immutable] [from: src/icon.png] (auxiliary name: data-545c7cf9-0)
+      asset assets/thumb.31d6cfe0.png 0 bytes [emitted] [immutable] [from: src/thumb.png] (auxiliary name: data-545c7cf9-0)
+    asset assets/banner.31d6cfe0.jpg 0 bytes [emitted] [immutable] [from: src/hero/banner.jpg] (auxiliary name: data-545c7cf9-0)
+    asset assets/inter.31d6cfe0.woff2 0 bytes [emitted] [immutable] [from: src/fonts/inter.woff2] (auxiliary name: data-545c7cf9-0)
+  assets by path *.js 4.58 KiB
+    asset runtime.b17e07c3.js 3.13 KiB [emitted] [immutable] [javascript module] (name: runtime)
+    asset home.7144ad08.js 1.46 KiB [emitted] [immutable] [javascript module] (name: data-545c7cf9-0)
+  asset home.be606aef.html 576 bytes [emitted] [immutable] (auxiliary name: home)
+  Entrypoint home 3.13 KiB (576 bytes) = runtime.b17e07c3.js 1 auxiliary asset
+  Entrypoint data-545c7cf9-0 4.58 KiB = runtime.b17e07c3.js 3.13 KiB home.7144ad08.js 1.46 KiB 4 auxiliary assets
+  runtime modules 1.23 KiB 3 modules
+  modules by path ./src/ 4 bytes (asset) 778 bytes (javascript)
+    modules by path ./src/*.png 2 bytes
+      ./src/thumb.png 1 bytes [built] [code generated]
+        [no exports]
+        [used exports unknown]
+        new URL() ../thumb.png ./src/routes/home-with-assets.js 8:14-54
+      ./src/icon.png 1 bytes [built] [code generated]
+        [no exports]
+        [used exports unknown]
+        new URL() ../icon.png ./src/routes/home-with-assets.js 11:21-14:1
+    ./src/routes/home-with-assets.js 778 bytes [built] [code generated]
+      [used exports unknown]
+      entry ./src/routes/home-with-assets.js data-545c7cf9-0
+    ./src/fonts/inter.woff2 1 bytes [built] [code generated]
+      [no exports]
+      [used exports unknown]
+      new URL() ../fonts/inter.woff2 ./src/routes/home-with-assets.js 6:13-61
+    ./src/hero/banner.jpg 1 bytes [built] [code generated]
+      [no exports]
+      [used exports unknown]
+      new URL() ../hero/banner.jpg ./src/routes/home-with-assets.js 7:13-59
+  data:text/html,<!doctype html><html><head><script src="./src/routes/home-with-assets.js"></script...(truncated) 110 bytes [built] [code generated]
+    [exports: default]
+    [used exports unknown]
+    entry data:text/html,<!doctype html><.. home
+  url-hints (webpack X.X.X) compiled successfully
+
+url-hints-scoped:
+  assets by path assets/ 0 bytes
+    assets by path assets/*.png 0 bytes
+      asset assets/icon.31d6cfe0.png 0 bytes [emitted] [immutable] [from: src/icon.png] (auxiliary name: data-545c7cf9-0)
+      asset assets/thumb.31d6cfe0.png 0 bytes [emitted] [immutable] [from: src/thumb.png] (auxiliary name: data-545c7cf9-0)
+    asset assets/banner.31d6cfe0.jpg 0 bytes [emitted] [immutable] [from: src/hero/banner.jpg] (auxiliary name: data-545c7cf9-0)
+    asset assets/inter.31d6cfe0.woff2 0 bytes [emitted] [immutable] [from: src/fonts/inter.woff2] (auxiliary name: data-545c7cf9-0)
+  assets by path *.js 4.58 KiB
+    asset runtime.b17e07c3.js 3.13 KiB [emitted] [immutable] [javascript module] (name: runtime)
+    asset home.7144ad08.js 1.46 KiB [emitted] [immutable] [javascript module] (name: data-545c7cf9-0)
+  asset home.fe47d5e0.html 347 bytes [emitted] [immutable] (auxiliary name: home)
+  Entrypoint home 3.13 KiB (347 bytes) = runtime.b17e07c3.js 1 auxiliary asset
+  Entrypoint data-545c7cf9-0 4.58 KiB = runtime.b17e07c3.js 3.13 KiB home.7144ad08.js 1.46 KiB 4 auxiliary assets
+  runtime modules 1.23 KiB 3 modules
+  modules by path ./src/ 4 bytes (asset) 778 bytes (javascript)
+    modules by path ./src/*.png 2 bytes
+      ./src/thumb.png 1 bytes [built] [code generated]
+        [no exports]
+        [used exports unknown]
+        new URL() ../thumb.png ./src/routes/home-with-assets.js 8:14-54
+      ./src/icon.png 1 bytes [built] [code generated]
+        [no exports]
+        [used exports unknown]
+        new URL() ../icon.png ./src/routes/home-with-assets.js 11:21-14:1
+    ./src/routes/home-with-assets.js 778 bytes [built] [code generated]
+      [used exports unknown]
+      entry ./src/routes/home-with-assets.js data-545c7cf9-0
+    ./src/fonts/inter.woff2 1 bytes [built] [code generated]
+      [no exports]
+      [used exports unknown]
+      new URL() ../fonts/inter.woff2 ./src/routes/home-with-assets.js 6:13-61
+    ./src/hero/banner.jpg 1 bytes [built] [code generated]
+      [no exports]
+      [used exports unknown]
+      new URL() ../hero/banner.jpg ./src/routes/home-with-assets.js 7:13-59
+  data:text/html,<!doctype html><html><head><script src="./src/routes/home-with-assets.js"></script...(truncated) 110 bytes [built] [code generated]
+    [exports: default]
+    [used exports unknown]
+    entry data:text/html,<!doctype html><.. home
+  url-hints-scoped (webpack X.X.X) compiled successfully
+
+ssr:
+  assets by path assets/ 0 bytes
+    assets by path assets/*.jpg 0 bytes
+      asset assets/banner.31d6cfe0.jpg 0 bytes [emitted] [immutable] [from: src/hero/banner.jpg] (auxiliary name: home)
+      asset assets/product.31d6cfe0.jpg 0 bytes [emitted] [immutable] [from: src/hero/product.jpg] (auxiliary name: product)
+    assets by path assets/*.png 0 bytes
+      asset assets/icon.31d6cfe0.png 0 bytes [emitted] [immutable] [from: src/icon.png] (auxiliary name: home)
+      asset assets/thumb.31d6cfe0.png 0 bytes [emitted] [immutable] [from: src/thumb.png] (auxiliary name: home)
+    asset assets/inter.31d6cfe0.woff2 0 bytes [emitted] [immutable] [from: src/fonts/inter.woff2] (auxiliary name: home)
+  assets by path *.js 6.95 KiB
+    asset runtime.fc612537.js 3.91 KiB [emitted] [immutable] [javascript module] (name: runtime)
+    asset home.2a9a7b9b.js 2.35 KiB [emitted] [immutable] [javascript module] (name: home)
+    asset product.1d4822ef.js 705 bytes [emitted] [immutable] [javascript module] (name: product)
+  asset ssr-hints.json 699 bytes [emitted]
+  Entrypoint home 6.26 KiB = runtime.fc612537.js 3.91 KiB home.2a9a7b9b.js 2.35 KiB 4 auxiliary assets
+  Entrypoint product 4.6 KiB = runtime.fc612537.js 3.91 KiB product.1d4822ef.js 705 bytes 1 auxiliary asset
+  runtime modules 2.32 KiB 5 modules
+  cacheable modules 5 bytes (asset) 881 bytes (javascript)
+    asset modules 5 bytes
+      modules by path ./src/hero/*.jpg 2 bytes
+        ./src/hero/banner.jpg 1 bytes [built] [code generated]
+          [no exports]
+          [used exports unknown]
+          new URL() ../hero/banner.jpg ./src/routes/home-with-assets.js 7:13-59
+        ./src/hero/product.jpg 1 bytes [built] [code generated]
+          [no exports]
+          [used exports unknown]
+          new URL() ../hero/product.jpg ./src/routes/product.js 1:16-63
+      modules by path ./src/*.png 2 bytes
+        ./src/thumb.png 1 bytes [built] [code generated]
+          [no exports]
+          [used exports unknown]
+          new URL() ../thumb.png ./src/routes/home-with-assets.js 8:14-54
+        ./src/icon.png 1 bytes [built] [code generated]
+          [no exports]
+          [used exports unknown]
+          new URL() ../icon.png ./src/routes/home-with-assets.js 11:21-14:1
+      ./src/fonts/inter.woff2 1 bytes [built] [code generated]
+        [no exports]
+        [used exports unknown]
+        new URL() ../fonts/inter.woff2 ./src/routes/home-with-assets.js 6:13-61
+    javascript modules 881 bytes
+      ./src/routes/home-with-assets.js 778 bytes [built] [code generated]
+        [used exports unknown]
+        entry ./src/routes/home-with-assets.js home
+      ./src/routes/product.js 103 bytes [built] [code generated]
+        [used exports unknown]
+        entry ./src/routes/product.js product
+  ssr (webpack X.X.X) compiled successfully
+
+font-preload:
+  assets by path *.js 4.38 KiB
+    asset runtime.cf1d8057.js 3.4 KiB [emitted] [immutable] [javascript module] (name: runtime)
+    asset home.efb74a0a.js 994 bytes [emitted] [immutable] [javascript module] (name: data-d6cdf5c7-0)
+  assets by path assets/ 0 bytes
+    asset assets/inter.31d6cfe0.woff 0 bytes [emitted] [immutable] [from: src/fonts/inter.woff] (auxiliary name: data-d6cdf5c7-0)
+    asset assets/inter.31d6cfe0.woff2 0 bytes [emitted] [immutable] [from: src/fonts/inter.woff2] (auxiliary name: data-d6cdf5c7-0)
+  asset home.23e88c72.html 354 bytes [emitted] [immutable] (auxiliary name: home)
+  asset home.cc28d3e3.css 315 bytes [emitted] [immutable] (name: data-d6cdf5c7-0)
+  Entrypoint home 3.4 KiB (354 bytes) = runtime.cf1d8057.js 1 auxiliary asset
+  Entrypoint data-d6cdf5c7-0 4.68 KiB = runtime.cf1d8057.js 3.4 KiB home.efb74a0a.js 994 bytes home.cc28d3e3.css 315 bytes 2 auxiliary assets
+  runtime modules 1.41 KiB 5 modules
+  cacheable modules 205 bytes (javascript) 2 bytes (asset) 84 bytes (asset-url) 107 bytes (html) 181 bytes (css)
+    modules by path ./src/ 205 bytes (javascript) 2 bytes (asset) 84 bytes (asset-url)
+      ./src/routes/home-with-css.js 205 bytes [built] [code generated]
+        [no exports]
+        [used exports unknown]
+        entry ./src/routes/home-with-css.js data-d6cdf5c7-0
+      ./src/fonts/inter.woff2 1 bytes (asset) 42 bytes (asset-url) [built] [code generated]
+        [no exports]
+        [used exports unknown]
+        css url() ../fonts/inter.woff2 css ./src/styles/app.css 4:6-28
+      ./src/fonts/inter.woff 1 bytes (asset) 42 bytes (asset-url) [built] [code generated]
+        [no exports]
+        [used exports unknown]
+        css url() ../fonts/inter.woff css ./src/styles/app.css 5:6-27
+    data:text/html,<!doctype html><html><head><script src="./src/routes/home-with-css.js"></script></...(truncated) 107 bytes [built] [code generated]
+      [exports: default]
+      [used exports unknown]
+      entry data:text/html,<!doctype html><.. home
+    css ./src/styles/app.css 181 bytes [built] [code generated]
+      [no exports]
+      [used exports unknown]
+      harmony side effect evaluation ../styles/app.css ./src/routes/home-with-css.js 3:0-27
+  font-preload (webpack X.X.X) compiled successfully
+
+none:
+  asset runtime.5f6b82a0.js 5.38 KiB [emitted] [immutable] [javascript module] (name: runtime)
+  asset home.d194b971.js 1.12 KiB [emitted] [immutable] [javascript module] (name: data-9b425bba-0)
+  asset src_routes_settings_js.5d2b0446.chunk.js 883 bytes [emitted] [immutable] [javascript module]
+  asset home.1035f203.html 165 bytes [emitted] [immutable] (auxiliary name: home)
+  Entrypoint home 5.38 KiB (165 bytes) = runtime.5f6b82a0.js 1 auxiliary asset
+  Entrypoint data-9b425bba-0 6.5 KiB = runtime.5f6b82a0.js 5.38 KiB home.d194b971.js 1.12 KiB
+  runtime modules 2.91 KiB 6 modules
+  cacheable modules 98 bytes (html) 362 bytes (javascript)
+    data:text/html,<!doctype html><html><head><script src="./src/routes/home.js"></script></head><bod...(truncated) 98 bytes [built] [code generated]
+      [exports: default]
+      [used exports unknown]
+      entry data:text/html,<!doctype html><.. home
+    ./src/routes/home.js 328 bytes [built] [code generated]
+      [used exports unknown]
+      entry ./src/routes/home.js data-9b425bba-0
+    ./src/routes/settings.js 34 bytes [built] [code generated]
+      [exports: default]
+      [used exports unknown]
+      import() ./settings.js ./src/routes/home.js 5:19-42
+  none (webpack X.X.X) compiled successfully
+
+url-hints-global:
+  assets by path assets/ 0 bytes
+    assets by path assets/*.png 0 bytes
+      asset assets/icon.31d6cfe0.png 0 bytes [emitted] [immutable] [from: src/icon.png] (auxiliary name: data-545c7cf9-0)
+      asset assets/thumb.31d6cfe0.png 0 bytes [emitted] [immutable] [from: src/thumb.png] (auxiliary name: data-545c7cf9-0)
+    asset assets/banner.31d6cfe0.jpg 0 bytes [emitted] [immutable] [from: src/hero/banner.jpg] (auxiliary name: data-545c7cf9-0)
+    asset assets/inter.31d6cfe0.woff2 0 bytes [emitted] [immutable] [from: src/fonts/inter.woff2] (auxiliary name: data-545c7cf9-0)
+  assets by path *.js 4.58 KiB
+    asset runtime.b17e07c3.js 3.13 KiB [emitted] [immutable] [javascript module] (name: runtime)
+    asset home.7144ad08.js 1.46 KiB [emitted] [immutable] [javascript module] (name: data-545c7cf9-0)
+  asset home.abc7ecde.html 558 bytes [emitted] [immutable] (auxiliary name: home)
+  Entrypoint home 3.13 KiB (558 bytes) = runtime.b17e07c3.js 1 auxiliary asset
+  Entrypoint data-545c7cf9-0 4.58 KiB = runtime.b17e07c3.js 3.13 KiB home.7144ad08.js 1.46 KiB 4 auxiliary assets
+  runtime modules 1.23 KiB 3 modules
+  modules by path ./src/ 4 bytes (asset) 778 bytes (javascript)
+    modules by path ./src/*.png 2 bytes
+      ./src/thumb.png 1 bytes [built] [code generated]
+        [no exports]
+        [used exports unknown]
+        new URL() ../thumb.png ./src/routes/home-with-assets.js 8:14-54
+      ./src/icon.png 1 bytes [built] [code generated]
+        [no exports]
+        [used exports unknown]
+        new URL() ../icon.png ./src/routes/home-with-assets.js 11:21-14:1
+    ./src/routes/home-with-assets.js 778 bytes [built] [code generated]
+      [used exports unknown]
+      entry ./src/routes/home-with-assets.js data-545c7cf9-0
+    ./src/fonts/inter.woff2 1 bytes [built] [code generated]
+      [no exports]
+      [used exports unknown]
+      new URL() ../fonts/inter.woff2 ./src/routes/home-with-assets.js 6:13-61
+    ./src/hero/banner.jpg 1 bytes [built] [code generated]
+      [no exports]
+      [used exports unknown]
+      new URL() ../hero/banner.jpg ./src/routes/home-with-assets.js 7:13-59
+  data:text/html,<!doctype html><html><head><script src="./src/routes/home-with-assets.js"></script...(truncated) 110 bytes [built] [code generated]
+    [exports: default]
+    [used exports unknown]
+    entry data:text/html,<!doctype html><.. home
+  url-hints-global (webpack X.X.X) compiled successfully
+
+async-css-preload:
+  assets by path *.js 14.6 KiB
+    asset runtime.a3fcb987.js 11.6 KiB [emitted] [immutable] [javascript module] (name: runtime)
+    asset mid.b131f8a3.chunk.js 1.08 KiB [emitted] [immutable] [javascript module] (name: mid)
+    asset home.04ea17c0.js 1.08 KiB [emitted] [immutable] [javascript module] (name: data-f953a09c-0)
+    asset styled-route.7b25afbd.chunk.js 884 bytes [emitted] [immutable] [javascript module] (name: styled-route)
+  assets by chunk 0 bytes (auxiliary name: styled-route)
+    asset 31d6cfe0d16ae931b73c.woff 0 bytes [emitted] [immutable] [from: src/fonts/inter.woff] (auxiliary name: styled-route)
+    asset 31d6cfe0d16ae931b73c.woff2 0 bytes [emitted] [immutable] [from: src/fonts/inter.woff2] (auxiliary name: styled-route)
+  asset styled-route.84a7fce8.chunk.css 313 bytes [emitted] [immutable] (name: styled-route)
+  asset home.0933cb0a.html 218 bytes [emitted] [immutable] (auxiliary name: home)
+  Entrypoint home 11.6 KiB (218 bytes) = runtime.a3fcb987.js 1 auxiliary asset
+  Entrypoint data-f953a09c-0 12.7 KiB = runtime.a3fcb987.js 11.6 KiB home.04ea17c0.js 1.08 KiB
+  runtime modules 7.46 KiB 10 modules
+  cacheable modules 460 bytes (javascript) 2 bytes (asset) 84 bytes (asset-url) 104 bytes (html) 181 bytes (css)
+    modules by path ./src/ 460 bytes (javascript) 2 bytes (asset) 84 bytes (asset-url)
+      javascript modules 460 bytes
+        ./src/routes/async-host.js 310 bytes [built] [code generated]
+          [used exports unknown]
+          entry ./src/routes/async-host.js data-f953a09c-0
+        ./src/routes/async-mid.js 90 bytes [built] [code generated]
+          [exports: default]
+          [used exports unknown]
+          import() ./async-mid.js ./src/routes/async-host.js 4:0-54
+        ./src/routes/async-styled.js 60 bytes [built] [code generated]
+          [exports: default]
+          [used exports unknown]
+          import() ./async-styled.js ./src/routes/async-mid.js 2:1-67
+      asset modules 2 bytes (asset) 84 bytes (asset-url)
+        ./src/fonts/inter.woff2 1 bytes (asset) 42 bytes (asset-url) [built] [code generated]
+          [no exports]
+          [used exports unknown]
+          css url() ../fonts/inter.woff2 css ./src/styles/app.css 4:6-28
+        ./src/fonts/inter.woff 1 bytes (asset) 42 bytes (asset-url) [built] [code generated]
+          [no exports]
+          [used exports unknown]
+          css url() ../fonts/inter.woff css ./src/styles/app.css 5:6-27
+    data:text/html,<!doctype html><html><head><script src="./src/routes/async-host.js"></script></hea...(truncated) 104 bytes [built] [code generated]
+      [exports: default]
+      [used exports unknown]
+      entry data:text/html,<!doctype html><.. home
+    css ./src/styles/app.css 181 bytes [built] [code generated]
+      [no exports]
+      [used exports unknown]
+      harmony side effect evaluation ../styles/app.css ./src/routes/async-styled.js 1:0-27
+  async-css-preload (webpack X.X.X) compiled successfully
+
+auto-preconnect:
+  asset runtime.5f6b82a0.js 5.38 KiB [emitted] [immutable] [javascript module] (name: runtime)
+  asset home.d194b971.js 1.12 KiB [emitted] [immutable] [javascript module] (name: data-9b425bba-0)
+  asset src_routes_settings_js.5d2b0446.chunk.js 883 bytes [emitted] [immutable] [javascript module]
+  asset home.81810f84.html 290 bytes [emitted] [immutable] (auxiliary name: home)
+  Entrypoint home 5.38 KiB (290 bytes) = runtime.5f6b82a0.js 1 auxiliary asset
+  Entrypoint data-9b425bba-0 6.5 KiB = runtime.5f6b82a0.js 5.38 KiB home.d194b971.js 1.12 KiB
+  runtime modules 2.91 KiB 6 modules
+  cacheable modules 98 bytes (html) 362 bytes (javascript)
+    data:text/html,<!doctype html><html><head><script src="./src/routes/home.js"></script></head><bod...(truncated) 98 bytes [built] [code generated]
+      [exports: default]
+      [used exports unknown]
+      entry data:text/html,<!doctype html><.. home
+    ./src/routes/home.js 328 bytes [built] [code generated]
+      [used exports unknown]
+      entry ./src/routes/home.js data-9b425bba-0
+    ./src/routes/settings.js 34 bytes [built] [code generated]
+      [exports: default]
+      [used exports unknown]
+      import() ./settings.js ./src/routes/home.js 5:19-42
+  auto-preconnect (webpack X.X.X) compiled successfully
+
+object-form:
+  assets by path assets/ 0 bytes
+    assets by path assets/*.png 0 bytes
+      asset assets/icon.31d6cfe0.png 0 bytes [emitted] [immutable] [from: src/icon.png] (auxiliary name: data-545c7cf9-0)
+      asset assets/thumb.31d6cfe0.png 0 bytes [emitted] [immutable] [from: src/thumb.png] (auxiliary name: data-545c7cf9-0)
+    asset assets/banner.31d6cfe0.jpg 0 bytes [emitted] [immutable] [from: src/hero/banner.jpg] (auxiliary name: data-545c7cf9-0)
+    asset assets/inter.31d6cfe0.woff2 0 bytes [emitted] [immutable] [from: src/fonts/inter.woff2] (auxiliary name: data-545c7cf9-0)
+  assets by path *.js 4.58 KiB
+    asset runtime.b17e07c3.js 3.13 KiB [emitted] [immutable] [javascript module] (name: runtime)
+    asset home.7144ad08.js 1.46 KiB [emitted] [immutable] [javascript module] (name: data-545c7cf9-0)
+  asset home.8279ee09.html 1.16 KiB [emitted] [immutable] (auxiliary name: home)
+  asset ssr-hints.json 667 bytes [emitted]
+  Entrypoint home 3.13 KiB (1.16 KiB) = runtime.b17e07c3.js 1 auxiliary asset
+  Entrypoint data-545c7cf9-0 4.58 KiB = runtime.b17e07c3.js 3.13 KiB home.7144ad08.js 1.46 KiB 4 auxiliary assets
+  runtime modules 1.23 KiB 3 modules
+  modules by path ./src/ 4 bytes (asset) 778 bytes (javascript)
+    modules by path ./src/*.png 2 bytes
+      ./src/thumb.png 1 bytes [built] [code generated]
+        [no exports]
+        [used exports unknown]
+        new URL() ../thumb.png ./src/routes/home-with-assets.js 8:14-54
+      ./src/icon.png 1 bytes [built] [code generated]
+        [no exports]
+        [used exports unknown]
+        new URL() ../icon.png ./src/routes/home-with-assets.js 11:21-14:1
+    ./src/routes/home-with-assets.js 778 bytes [built] [code generated]
+      [used exports unknown]
+      entry ./src/routes/home-with-assets.js data-545c7cf9-0
+    ./src/fonts/inter.woff2 1 bytes [built] [code generated]
+      [no exports]
+      [used exports unknown]
+      new URL() ../fonts/inter.woff2 ./src/routes/home-with-assets.js 6:13-61
+    ./src/hero/banner.jpg 1 bytes [built] [code generated]
+      [no exports]
+      [used exports unknown]
+      new URL() ../hero/banner.jpg ./src/routes/home-with-assets.js 7:13-59
+  data:text/html,<!doctype html><html><head><script src="./src/routes/home-with-assets.js"></script...(truncated) 110 bytes [built] [code generated]
+    [exports: default]
+    [used exports unknown]
+    entry data:text/html,<!doctype html><.. home
+  object-form (webpack X.X.X) compiled successfully
+
+csp-no-polyfill:
+  asset runtime.5dd98cae.js 9.56 KiB [emitted] [immutable] [javascript module] (name: runtime)
+  asset home.1138e8e8.js 1.19 KiB [emitted] [immutable] [javascript module] (name: data-9b425bba-0)
+  asset src_routes_settings_js.8431b3dc.chunk.js 905 bytes [emitted] [immutable] [javascript module]
+  asset home.99db7148.html 218 bytes [emitted] [immutable] (auxiliary name: home)
+  Entrypoint home 9.56 KiB (218 bytes) = runtime.5dd98cae.js 1 auxiliary asset
+  Entrypoint data-9b425bba-0 10.8 KiB = runtime.5dd98cae.js 9.56 KiB home.1138e8e8.js 1.19 KiB
+  runtime modules 6.01 KiB 9 modules
+  cacheable modules 98 bytes (html) 362 bytes (javascript)
+    data:text/html,<!doctype html><html><head><script src="./src/routes/home.js"></script></head><bod...(truncated) 98 bytes [built] [code generated]
+      [exports: default]
+      [used exports unknown]
+      entry data:text/html,<!doctype html><.. home
+    ./src/routes/home.js 328 bytes [built] [code generated]
+      [used exports unknown]
+      entry ./src/routes/home.js data-9b425bba-0
+    ./src/routes/settings.js 34 bytes [built] [code generated]
+      [exports: default]
+      [used exports unknown]
+      import() ./settings.js ./src/routes/home.js 5:19-42
+  csp-no-polyfill (webpack X.X.X) compiled successfully
+
+async-js-css-preload:
+  assets by path *.js 15.6 KiB
+    asset runtime.063eb108.js 12.6 KiB [emitted] [immutable] [javascript module] (name: runtime)
+    asset mid.28a1c432.chunk.js 1.08 KiB [emitted] [immutable] [javascript module] (name: mid)
+    asset home.d13edc42.js 1.08 KiB [emitted] [immutable] [javascript module] (name: data-f953a09c-0)
+    asset styled-route.7b25afbd.chunk.js 884 bytes [emitted] [immutable] [javascript module] (name: styled-route)
+  assets by chunk 0 bytes (auxiliary name: styled-route)
+    asset 31d6cfe0d16ae931b73c.woff 0 bytes [emitted] [immutable] [from: src/fonts/inter.woff] (auxiliary name: styled-route)
+    asset 31d6cfe0d16ae931b73c.woff2 0 bytes [emitted] [immutable] [from: src/fonts/inter.woff2] (auxiliary name: styled-route)
+  asset styled-route.84a7fce8.chunk.css 313 bytes [emitted] [immutable] (name: styled-route)
+  asset home.22ed2ef3.html 218 bytes [emitted] [immutable] (auxiliary name: home)
+  Entrypoint home 12.6 KiB (218 bytes) = runtime.063eb108.js 1 auxiliary asset
+  Entrypoint data-f953a09c-0 13.7 KiB = runtime.063eb108.js 12.6 KiB home.d13edc42.js 1.08 KiB
+  runtime modules 8.23 KiB 10 modules
+  cacheable modules 460 bytes (javascript) 2 bytes (asset) 84 bytes (asset-url) 104 bytes (html) 181 bytes (css)
+    modules by path ./src/ 460 bytes (javascript) 2 bytes (asset) 84 bytes (asset-url)
+      javascript modules 460 bytes
+        ./src/routes/async-host.js 310 bytes [built] [code generated]
+          [used exports unknown]
+          entry ./src/routes/async-host.js data-f953a09c-0
+        ./src/routes/async-mid.js 90 bytes [built] [code generated]
+          [exports: default]
+          [used exports unknown]
+          import() ./async-mid.js ./src/routes/async-host.js 4:0-54
+        ./src/routes/async-styled.js 60 bytes [built] [code generated]
+          [exports: default]
+          [used exports unknown]
+          import() ./async-styled.js ./src/routes/async-mid.js 2:1-67
+      asset modules 2 bytes (asset) 84 bytes (asset-url)
+        ./src/fonts/inter.woff2 1 bytes (asset) 42 bytes (asset-url) [built] [code generated]
+          [no exports]
+          [used exports unknown]
+          css url() ../fonts/inter.woff2 css ./src/styles/app.css 4:6-28
+        ./src/fonts/inter.woff 1 bytes (asset) 42 bytes (asset-url) [built] [code generated]
+          [no exports]
+          [used exports unknown]
+          css url() ../fonts/inter.woff css ./src/styles/app.css 5:6-27
+    data:text/html,<!doctype html><html><head><script src="./src/routes/async-host.js"></script></hea...(truncated) 104 bytes [built] [code generated]
+      [exports: default]
+      [used exports unknown]
+      entry data:text/html,<!doctype html><.. home
+    css ./src/styles/app.css 181 bytes [built] [code generated]
+      [no exports]
+      [used exports unknown]
+      harmony side effect evaluation ../styles/app.css ./src/routes/async-styled.js 1:0-27
+  async-js-css-preload (webpack X.X.X) compiled successfully
+
+esm-default:
+  asset runtime.5f6b82a0.js 5.38 KiB [emitted] [immutable] [javascript module] (name: runtime)
+  asset home.d194b971.js 1.12 KiB [emitted] [immutable] [javascript module] (name: data-9b425bba-0)
+  asset src_routes_settings_js.5d2b0446.chunk.js 883 bytes [emitted] [immutable] [javascript module]
+  asset home.374ae0f7.html 218 bytes [emitted] [immutable] (auxiliary name: home)
+  Entrypoint home 5.38 KiB (218 bytes) = runtime.5f6b82a0.js 1 auxiliary asset
+  Entrypoint data-9b425bba-0 6.5 KiB = runtime.5f6b82a0.js 5.38 KiB home.d194b971.js 1.12 KiB
+  runtime modules 2.91 KiB 6 modules
+  cacheable modules 98 bytes (html) 362 bytes (javascript)
+    data:text/html,<!doctype html><html><head><script src="./src/routes/home.js"></script></head><bod...(truncated) 98 bytes [built] [code generated]
+      [exports: default]
+      [used exports unknown]
+      entry data:text/html,<!doctype html><.. home
+    ./src/routes/home.js 328 bytes [built] [code generated]
+      [used exports unknown]
+      entry ./src/routes/home.js data-9b425bba-0
+    ./src/routes/settings.js 34 bytes [built] [code generated]
+      [exports: default]
+      [used exports unknown]
+      import() ./settings.js ./src/routes/home.js 5:19-42
+  esm-default (webpack X.X.X) compiled successfully
+```

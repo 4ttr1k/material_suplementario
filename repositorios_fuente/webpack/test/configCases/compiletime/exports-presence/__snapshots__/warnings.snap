@@ -1,0 +1,14 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`warnings 1`] = `
+Array [
+  "export 'NotHere' (reexported as 'NotHere') was not found in '../stub' (possible exports: default)",
+  "export 'NoNo' (imported as 'NoNo') was not found in '../stub' (possible exports: default)",
+  "export 'NoNo' (imported as 'NoNo') was not found in '../stub' (possible exports: default)",
+  "export 'a' (imported as 'ns') was not found in './stub' (possible exports: default)",
+  "export 'a' (imported as 'ns') was not found in './stub' (possible exports: default)",
+  "export 'a' (imported as 'ns') was not found in './stub' (possible exports: default)",
+  "export 'a' (imported as 'ns') was not found in './stub' (possible exports: default)",
+  "export 'a' (imported as 'ns') was not found in './stub' (possible exports: default)",
+]
+`;

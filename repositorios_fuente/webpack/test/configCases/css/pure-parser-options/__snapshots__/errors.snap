@@ -1,0 +1,13 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`errors 1`] = `
+Array [
+  "Selector \\"body\\" is not pure (pure selectors must contain at least one local class or id)",
+  "Selector \\":global(.after-import)\\" is not pure (pure selectors must contain at least one local class or id)",
+  "Selector \\"body\\" is not pure (pure selectors must contain at least one local class or id)",
+  "Selector \\".ok,
+section\\" is not pure (pure selectors must contain at least one local class or id)",
+  "Selector \\":global(.only-global)\\" is not pure (pure selectors must contain at least one local class or id)",
+  "Selector \\"span\\" is not pure (pure selectors must contain at least one local class or id)",
+]
+`;

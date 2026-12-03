@@ -1,0 +1,58 @@
+import type {ChildProcess} from 'node:child_process';
+import {expectTypeOf, expectError} from 'nz';
+import {execa, type Result, type Subprocess} from '../../index.js';
+
+const subprocess = execa('unicorns');
+expectTypeOf(subprocess).toBeAssignableTo<Subprocess>();
+expectTypeOf(await subprocess).toBe<Result<{}>>();
+
+expectTypeOf(subprocess.pid).toBe<number | undefined>();
+expectTypeOf(subprocess.nodeChildProcess).toBe<ChildProcess>();
+subprocess.nodeChildProcess.on('exit', () => undefined);
+subprocess.nodeChildProcess.once('exit', () => undefined);
+subprocess.nodeChildProcess.ref();
+subprocess.nodeChildProcess.unref();
+subprocess.nodeChildProcess.send('message');
+subprocess.nodeChildProcess.disconnect();
+expectTypeOf(subprocess.nodeChildProcess.connected).toBe<boolean>();
+expectTypeOf(subprocess.nodeChildProcess.exitCode).toBe<number | null>();
+expectTypeOf(subprocess.nodeChildProcess.signalCode).toBe<NodeJS.Signals | null>();
+expectTypeOf(subprocess.nodeChildProcess.killed).toBe<boolean>();
+expectTypeOf(subprocess.nodeChildProcess.spawnargs).toBe<string[]>();
+expectTypeOf(subprocess.nodeChildProcess.spawnfile).toBe<string>();
+expectError(subprocess.on('exit', () => undefined));
+expectError(subprocess.once('exit', () => undefined));
+expectError(subprocess.ref());
+expectError(subprocess.unref());
+expectError(subprocess.send('message'));
+expectError(subprocess.disconnect());
+expectError(subprocess.connected);
+expectError(subprocess.channel);
+expectError(subprocess.exitCode);
+expectError(subprocess.signalCode);
+expectError(subprocess.killed);
+expectError(subprocess.spawnargs);
+expectError(subprocess.spawnfile);
+
+expectTypeOf(subprocess.kill()).toBe<boolean>();
+subprocess.kill('SIGKILL');
+subprocess.kill(undefined);
+subprocess.kill(new Error('test'));
+subprocess.kill('SIGKILL', new Error('test'));
+subprocess.kill(undefined, new Error('test'));
+expectError(subprocess.kill(null));
+expectError(subprocess.kill(0n));
+expectError(subprocess.kill('Sigkill'));
+expectError(subprocess.kill('sigkill'));
+expectError(subprocess.kill('SIGOTHER'));
+expectError(subprocess.kill('SIGEMT'));
+expectError(subprocess.kill('SIGCLD'));
+expectError(subprocess.kill('SIGRT1'));
+expectError(subprocess.kill([new Error('test')]));
+expectError(subprocess.kill({message: 'test'}));
+expectError(subprocess.kill(undefined, {}));
+expectError(subprocess.kill('SIGKILL', {}));
+expectError(subprocess.kill(null, new Error('test')));
+
+const ipcSubprocess = execa('unicorns', {ipc: true});
+expectTypeOf(ipcSubprocess).toBeAssignableTo<Subprocess>();

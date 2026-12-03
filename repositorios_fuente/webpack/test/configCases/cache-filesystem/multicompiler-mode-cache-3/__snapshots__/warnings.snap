@@ -1,0 +1,8 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`warnings 1`] = `
+Array [
+  "Please set unique \\"cache.name\\" option. Name \\"filesystem\\" already used.",
+  "Compiler with name \\"3rd compiler\\" doesn't use unique cache name. Please set unique \\"cache.name\\" option. Name \\"filesystem\\" already used.",
+]
+`;
