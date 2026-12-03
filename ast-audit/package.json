@@ -1,0 +1,8 @@
+{
+  "name": "dependencias-criticas-ast-audit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Auditoria AST de dependencias JavaScript y TypeScript para la aplicacion Java UTP",
+  "scripts": {"audit": "node audit.js"},
+  "dependencies": {"typescript": "5.9.3"}
+}

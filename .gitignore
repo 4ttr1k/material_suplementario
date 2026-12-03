@@ -1,0 +1,14 @@
+﻿# Archivos compilados de Java
+bin/
+*.class
+
+# Dependencias de Node.js
+node_modules/
+ast-audit/node_modules/
+
+# Archivos temporales y registros
+*.log
+*.tmp
+
+# Configuración local de Eclipse
+.metadata/
