@@ -1,0 +1,5168 @@
+﻿{
+  "../package.json": [],
+  "../schemas/WebpackOptions.check.js": [],
+  "../schemas/WebpackOptions.json": [],
+  "../schemas/plugins/BannerPlugin.check.js": [],
+  "../schemas/plugins/BannerPlugin.json": [],
+  "../schemas/plugins/HtmlGeneratorOptions.check.js": [],
+  "../schemas/plugins/HtmlParserOptions.check.js": [],
+  "../schemas/plugins/IgnorePlugin.check.js": [],
+  "../schemas/plugins/IgnorePlugin.json": [],
+  "../schemas/plugins/LoaderOptionsPlugin.check.js": [],
+  "../schemas/plugins/LoaderOptionsPlugin.json": [],
+  "../schemas/plugins/ManifestPlugin.check.js": [],
+  "../schemas/plugins/ManifestPlugin.json": [],
+  "../schemas/plugins/ProgressPlugin.check.js": [],
+  "../schemas/plugins/ProgressPlugin.json": [],
+  "../schemas/plugins/SSRManifestPlugin.check.js": [],
+  "../schemas/plugins/SSRManifestPlugin.json": [],
+  "../schemas/plugins/SourceMapDevToolPlugin.check.js": [],
+  "../schemas/plugins/SourceMapDevToolPlugin.json": [],
+  "../schemas/plugins/WatchIgnorePlugin.check.js": [],
+  "../schemas/plugins/WatchIgnorePlugin.json": [],
+  "../schemas/plugins/asset/AssetGeneratorOptions.check.js": [],
+  "../schemas/plugins/asset/AssetInlineGeneratorOptions.check.js": [],
+  "../schemas/plugins/asset/AssetParserOptions.check.js": [],
+  "../schemas/plugins/asset/AssetResourceGeneratorOptions.check.js": [],
+  "../schemas/plugins/container/ContainerPlugin.check.js": [],
+  "../schemas/plugins/container/ContainerPlugin.json": [],
+  "../schemas/plugins/container/ContainerReferencePlugin.check.js": [],
+  "../schemas/plugins/container/ContainerReferencePlugin.json": [],
+  "../schemas/plugins/container/ExternalsType.check.js": [],
+  "../schemas/plugins/container/ModuleFederationPlugin.check.js": [],
+  "../schemas/plugins/container/ModuleFederationPlugin.json": [],
+  "../schemas/plugins/css/CssAutoOrModuleParserOptions.check.js": [],
+  "../schemas/plugins/css/CssGeneratorOptions.check.js": [],
+  "../schemas/plugins/css/CssModuleGeneratorOptions.check.js": [],
+  "../schemas/plugins/css/CssModuleParserOptions.check.js": [],
+  "../schemas/plugins/css/CssParserOptions.check.js": [],
+  "../schemas/plugins/debug/ProfilingPlugin.check.js": [],
+  "../schemas/plugins/debug/ProfilingPlugin.json": [],
+  "../schemas/plugins/define/DotenvPluginOptions.check.js": [],
+  "../schemas/plugins/dll/DllPlugin.check.js": [],
+  "../schemas/plugins/dll/DllPlugin.json": [],
+  "../schemas/plugins/dll/DllReferencePlugin.check.js": [],
+  "../schemas/plugins/dll/DllReferencePlugin.json": [],
+  "../schemas/plugins/ids/HashedModuleIdsPlugin.check.js": [],
+  "../schemas/plugins/ids/HashedModuleIdsPlugin.json": [],
+  "../schemas/plugins/ids/OccurrenceChunkIdsPlugin.check.js": [],
+  "../schemas/plugins/ids/OccurrenceChunkIdsPlugin.json": [],
+  "../schemas/plugins/ids/OccurrenceModuleIdsPlugin.check.js": [],
+  "../schemas/plugins/ids/OccurrenceModuleIdsPlugin.json": [],
+  "../schemas/plugins/json/JsonModulesPluginGenerator.check.js": [],
+  "../schemas/plugins/json/JsonModulesPluginGenerator.json": [],
+  "../schemas/plugins/json/JsonModulesPluginParser.check.js": [],
+  "../schemas/plugins/json/JsonModulesPluginParser.json": [],
+  "../schemas/plugins/optimize/AggressiveSplittingPlugin.check.js": [],
+  "../schemas/plugins/optimize/AggressiveSplittingPlugin.json": [],
+  "../schemas/plugins/optimize/LimitChunkCountPlugin.check.js": [],
+  "../schemas/plugins/optimize/LimitChunkCountPlugin.json": [],
+  "../schemas/plugins/optimize/MergeDuplicateChunksPlugin.check.js": [],
+  "../schemas/plugins/optimize/MergeDuplicateChunksPlugin.json": [],
+  "../schemas/plugins/optimize/MinChunkSizePlugin.check.js": [],
+  "../schemas/plugins/optimize/MinChunkSizePlugin.json": [],
+  "../schemas/plugins/output/CleanOptions.check.js": [],
+  "../schemas/plugins/schemes/HttpUriPlugin.check.js": [],
+  "../schemas/plugins/schemes/HttpUriPlugin.json": [],
+  "../schemas/plugins/schemes/VirtualUrlPlugin.check.js": [],
+  "../schemas/plugins/schemes/VirtualUrlPlugin.json": [],
+  "../schemas/plugins/sharing/ConsumeSharedPlugin.check.js": [],
+  "../schemas/plugins/sharing/ConsumeSharedPlugin.json": [],
+  "../schemas/plugins/sharing/ProvideSharedPlugin.check.js": [],
+  "../schemas/plugins/sharing/ProvideSharedPlugin.json": [],
+  "Chunk.js": [
+    "graph/Chunk.js"
+  ],
+  "ChunkGraph.js": [
+    "graph/ChunkGraph.js"
+  ],
+  "Compilation.js": [
+    "cache/CacheFacade.js",
+    "errors/BuildCycleError.js",
+    "errors/ChunkRenderError.js",
+    "errors/CodeGenerationError.js",
+    "errors/ErrorHelpers.js",
+    "errors/HookWebpackError.js",
+    "errors/InvalidChunkNameWarning.js",
+    "errors/ModuleDependencyError.js",
+    "errors/ModuleDependencyWarning.js",
+    "errors/ModuleHashingError.js",
+    "errors/ModuleNotFoundError.js",
+    "errors/ModuleRestoreError.js",
+    "errors/ModuleStoreError.js",
+    "errors/WebpackError.js",
+    "fs/FileSystemInfo.js",
+    "graph/Chunk.js",
+    "graph/ChunkGraph.js",
+    "graph/ChunkGroup.js",
+    "graph/Dependency.js",
+    "graph/Entrypoint.js",
+    "graph/ExportsInfo.js",
+    "graph/ModuleGraph.js",
+    "graph/buildChunkGraph.js",
+    "logging/Logger.js",
+    "module/CodeGenerationResults.js",
+    "module/Module.js",
+    "module/ModuleProfile.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/NormalModule.js",
+    "optimize/LazyBarrels.js",
+    "runtime/RuntimeGlobals.js",
+    "stats/Stats.js",
+    "stats/StatsFactory.js",
+    "stats/StatsPrinter.js",
+    "template/ChunkTemplate.js",
+    "template/DependencyTemplates.js",
+    "template/MainTemplate.js",
+    "template/ModuleTemplate.js",
+    "template/RuntimeTemplate.js",
+    "template/getRenderManifestEntryPathWithInfo.js",
+    "util/ArrayHelpers.js",
+    "util/AsyncQueue.js",
+    "util/LazySet.js",
+    "util/MapHelpers.js",
+    "util/ParallelismFactorCalculator.js",
+    "util/WeakTupleMap.js",
+    "util/async.js",
+    "util/buildDiagnostics.js",
+    "util/cleverMerge.js",
+    "util/comparators.js",
+    "util/createHash.js",
+    "util/deprecation.js",
+    "util/identifier.js",
+    "util/memoize.js",
+    "util/processAsyncTree.js",
+    "util/runtime.js",
+    "util/source.js"
+  ],
+  "Compiler.js": [
+    "Compilation.js",
+    "cache/Cache.js",
+    "cache/CacheFacade.js",
+    "context/ContextModuleFactory.js",
+    "errors/AssetOutsideOutputPathError.js",
+    "errors/ConcurrentCompilationError.js",
+    "errors/WebpackError.js",
+    "fs/fs.js",
+    "graph/ChunkGraph.js",
+    "graph/ModuleGraph.js",
+    "index.js",
+    "logging/Logger.js",
+    "module/NormalModuleFactory.js",
+    "output/allowOutside.js",
+    "resolve/ResolverFactory.js",
+    "stats/Stats.js",
+    "util/RequestShortener.js",
+    "util/async.js",
+    "util/identifier.js",
+    "util/memoize.js",
+    "util/parseJson.js",
+    "util/source.js",
+    "util/validateSchema.js",
+    "watch/Watching.js"
+  ],
+  "Dependency.js": [
+    "graph/Dependency.js"
+  ],
+  "DependencyTemplate.js": [
+    "template/DependencyTemplate.js"
+  ],
+  "EntryPlugin.js": [
+    "entry/EntryPlugin.js"
+  ],
+  "Entrypoint.js": [
+    "graph/Entrypoint.js"
+  ],
+  "ExternalsPlugin.js": [
+    "externals/ExternalsPlugin.js"
+  ],
+  "FileSystemInfo.js": [
+    "fs/FileSystemInfo.js"
+  ],
+  "HotUpdateChunk.js": [
+    "graph/HotUpdateChunk.js"
+  ],
+  "InitFragment.js": [
+    "template/InitFragment.js"
+  ],
+  "LibraryTemplatePlugin.js": [
+    "library/LibraryTemplatePlugin.js"
+  ],
+  "ModuleFactory.js": [
+    "module/ModuleFactory.js"
+  ],
+  "ModuleFilenameHelpers.js": [
+    "devtool/ModuleFilenameHelpers.js"
+  ],
+  "ModuleNotFoundError.js": [
+    "errors/ModuleNotFoundError.js"
+  ],
+  "MultiCompiler.js": [
+    "errors/ConcurrentCompilationError.js",
+    "errors/WebpackError.js",
+    "stats/MultiStats.js",
+    "util/ArrayQueue.js",
+    "util/async.js",
+    "util/memoize.js",
+    "watch/MultiWatching.js"
+  ],
+  "NormalModule.js": [
+    "module/NormalModule.js"
+  ],
+  "NullFactory.js": [
+    "module/NullFactory.js"
+  ],
+  "ProgressPlugin.js": [
+    "logging/ProgressPlugin.js"
+  ],
+  "RawModule.js": [
+    "module/RawModule.js"
+  ],
+  "RequestShortener.js": [
+    "util/RequestShortener.js"
+  ],
+  "ResolverFactory.js": [
+    "resolve/ResolverFactory.js"
+  ],
+  "RuntimeGlobals.js": [
+    "runtime/RuntimeGlobals.js"
+  ],
+  "RuntimeModule.js": [
+    "runtime/RuntimeModule.js"
+  ],
+  "RuntimeTemplate.js": [
+    "template/RuntimeTemplate.js"
+  ],
+  "SingleEntryPlugin.js": [
+    "entry/EntryPlugin.js"
+  ],
+  "WebpackError.js": [
+    "errors/WebpackError.js"
+  ],
+  "asset/AssetBytesGenerator.js": [
+    "module/Generator.js",
+    "module/ModuleSourceTypeConstants.js",
+    "optimize/ConcatenationScope.js",
+    "runtime/RuntimeGlobals.js"
+  ],
+  "asset/AssetBytesParser.js": [
+    "module/Parser.js"
+  ],
+  "asset/AssetGenerator.js": [
+    "graph/isDependencyKind.js",
+    "module/Generator.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "optimize/ConcatenationScope.js",
+    "runtime/RuntimeGlobals.js",
+    "template/TemplatedPathPlugin.js",
+    "util/URLAbsoluteSpecifier.js",
+    "util/createHash.js",
+    "util/dataURL.js",
+    "util/identifier.js",
+    "util/memoize.js",
+    "util/mimeTypes.js",
+    "util/nonNumericOnlyHash.js",
+    "util/publicPathPlaceholder.js",
+    "util/source.js"
+  ],
+  "asset/AssetModule.js": [
+    "module/NormalModule.js",
+    "util/makeSerializable.js"
+  ],
+  "asset/AssetModulesPlugin.js": [
+    "../schemas/WebpackOptions.json",
+    "../schemas/plugins/asset/AssetGeneratorOptions.check.js",
+    "../schemas/plugins/asset/AssetInlineGeneratorOptions.check.js",
+    "../schemas/plugins/asset/AssetParserOptions.check.js",
+    "../schemas/plugins/asset/AssetResourceGeneratorOptions.check.js",
+    "asset/AssetBytesGenerator.js",
+    "asset/AssetBytesParser.js",
+    "asset/AssetGenerator.js",
+    "asset/AssetModule.js",
+    "asset/AssetParser.js",
+    "asset/AssetSourceGenerator.js",
+    "asset/AssetSourceParser.js",
+    "asset/WebManifestGenerator.js",
+    "asset/WebManifestParser.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "util/comparators.js",
+    "util/createHash.js",
+    "util/identifier.js",
+    "util/lazyModule.js",
+    "util/preloadModuleType.js",
+    "util/publicPathPlaceholder.js"
+  ],
+  "asset/AssetParser.js": [
+    "module/Parser.js"
+  ],
+  "asset/AssetSourceGenerator.js": [
+    "module/Generator.js",
+    "module/ModuleSourceTypeConstants.js",
+    "optimize/ConcatenationScope.js",
+    "runtime/RuntimeGlobals.js",
+    "util/publicPathPlaceholder.js"
+  ],
+  "asset/AssetSourceParser.js": [
+    "module/Parser.js"
+  ],
+  "asset/RawDataUrlModule.js": [
+    "module/Module.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "util/makeSerializable.js"
+  ],
+  "asset/WebManifestGenerator.js": [
+    "asset/AssetGenerator.js",
+    "module/ModuleSourceTypeConstants.js",
+    "util/createHash.js",
+    "util/nonNumericOnlyHash.js",
+    "util/publicPathPlaceholder.js"
+  ],
+  "asset/WebManifestParser.js": [
+    "dependencies/html/HtmlSourceDependency.js",
+    "javascript/syntax.js",
+    "module/Parser.js",
+    "util/identifier.js"
+  ],
+  "async-modules/AsyncModuleHelpers.js": [
+    "graph/isDependencyKind.js"
+  ],
+  "async-modules/AwaitDependenciesInitFragment.js": [
+    "runtime/RuntimeGlobals.js",
+    "template/InitFragment.js",
+    "template/Template.js"
+  ],
+  "async-modules/InferAsyncModulesPlugin.js": [
+    "graph/isDependencyKind.js"
+  ],
+  "async-modules/isGeneratorLowered.js": [],
+  "bun/BunTargetPlugin.js": [
+    "externals/ExternalsPlugin.js",
+    "node/nodeBuiltins.js"
+  ],
+  "cache/AddBuildDependenciesPlugin.js": [],
+  "cache/AddManagedPathsPlugin.js": [],
+  "cache/Cache.js": [
+    "errors/HookWebpackError.js"
+  ],
+  "cache/CacheFacade.js": [
+    "cache/getLazyHashedEtag.js",
+    "cache/mergeEtags.js",
+    "util/async.js"
+  ],
+  "cache/IdleFileCachePlugin.js": [
+    "cache/Cache.js",
+    "logging/ProgressPlugin.js"
+  ],
+  "cache/MemoryCachePlugin.js": [
+    "cache/Cache.js"
+  ],
+  "cache/MemoryWithGcCachePlugin.js": [
+    "cache/Cache.js"
+  ],
+  "cache/PackFileCacheStrategy.js": [
+    "fs/FileSystemInfo.js",
+    "logging/ProgressPlugin.js",
+    "serialization/FileMiddleware.js",
+    "serialization/SerializerMiddleware.js",
+    "util/LazySet.js",
+    "util/formatSize.js",
+    "util/makeSerializable.js",
+    "util/memoize.js",
+    "util/serialization.js"
+  ],
+  "cache/ResolverCachePlugin.js": [
+    "resolve/getResolveOptionsKey.js",
+    "util/LazySet.js",
+    "util/makeSerializable.js"
+  ],
+  "cache/getLazyHashedEtag.js": [
+    "util/createHash.js"
+  ],
+  "cache/mergeEtags.js": [],
+  "config/OptionsApply.js": [],
+  "config/PlatformPlugin.js": [],
+  "config/WebpackOptionsApply.js": [
+    "WebpackError.js",
+    "asset/AssetModulesPlugin.js",
+    "async-modules/InferAsyncModulesPlugin.js",
+    "bun/BunTargetPlugin.js",
+    "cache/AddBuildDependenciesPlugin.js",
+    "cache/AddManagedPathsPlugin.js",
+    "cache/IdleFileCachePlugin.js",
+    "cache/MemoryCachePlugin.js",
+    "cache/MemoryWithGcCachePlugin.js",
+    "cache/PackFileCacheStrategy.js",
+    "cache/ResolverCachePlugin.js",
+    "config/OptionsApply.js",
+    "css/CssModulesPlugin.js",
+    "define/DefinePlugin.js",
+    "define/DotenvPlugin.js",
+    "deno/DenoTargetPlugin.js",
+    "dependencies/amd/AMDPlugin.js",
+    "dependencies/amd/RequireJsStuffPlugin.js",
+    "dependencies/commonjs/CommonJsPlugin.js",
+    "dependencies/commonjs/RequireEnsurePlugin.js",
+    "dependencies/commonjs/RequireIncludePlugin.js",
+    "dependencies/context/ImportMetaContextPlugin.js",
+    "dependencies/context/RequireContextPlugin.js",
+    "dependencies/esm/ESMModulesPlugin.js",
+    "dependencies/import-meta/ImportMetaPlugin.js",
+    "dependencies/import/ImportPlugin.js",
+    "dependencies/system/SystemPlugin.js",
+    "dependencies/url/URLPlugin.js",
+    "dependencies/worker/WorkerAndWorkletPlugin.js",
+    "devtool/EvalDevToolModulePlugin.js",
+    "devtool/EvalSourceMapDevToolPlugin.js",
+    "devtool/SourceMapDevToolPlugin.js",
+    "diagnostics/IgnoreWarningsPlugin.js",
+    "diagnostics/NoEmitOnErrorsPlugin.js",
+    "diagnostics/WarnCaseSensitiveModulesPlugin.js",
+    "diagnostics/WarnDeprecatedOptionPlugin.js",
+    "diagnostics/WarnNoModeSetPlugin.js",
+    "electron/ElectronTargetPlugin.js",
+    "entry/EntryOptionPlugin.js",
+    "esm/ModuleChunkFormatPlugin.js",
+    "externals/ExternalsPlugin.js",
+    "hmr/LazyCompilationPlugin.js",
+    "html/HtmlModulesPlugin.js",
+    "ids/DeterministicChunkIdsPlugin.js",
+    "ids/DeterministicModuleIdsPlugin.js",
+    "ids/HashedModuleIdsPlugin.js",
+    "ids/NamedChunkIdsPlugin.js",
+    "ids/NamedModuleIdsPlugin.js",
+    "ids/NaturalChunkIdsPlugin.js",
+    "ids/NaturalModuleIdsPlugin.js",
+    "ids/OccurrenceChunkIdsPlugin.js",
+    "ids/OccurrenceModuleIdsPlugin.js",
+    "ids/RecordIdsPlugin.js",
+    "javascript/APIPlugin.js",
+    "javascript/ArrayPushCallbackChunkFormatPlugin.js",
+    "javascript/CommonJsChunkFormatPlugin.js",
+    "javascript/CompatibilityPlugin.js",
+    "javascript/ConstPlugin.js",
+    "javascript/EnableChunkLoadingPlugin.js",
+    "javascript/ExportsInfoApiPlugin.js",
+    "javascript/JavascriptMetaInfoPlugin.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "javascript/UseStrictPlugin.js",
+    "javascript/WebpackIsIncludedPlugin.js",
+    "json/JsonModulesPlugin.js",
+    "library/EnableLibraryPlugin.js",
+    "loaders/LoaderPlugin.js",
+    "node/NodeStuffPlugin.js",
+    "node/NodeTargetPlugin.js",
+    "optimize/CircularModulesPlugin.js",
+    "optimize/ConstExportsPlugin.js",
+    "optimize/EnsureChunkConditionsPlugin.js",
+    "optimize/FlagDependencyExportsPlugin.js",
+    "optimize/FlagDependencyUsagePlugin.js",
+    "optimize/FlagIncludedChunksPlugin.js",
+    "optimize/InnerGraphPlugin.js",
+    "optimize/MangleExportsPlugin.js",
+    "optimize/MergeDuplicateChunksPlugin.js",
+    "optimize/ModuleConcatenationPlugin.js",
+    "optimize/RealContentHashPlugin.js",
+    "optimize/RemoveEmptyChunksPlugin.js",
+    "optimize/RemoveParentModulesPlugin.js",
+    "optimize/RuntimeChunkPlugin.js",
+    "optimize/SideEffectsFlagPlugin.js",
+    "optimize/SplitChunksPlugin.js",
+    "output/CleanPlugin.js",
+    "output/CopyPlugin.js",
+    "performance/AnalyzableBailoutsPlugin.js",
+    "performance/AsyncChunkWaterfallsPlugin.js",
+    "performance/BroadContextsPlugin.js",
+    "performance/CacheEffectivenessPlugin.js",
+    "performance/ConflictingResourceHintsPlugin.js",
+    "performance/DuplicateModulesPlugin.js",
+    "performance/DuplicatePackagesPlugin.js",
+    "performance/DynamicExportsPlugin.js",
+    "performance/EmbeddedSourceMapsPlugin.js",
+    "performance/EvalUsagePlugin.js",
+    "performance/HotspotsPlugin.js",
+    "performance/InlinedAssetsPlugin.js",
+    "performance/LargeModulesPlugin.js",
+    "performance/LegacyJavascriptPlugin.js",
+    "performance/MissingSideEffectsPlugin.js",
+    "performance/MissingSourceMapsPlugin.js",
+    "performance/MixedExportsPlugin.js",
+    "performance/OsDependentRuleWarningPlugin.js",
+    "performance/PureAnnotationsPlugin.js",
+    "performance/RedundantDynamicImportsPlugin.js",
+    "performance/ScopeHoistingBailoutsPlugin.js",
+    "performance/SizeLimitsPlugin.js",
+    "performance/SplitChunksCappedPlugin.js",
+    "performance/TinyChunksPlugin.js",
+    "performance/TopLevelThisPlugin.js",
+    "performance/UnsplitVendorsPlugin.js",
+    "performance/UnusedAliasesPlugin.js",
+    "performance/UnusedAssetsPlugin.js",
+    "performance/UnusedDefinesPlugin.js",
+    "performance/UnusedExternalsPlugin.js",
+    "performance/UnusedFederationPlugin.js",
+    "performance/UnusedModulesPlugin.js",
+    "performance/UnusedReexportsPlugin.js",
+    "performance/UnusedRuleWarningPlugin.js",
+    "prefetch/ChunkPrefetchPreloadPlugin.js",
+    "prefetch/ResourceHintPlugin.js",
+    "resolve/NormalModuleReplacementPlugin.js",
+    "runtime/RuntimePlugin.js",
+    "schemes/DataUriPlugin.js",
+    "schemes/FileUriPlugin.js",
+    "schemes/HttpUriPlugin.js",
+    "stats/DefaultStatsFactoryPlugin.js",
+    "stats/DefaultStatsPresetPlugin.js",
+    "stats/DefaultStatsPrinterPlugin.js",
+    "template/ModuleInfoHeaderPlugin.js",
+    "template/RuntimeTemplate.js",
+    "template/TemplatedPathPlugin.js",
+    "util/cleverMerge.js",
+    "util/globUtils.js",
+    "util/identifier.js",
+    "util/memoize.js",
+    "wasm-sync/WasmFinalizeExportsPlugin.js",
+    "wasm-sync/WebAssemblyModulesPlugin.js",
+    "wasm/AsyncWebAssemblyModulesPlugin.js",
+    "wasm/EnableWasmLoadingPlugin.js"
+  ],
+  "config/WebpackOptionsDefaulter.js": [
+    "config/defaults.js",
+    "config/normalization.js"
+  ],
+  "config/browserslistTargetHandler.js": [],
+  "config/cli.js": [
+    "../schemas/WebpackOptions.json"
+  ],
+  "config/defaults.js": [
+    "../schemas/WebpackOptions.json",
+    "config/getClaimedAssetTypes.js",
+    "config/target.js",
+    "css/cssMinify.js",
+    "html/htmlMinify.js",
+    "html/xmlMinify.js",
+    "javascript/jsMinify.js",
+    "javascript/terser-option-names.js",
+    "json/jsonMinify.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "rules/RuleSetCompiler.js",
+    "template/Template.js",
+    "util/cleverMerge.js"
+  ],
+  "config/defineConfig.js": [],
+  "config/getClaimedAssetTypes.js": [
+    "devtool/ModuleFilenameHelpers.js"
+  ],
+  "config/normalization.js": [
+    "util/globUtils.js",
+    "util/identifier.js",
+    "util/memoize.js"
+  ],
+  "config/target.js": [
+    "config/browserslistTargetHandler.js",
+    "util/memoize.js"
+  ],
+  "config/validateSchema.js": [],
+  "container/ContainerEntryDependency.js": [
+    "graph/Dependency.js",
+    "util/makeSerializable.js"
+  ],
+  "container/ContainerEntryModule.js": [
+    "container/ContainerExposedDependency.js",
+    "dependencies/core/StaticExportsDependency.js",
+    "graph/AsyncDependenciesBlock.js",
+    "module/Module.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js",
+    "util/makeSerializable.js"
+  ],
+  "container/ContainerEntryModuleFactory.js": [
+    "container/ContainerEntryModule.js",
+    "module/ModuleFactory.js"
+  ],
+  "container/ContainerExposedDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "container/ContainerPlugin.js": [
+    "../schemas/plugins/container/ContainerPlugin.check.js",
+    "../schemas/plugins/container/ContainerPlugin.json",
+    "container/ContainerEntryDependency.js",
+    "container/ContainerEntryModuleFactory.js",
+    "container/ContainerExposedDependency.js",
+    "container/ModuleFederationPlugin.js",
+    "container/options.js",
+    "util/memoize.js"
+  ],
+  "container/ContainerReferencePlugin.js": [
+    "../schemas/plugins/container/ContainerReferencePlugin.check.js",
+    "../schemas/plugins/container/ContainerReferencePlugin.json",
+    "container/FallbackDependency.js",
+    "container/FallbackItemDependency.js",
+    "container/FallbackModuleFactory.js",
+    "container/RemoteModule.js",
+    "container/RemoteRuntimeModule.js",
+    "container/RemoteToExternalDependency.js",
+    "container/declaredRemotes.js",
+    "container/options.js",
+    "externals/ExternalModule.js",
+    "externals/ExternalsPlugin.js",
+    "runtime/RuntimeGlobals.js"
+  ],
+  "container/FallbackDependency.js": [
+    "graph/Dependency.js",
+    "util/makeSerializable.js"
+  ],
+  "container/FallbackItemDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "container/FallbackModule.js": [
+    "container/FallbackItemDependency.js",
+    "module/Module.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js",
+    "util/makeSerializable.js"
+  ],
+  "container/FallbackModuleFactory.js": [
+    "container/FallbackModule.js",
+    "module/ModuleFactory.js"
+  ],
+  "container/HoistContainerReferencesPlugin.js": [
+    "container/ModuleFederationPlugin.js",
+    "graph/isDependencyKind.js",
+    "optimize/OptimizationStages.js",
+    "util/memoize.js",
+    "util/runtime.js"
+  ],
+  "container/ModuleFederationPlugin.js": [
+    "../schemas/plugins/container/ExternalsType.check.js",
+    "../schemas/plugins/container/ModuleFederationPlugin.check.js",
+    "../schemas/plugins/container/ModuleFederationPlugin.json",
+    "container/ContainerPlugin.js",
+    "container/ContainerReferencePlugin.js",
+    "container/HoistContainerReferencesPlugin.js",
+    "sharing/SharePlugin.js",
+    "util/createHooksRegistry.js"
+  ],
+  "container/RemoteModule.js": [
+    "container/FallbackDependency.js",
+    "container/RemoteToExternalDependency.js",
+    "module/Module.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "util/makeSerializable.js"
+  ],
+  "container/RemoteRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js",
+    "util/comparators.js",
+    "util/identifier.js"
+  ],
+  "container/RemoteToExternalDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "container/declaredRemotes.js": [],
+  "container/options.js": [],
+  "context/ContextExclusionPlugin.js": [],
+  "context/ContextModule.js": [
+    "async-modules/AsyncModuleHelpers.js",
+    "dependencies/core/ImportPhase.js",
+    "dependencies/helpers/referencedExports.js",
+    "errors/HookWebpackError.js",
+    "errors/WebpackError.js",
+    "graph/AsyncDependenciesBlock.js",
+    "module/Module.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js",
+    "util/comparators.js",
+    "util/identifier.js",
+    "util/makeSerializable.js",
+    "util/property.js"
+  ],
+  "context/ContextModuleFactory.js": [
+    "context/ContextModule.js",
+    "dependencies/context/ContextElementDependency.js",
+    "fs/fs.js",
+    "module/ModuleFactory.js",
+    "util/LazySet.js",
+    "util/async.js",
+    "util/cleverMerge.js",
+    "util/deprecation.js",
+    "util/globUtils.js",
+    "util/identifier.js",
+    "util/memoize.js"
+  ],
+  "context/ContextReplacementPlugin.js": [
+    "dependencies/context/ContextElementDependency.js",
+    "fs/fs.js"
+  ],
+  "css/CssGenerator.js": [
+    "css/CssModulesPlugin.js",
+    "devtool/ModuleFilenameHelpers.js",
+    "graph/ExportsInfo.js",
+    "graph/isDependencyKind.js",
+    "module/Generator.js",
+    "module/ModuleSourceTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "template/InitFragment.js",
+    "template/Template.js",
+    "template/TemplatedPathPlugin.js",
+    "util/createMappings.js",
+    "util/identifier.js",
+    "util/property.js",
+    "util/publicPathPlaceholder.js"
+  ],
+  "css/CssInjectStyleRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js",
+    "util/createHooksRegistry.js"
+  ],
+  "css/CssLoadingRuntimeModule.js": [
+    "css/CssModulesPlugin.js",
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js",
+    "util/compileBooleanMatcher.js",
+    "util/createHooksRegistry.js",
+    "util/identifier.js",
+    "util/runtime.js"
+  ],
+  "css/CssModule.js": [
+    "module/NormalModule.js",
+    "util/makeSerializable.js"
+  ],
+  "css/CssModulesPlugin.js": [
+    "../schemas/WebpackOptions.json",
+    "../schemas/plugins/css/CssAutoOrModuleParserOptions.check.js",
+    "../schemas/plugins/css/CssGeneratorOptions.check.js",
+    "../schemas/plugins/css/CssModuleGeneratorOptions.check.js",
+    "../schemas/plugins/css/CssModuleParserOptions.check.js",
+    "../schemas/plugins/css/CssParserOptions.check.js",
+    "css/CssGenerator.js",
+    "css/CssInjectStyleRuntimeModule.js",
+    "css/CssLoadingRuntimeModule.js",
+    "css/CssModule.js",
+    "css/CssParser.js",
+    "css/syntax.js",
+    "dependencies/core/StaticExportsDependency.js",
+    "dependencies/css/CssIcssExportDependency.js",
+    "dependencies/css/CssIcssImportDependency.js",
+    "dependencies/css/CssIcssSymbolDependency.js",
+    "dependencies/css/CssImportDependency.js",
+    "dependencies/css/CssUrlDependency.js",
+    "errors/HookWebpackError.js",
+    "errors/WebpackError.js",
+    "graph/isDependencyKind.js",
+    "hmr/HotModuleReplacementPlugin.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "module/NormalModule.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js",
+    "template/TemplatedPathPlugin.js",
+    "util/comparators.js",
+    "util/createHash.js",
+    "util/createHooksRegistry.js",
+    "util/identifier.js",
+    "util/implicitTypeLoaderFallback.js",
+    "util/lazyModule.js",
+    "util/memoize.js",
+    "util/nonNumericOnlyHash.js",
+    "util/preloadModuleType.js",
+    "util/publicPathPlaceholder.js",
+    "util/removeBOM.js"
+  ],
+  "css/CssParser.js": [
+    "css/data.js",
+    "css/syntax.js",
+    "css/topologicalSort.js",
+    "dependencies/core/ConstDependency.js",
+    "dependencies/core/StaticExportsDependency.js",
+    "dependencies/css/CssIcssExportDependency.js",
+    "dependencies/css/CssIcssImportDependency.js",
+    "dependencies/css/CssIcssSymbolDependency.js",
+    "dependencies/css/CssImportDependency.js",
+    "dependencies/css/CssUrlDependency.js",
+    "errors/CommentCompilationWarning.js",
+    "errors/ModuleDependencyError.js",
+    "errors/ModuleDependencyWarning.js",
+    "errors/UnsupportedFeatureWarning.js",
+    "errors/WebpackError.js",
+    "module/ModuleTypeConstants.js",
+    "module/Parser.js",
+    "prefetch/ResourceHintPlugin.js",
+    "util/LocConverter.js",
+    "util/identifier.js",
+    "util/magicComment.js",
+    "util/memoize.js",
+    "util/mimeTypes.js",
+    "util/publicPathPlaceholder.js"
+  ],
+  "css/CssServerStylesRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js"
+  ],
+  "css/conventions.js": [],
+  "css/cssMinify.js": [
+    "webpack.js"
+  ],
+  "css/data.js": [
+    "util/memoize.js"
+  ],
+  "css/mergeImportConditions.js": [
+    "css/syntax.js",
+    "util/createHash.js"
+  ],
+  "css/syntax-parser.js": [
+    "css/data.js",
+    "util/LocConverter.js",
+    "util/haltVisitors.js",
+    "util/identifier.js"
+  ],
+  "css/syntax-printer.js": [
+    "css/data.js",
+    "css/syntax-parser.js",
+    "module/ModuleSourceTypeConstants.js",
+    "util/SourceProcessor.js",
+    "util/dataURL.js"
+  ],
+  "css/syntax.js": [
+    "css/syntax-parser.js",
+    "css/syntax-printer.js",
+    "util/SourceProcessor.js"
+  ],
+  "css/topologicalSort.js": [],
+  "debug/ProfilingPlugin.js": [
+    "../schemas/plugins/debug/ProfilingPlugin.check.js",
+    "../schemas/plugins/debug/ProfilingPlugin.json",
+    "css/CssModulesPlugin.js",
+    "fs/fs.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "module/ModuleTypeConstants.js",
+    "util/identifier.js"
+  ],
+  "define/DefinePlugin.js": [
+    "dependencies/core/ConstDependency.js",
+    "errors/WebpackError.js",
+    "javascript/BasicEvaluatedExpression.js",
+    "javascript/JavascriptParser.js",
+    "javascript/JavascriptParserHelpers.js",
+    "javascript/syntax.js",
+    "module/ModuleTypeConstants.js",
+    "module/NormalModule.js",
+    "runtime/RuntimeGlobals.js",
+    "util/buildDiagnostics.js",
+    "util/createHash.js",
+    "util/createHooksRegistry.js"
+  ],
+  "define/DotenvPlugin.js": [
+    "../schemas/WebpackOptions.json",
+    "../schemas/plugins/define/DotenvPluginOptions.check.js",
+    "errors/DotenvExpansionError.js",
+    "errors/DotenvFileError.js",
+    "fs/FileSystemInfo.js",
+    "fs/fs.js"
+  ],
+  "define/EnvironmentPlugin.js": [
+    "define/DefinePlugin.js",
+    "errors/WebpackError.js"
+  ],
+  "deno/DenoTargetPlugin.js": [
+    "externals/ExternalsPlugin.js",
+    "node/nodeBuiltins.js"
+  ],
+  "dependencies/ConstDependency.js": [
+    "dependencies/core/ConstDependency.js"
+  ],
+  "dependencies/ContextElementDependency.js": [
+    "dependencies/context/ContextElementDependency.js"
+  ],
+  "dependencies/EntryDependency.js": [
+    "entry/EntryDependency.js"
+  ],
+  "dependencies/ModuleDependency.js": [
+    "dependencies/core/ModuleDependency.js"
+  ],
+  "dependencies/NullDependency.js": [
+    "dependencies/core/NullDependency.js"
+  ],
+  "dependencies/StaticExportsDependency.js": [
+    "dependencies/core/StaticExportsDependency.js"
+  ],
+  "dependencies/amd/AMDDefineDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "runtime/RuntimeGlobals.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/amd/AMDDefineDependencyParserPlugin.js": [
+    "dependencies/amd/AMDDefineDependency.js",
+    "dependencies/amd/AMDRequireArrayDependency.js",
+    "dependencies/amd/AMDRequireContextDependency.js",
+    "dependencies/amd/AMDRequireItemDependency.js",
+    "dependencies/amd/LocalModuleDependency.js",
+    "dependencies/amd/LocalModulesHelpers.js",
+    "dependencies/context/ContextDependencyHelpers.js",
+    "dependencies/core/ConstDependency.js",
+    "dependencies/helpers/DynamicExports.js",
+    "javascript/syntax.js",
+    "runtime/RuntimeGlobals.js",
+    "util/buildDiagnostics.js"
+  ],
+  "dependencies/amd/AMDPlugin.js": [
+    "dependencies/amd/AMDDefineDependency.js",
+    "dependencies/amd/AMDDefineDependencyParserPlugin.js",
+    "dependencies/amd/AMDRequireArrayDependency.js",
+    "dependencies/amd/AMDRequireContextDependency.js",
+    "dependencies/amd/AMDRequireDependenciesBlockParserPlugin.js",
+    "dependencies/amd/AMDRequireDependency.js",
+    "dependencies/amd/AMDRequireItemDependency.js",
+    "dependencies/amd/AMDRuntimeModules.js",
+    "dependencies/amd/LocalModuleDependency.js",
+    "dependencies/amd/UnsupportedDependency.js",
+    "dependencies/core/ConstDependency.js",
+    "javascript/JavascriptParserHelpers.js",
+    "module/ModuleTypeConstants.js",
+    "runtime/RuntimeGlobals.js"
+  ],
+  "dependencies/amd/AMDRequireArrayDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "graph/isDependencyKind.js",
+    "template/DependencyTemplate.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/amd/AMDRequireContextDependency.js": [
+    "dependencies/context/ContextDependency.js",
+    "dependencies/context/ContextDependencyTemplateAsRequireCall.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/amd/AMDRequireDependenciesBlock.js": [
+    "graph/AsyncDependenciesBlock.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/amd/AMDRequireDependenciesBlockParserPlugin.js": [
+    "dependencies/amd/AMDRequireArrayDependency.js",
+    "dependencies/amd/AMDRequireContextDependency.js",
+    "dependencies/amd/AMDRequireDependenciesBlock.js",
+    "dependencies/amd/AMDRequireDependency.js",
+    "dependencies/amd/AMDRequireItemDependency.js",
+    "dependencies/amd/LocalModuleDependency.js",
+    "dependencies/amd/LocalModulesHelpers.js",
+    "dependencies/amd/UnsupportedDependency.js",
+    "dependencies/context/ContextDependencyHelpers.js",
+    "dependencies/core/ConstDependency.js",
+    "dependencies/helpers/getFunctionExpression.js",
+    "dependencies/helpers/getFunctionNode.js",
+    "errors/UnsupportedFeatureWarning.js",
+    "javascript/syntax.js",
+    "runtime/RuntimeGlobals.js",
+    "util/memoize.js"
+  ],
+  "dependencies/amd/AMDRequireDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "runtime/RuntimeGlobals.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/amd/AMDRequireItemDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "dependencies/core/ModuleDependencyTemplateAsRequireId.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/amd/AMDRuntimeModules.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js"
+  ],
+  "dependencies/amd/LocalModule.js": [
+    "util/makeSerializable.js"
+  ],
+  "dependencies/amd/LocalModuleDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "javascript/replaceExpression.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/amd/LocalModulesHelpers.js": [
+    "dependencies/amd/LocalModule.js"
+  ],
+  "dependencies/amd/RequireJsStuffPlugin.js": [
+    "dependencies/core/ConstDependency.js",
+    "javascript/JavascriptParserHelpers.js",
+    "module/ModuleTypeConstants.js",
+    "runtime/RuntimeGlobals.js"
+  ],
+  "dependencies/amd/UnsupportedDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/commonjs/CommonJsDependencyHelpers.js": [
+    "runtime/RuntimeGlobals.js",
+    "util/property.js"
+  ],
+  "dependencies/commonjs/CommonJsExportRequireDependency.js": [
+    "dependencies/commonjs/CommonJsDependencyHelpers.js",
+    "dependencies/core/ModuleDependency.js",
+    "dependencies/helpers/processExportInfo.js",
+    "graph/Dependency.js",
+    "graph/ExportsInfo.js",
+    "template/Template.js",
+    "util/ArrayHelpers.js",
+    "util/makeSerializable.js",
+    "util/property.js"
+  ],
+  "dependencies/commonjs/CommonJsExportsDependency.js": [
+    "dependencies/commonjs/CommonJsDependencyHelpers.js",
+    "dependencies/core/NullDependency.js",
+    "template/InitFragment.js",
+    "util/makeSerializable.js",
+    "util/property.js"
+  ],
+  "dependencies/commonjs/CommonJsExportsParserPlugin.js": [
+    "dependencies/commonjs/CommonJsExportRequireDependency.js",
+    "dependencies/commonjs/CommonJsExportsDependency.js",
+    "dependencies/commonjs/CommonJsImportsParserPlugin.js",
+    "dependencies/commonjs/CommonJsObjectExportDependency.js",
+    "dependencies/commonjs/CommonJsSelfReferenceDependency.js",
+    "dependencies/commonjs/ModuleDecoratorDependency.js",
+    "dependencies/core/RuntimeRequirementsDependency.js",
+    "dependencies/esm/ESMExports.js",
+    "dependencies/helpers/DynamicExports.js",
+    "graph/isDependencyKind.js",
+    "javascript/JavascriptParserHelpers.js",
+    "javascript/syntax.js",
+    "runtime/RuntimeGlobals.js",
+    "util/buildDiagnostics.js",
+    "util/formatLocation.js",
+    "util/memoize.js",
+    "util/property.js"
+  ],
+  "dependencies/commonjs/CommonJsFullRequireDependency.js": [
+    "dependencies/commonjs/CommonJsDependencyHelpers.js",
+    "dependencies/core/ModuleDependency.js",
+    "dependencies/esm/ESMImportGuard.js",
+    "dependencies/helpers/chainedImports.js",
+    "dependencies/helpers/referencedExports.js",
+    "optimize/InnerGraph.js",
+    "template/Template.js",
+    "util/ArrayHelpers.js",
+    "util/makeSerializable.js",
+    "util/property.js"
+  ],
+  "dependencies/commonjs/CommonJsImportsParserPlugin.js": [
+    "dependencies/amd/LocalModuleDependency.js",
+    "dependencies/amd/LocalModulesHelpers.js",
+    "dependencies/commonjs/CommonJsFullRequireDependency.js",
+    "dependencies/commonjs/CommonJsRequireContextDependency.js",
+    "dependencies/commonjs/CommonJsRequireDependency.js",
+    "dependencies/commonjs/RequireHeaderDependency.js",
+    "dependencies/commonjs/RequireResolveContextDependency.js",
+    "dependencies/commonjs/RequireResolveDependency.js",
+    "dependencies/commonjs/RequireResolveHeaderDependency.js",
+    "dependencies/context/ContextDependencyHelpers.js",
+    "dependencies/core/ConstDependency.js",
+    "dependencies/esm/ESMImportGuard.js",
+    "dependencies/helpers/traverseDestructuringAssignmentProperties.js",
+    "errors/CommentCompilationWarning.js",
+    "errors/UnsupportedFeatureWarning.js",
+    "javascript/BasicEvaluatedExpression.js",
+    "javascript/JavascriptParserHelpers.js",
+    "javascript/syntax.js",
+    "runtime/RuntimeGlobals.js",
+    "util/memoize.js"
+  ],
+  "dependencies/commonjs/CommonJsObjectExportDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "util/makeSerializable.js",
+    "util/property.js"
+  ],
+  "dependencies/commonjs/CommonJsPlugin.js": [
+    "dependencies/commonjs/CommonJsExportRequireDependency.js",
+    "dependencies/commonjs/CommonJsExportsDependency.js",
+    "dependencies/commonjs/CommonJsExportsParserPlugin.js",
+    "dependencies/commonjs/CommonJsFullRequireDependency.js",
+    "dependencies/commonjs/CommonJsImportsParserPlugin.js",
+    "dependencies/commonjs/CommonJsObjectExportDependency.js",
+    "dependencies/commonjs/CommonJsRequireContextDependency.js",
+    "dependencies/commonjs/CommonJsRequireDependency.js",
+    "dependencies/commonjs/CommonJsSelfReferenceDependency.js",
+    "dependencies/commonjs/ModuleDecoratorDependency.js",
+    "dependencies/commonjs/RequireHeaderDependency.js",
+    "dependencies/commonjs/RequireResolveContextDependency.js",
+    "dependencies/commonjs/RequireResolveDependency.js",
+    "dependencies/commonjs/RequireResolveHeaderDependency.js",
+    "dependencies/commonjs/TopLevelThisParserPlugin.js",
+    "dependencies/core/RuntimeRequirementsDependency.js",
+    "dependencies/esm/ESMExports.js",
+    "javascript/JavascriptParserHelpers.js",
+    "module/ModuleTypeConstants.js",
+    "module/SelfModuleFactory.js",
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js"
+  ],
+  "dependencies/commonjs/CommonJsRequireContextDependency.js": [
+    "dependencies/context/ContextDependency.js",
+    "dependencies/context/ContextDependencyTemplateAsRequireCall.js",
+    "graph/Dependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/commonjs/CommonJsRequireDependency.js": [
+    "dependencies/commonjs/CommonJsDependencyHelpers.js",
+    "dependencies/core/ModuleDependency.js",
+    "dependencies/esm/ESMImportGuard.js",
+    "dependencies/helpers/referencedExports.js",
+    "graph/Dependency.js",
+    "optimize/InnerGraph.js",
+    "runtime/RuntimeGlobals.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/commonjs/CommonJsSelfReferenceDependency.js": [
+    "dependencies/commonjs/CommonJsDependencyHelpers.js",
+    "dependencies/core/NullDependency.js",
+    "runtime/RuntimeGlobals.js",
+    "util/ArrayHelpers.js",
+    "util/makeSerializable.js",
+    "util/property.js"
+  ],
+  "dependencies/commonjs/ModuleDecoratorDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "graph/Dependency.js",
+    "runtime/RuntimeGlobals.js",
+    "template/InitFragment.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/commonjs/RequireEnsureDependenciesBlock.js": [
+    "graph/AsyncDependenciesBlock.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/commonjs/RequireEnsureDependenciesBlockParserPlugin.js": [
+    "dependencies/commonjs/RequireEnsureDependenciesBlock.js",
+    "dependencies/commonjs/RequireEnsureDependency.js",
+    "dependencies/commonjs/RequireEnsureItemDependency.js",
+    "dependencies/helpers/getFunctionNode.js",
+    "javascript/syntax.js",
+    "util/memoize.js"
+  ],
+  "dependencies/commonjs/RequireEnsureDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "runtime/RuntimeGlobals.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/commonjs/RequireEnsureItemDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "dependencies/core/NullDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/commonjs/RequireEnsurePlugin.js": [
+    "dependencies/commonjs/RequireEnsureDependenciesBlockParserPlugin.js",
+    "dependencies/commonjs/RequireEnsureDependency.js",
+    "dependencies/commonjs/RequireEnsureItemDependency.js",
+    "javascript/JavascriptParserHelpers.js",
+    "module/ModuleTypeConstants.js"
+  ],
+  "dependencies/commonjs/RequireHeaderDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "dependencies/esm/ESMImportGuard.js",
+    "runtime/RuntimeGlobals.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/commonjs/RequireIncludeDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "graph/Dependency.js",
+    "javascript/replaceExpression.js",
+    "template/Template.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/commonjs/RequireIncludeDependencyParserPlugin.js": [
+    "dependencies/commonjs/RequireIncludeDependency.js",
+    "errors/RequireIncludeDeprecationWarning.js",
+    "javascript/JavascriptParserHelpers.js",
+    "javascript/syntax.js"
+  ],
+  "dependencies/commonjs/RequireIncludePlugin.js": [
+    "dependencies/commonjs/RequireIncludeDependency.js",
+    "dependencies/commonjs/RequireIncludeDependencyParserPlugin.js",
+    "module/ModuleTypeConstants.js"
+  ],
+  "dependencies/commonjs/RequireResolveContextDependency.js": [
+    "dependencies/context/ContextDependency.js",
+    "dependencies/context/ContextDependencyTemplateAsId.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/commonjs/RequireResolveDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "dependencies/core/ModuleDependencyTemplateAsId.js",
+    "graph/Dependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/commonjs/RequireResolveHeaderDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/commonjs/TopLevelThisParserPlugin.js": [
+    "dependencies/core/ConstDependency.js",
+    "dependencies/esm/ESMExports.js",
+    "runtime/RuntimeGlobals.js"
+  ],
+  "dependencies/context/ContextDependency.js": [
+    "errors/CriticalDependencyWarning.js",
+    "graph/Dependency.js",
+    "template/DependencyTemplate.js",
+    "util/makeSerializable.js",
+    "util/memoize.js"
+  ],
+  "dependencies/context/ContextDependencyHelpers.js": [
+    "javascript/syntax.js",
+    "util/identifier.js"
+  ],
+  "dependencies/context/ContextDependencyTemplateAsId.js": [
+    "dependencies/context/ContextDependency.js"
+  ],
+  "dependencies/context/ContextDependencyTemplateAsRequireCall.js": [
+    "dependencies/context/ContextDependency.js"
+  ],
+  "dependencies/context/ContextElementDependency.js": [
+    "dependencies/core/ImportPhase.js",
+    "dependencies/core/ModuleDependency.js",
+    "dependencies/helpers/referencedExports.js",
+    "graph/Dependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/context/ImportMetaContextDependency.js": [
+    "dependencies/context/ContextDependency.js",
+    "dependencies/core/ModuleDependencyTemplateAsRequireId.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/context/ImportMetaContextDependencyParserPlugin.js": [
+    "dependencies/context/ImportMetaContextDependency.js",
+    "errors/WebpackError.js",
+    "javascript/JavascriptParserHelpers.js",
+    "javascript/syntax.js"
+  ],
+  "dependencies/context/ImportMetaContextPlugin.js": [
+    "dependencies/context/ContextElementDependency.js",
+    "dependencies/context/ImportMetaContextDependency.js",
+    "dependencies/context/ImportMetaContextDependencyParserPlugin.js",
+    "dependencies/context/ImportMetaGlobDependency.js",
+    "dependencies/context/ImportMetaGlobDependencyParserPlugin.js",
+    "dependencies/import-meta/ImportMetaPlugin.js",
+    "module/ModuleTypeConstants.js"
+  ],
+  "dependencies/context/ImportMetaGlobDependency.js": [
+    "dependencies/context/ContextDependency.js",
+    "dependencies/core/ModuleDependencyTemplateAsRequireId.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/context/ImportMetaGlobDependencyParserPlugin.js": [
+    "dependencies/context/ImportMetaGlobDependency.js",
+    "dependencies/context/ImportMetaGlobHelpers.js",
+    "javascript/JavascriptParserHelpers.js",
+    "util/memoize.js"
+  ],
+  "dependencies/context/ImportMetaGlobHelpers.js": [
+    "errors/UnsupportedFeatureWarning.js",
+    "errors/WebpackError.js",
+    "javascript/syntax.js",
+    "util/globUtils.js",
+    "util/identifier.js",
+    "util/memoize.js"
+  ],
+  "dependencies/context/RequireContextDependency.js": [
+    "dependencies/context/ContextDependency.js",
+    "dependencies/core/ModuleDependencyTemplateAsRequireId.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/context/RequireContextDependencyParserPlugin.js": [
+    "dependencies/context/RequireContextDependency.js",
+    "javascript/syntax.js"
+  ],
+  "dependencies/context/RequireContextPlugin.js": [
+    "dependencies/context/ContextElementDependency.js",
+    "dependencies/context/RequireContextDependency.js",
+    "dependencies/context/RequireContextDependencyParserPlugin.js",
+    "module/ModuleTypeConstants.js",
+    "util/cleverMerge.js"
+  ],
+  "dependencies/core/CachedConstDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "javascript/replaceExpression.js",
+    "template/DependencyTemplate.js",
+    "template/InitFragment.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/core/ConstDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "javascript/replaceExpression.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/core/ImportPhase.js": [
+    "errors/CommentCompilationWarning.js",
+    "javascript/syntax.js",
+    "util/memoize.js"
+  ],
+  "dependencies/core/ModuleDependency.js": [
+    "graph/Dependency.js",
+    "module/RawModule.js",
+    "template/DependencyTemplate.js"
+  ],
+  "dependencies/core/ModuleDependencyTemplateAsId.js": [
+    "dependencies/core/ModuleDependency.js"
+  ],
+  "dependencies/core/ModuleDependencyTemplateAsRequireId.js": [
+    "dependencies/core/ModuleDependency.js"
+  ],
+  "dependencies/core/ModuleInitFragmentDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "template/InitFragment.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/core/NullDependency.js": [
+    "graph/Dependency.js",
+    "template/DependencyTemplate.js"
+  ],
+  "dependencies/core/RuntimeRequirementsDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/core/StaticExportsDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/css/CssIcssExportDependency.js": [
+    "css/conventions.js",
+    "css/data.js",
+    "css/syntax.js",
+    "dependencies/core/NullDependency.js",
+    "errors/WebpackError.js",
+    "graph/isDependencyKind.js",
+    "module/ModuleSourceTypeConstants.js",
+    "template/TemplatedPathPlugin.js",
+    "util/createHash.js",
+    "util/identifier.js",
+    "util/makeSerializable.js",
+    "util/memoize.js",
+    "util/nonNumericOnlyHash.js",
+    "util/source.js"
+  ],
+  "dependencies/css/CssIcssImportDependency.js": [
+    "css/conventions.js",
+    "dependencies/css/CssIcssExportDependency.js",
+    "dependencies/css/CssImportDependency.js",
+    "errors/WebpackError.js",
+    "graph/Dependency.js",
+    "graph/isDependencyKind.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/css/CssIcssSymbolDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "dependencies/css/CssIcssExportDependency.js",
+    "dependencies/css/CssUrlDependency.js",
+    "module/ModuleSourceTypeConstants.js",
+    "util/makeSerializable.js",
+    "util/memoize.js"
+  ],
+  "dependencies/css/CssImportDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/css/CssUrlDependency.js": [
+    "asset/RawDataUrlModule.js",
+    "dependencies/core/ModuleDependency.js",
+    "graph/Dependency.js",
+    "module/ModuleSourceTypeConstants.js",
+    "util/makeSerializable.js",
+    "util/memoize.js"
+  ],
+  "dependencies/esm/CreateRequireParserPlugin.js": [
+    "dependencies/commonjs/CommonJsImportsParserPlugin.js",
+    "dependencies/core/ConstDependency.js",
+    "errors/WebpackError.js",
+    "javascript/BasicEvaluatedExpression.js",
+    "javascript/JavascriptParser.js",
+    "javascript/JavascriptParserHelpers.js",
+    "javascript/syntax.js"
+  ],
+  "dependencies/esm/ESMAcceptDependency.js": [
+    "async-modules/AwaitDependenciesInitFragment.js",
+    "dependencies/core/ImportPhase.js",
+    "dependencies/core/NullDependency.js",
+    "dependencies/esm/ESMImportDependency.js",
+    "graph/isDependencyKind.js",
+    "template/Template.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/esm/ESMAcceptImportDependency.js": [
+    "dependencies/core/ImportPhase.js",
+    "dependencies/core/NullDependency.js",
+    "dependencies/esm/ESMImportDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/esm/ESMCompatibilityDependency.js": [
+    "async-modules/isGeneratorLowered.js",
+    "dependencies/core/NullDependency.js",
+    "graph/ExportsInfo.js",
+    "runtime/MakeDeferredNamespaceObjectRuntime.js",
+    "runtime/RuntimeGlobals.js",
+    "template/InitFragment.js",
+    "util/makeSerializable.js",
+    "util/memoize.js"
+  ],
+  "dependencies/esm/ESMDetectionParserPlugin.js": [
+    "dependencies/esm/ESMCompatibilityDependency.js",
+    "dependencies/esm/ESMExports.js",
+    "dependencies/esm/TopLevelAwaitDependency.js",
+    "dependencies/helpers/DynamicExports.js",
+    "dependencies/import-meta/ImportMetaPlugin.js",
+    "errors/EnvironmentNotSupportAsyncWarning.js",
+    "javascript/JavascriptParserHelpers.js",
+    "javascript/syntax.js",
+    "module/ModuleTypeConstants.js",
+    "util/memoize.js"
+  ],
+  "dependencies/esm/ESMEvaluatedImportSpecifierDependency.js": [
+    "dependencies/core/ImportPhase.js",
+    "dependencies/esm/ESMImportDependency.js",
+    "dependencies/esm/ESMImportSpecifierDependency.js",
+    "optimize/InlineExports.js",
+    "optimize/InnerGraph.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/esm/ESMExportDependencyParserPlugin.js": [
+    "dependencies/core/ConstDependency.js",
+    "dependencies/core/ImportPhase.js",
+    "dependencies/esm/ESMExportExpressionDependency.js",
+    "dependencies/esm/ESMExportHeaderDependency.js",
+    "dependencies/esm/ESMExportImportedSideEffectDependency.js",
+    "dependencies/esm/ESMExportImportedSpecifierDependency.js",
+    "dependencies/esm/ESMExportSpecifierDependency.js",
+    "dependencies/esm/ESMImportDependency.js",
+    "dependencies/esm/ESMImportDependencyParserPlugin.js",
+    "errors/WebpackError.js",
+    "javascript/CompatibilityPlugin.js",
+    "javascript/JavascriptParser.js",
+    "javascript/syntax.js",
+    "optimize/ConstExportsPlugin.js",
+    "optimize/InlineExports.js",
+    "optimize/InnerGraph.js"
+  ],
+  "dependencies/esm/ESMExportExpressionDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "dependencies/esm/ESMExportInitFragment.js",
+    "graph/Dependency.js",
+    "optimize/ConcatenationScope.js",
+    "optimize/InlineExports.js",
+    "runtime/RuntimeGlobals.js",
+    "template/InitFragment.js",
+    "util/makeSerializable.js",
+    "util/property.js"
+  ],
+  "dependencies/esm/ESMExportHeaderDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/esm/ESMExportImportedSideEffectDependency.js": [
+    "dependencies/esm/ESMImportSideEffectDependency.js",
+    "graph/Dependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/esm/ESMExportImportedSpecifierDependency.js": [
+    "dependencies/core/ImportPhase.js",
+    "dependencies/esm/ESMExportInitFragment.js",
+    "dependencies/esm/ESMImportDependency.js",
+    "dependencies/helpers/processExportInfo.js",
+    "errors/ESMLinkingError.js",
+    "graph/Dependency.js",
+    "graph/ExportsInfo.js",
+    "optimize/InlineExports.js",
+    "optimize/LazyBarrels.js",
+    "runtime/MakeDeferredNamespaceObjectRuntime.js",
+    "runtime/RuntimeGlobals.js",
+    "template/ConditionalInitFragment.js",
+    "template/InitFragment.js",
+    "template/Template.js",
+    "util/IterableHelpers.js",
+    "util/SetHelpers.js",
+    "util/makeSerializable.js",
+    "util/memoize.js",
+    "util/property.js",
+    "util/runtime.js"
+  ],
+  "dependencies/esm/ESMExportInitFragment.js": [
+    "runtime/RuntimeGlobals.js",
+    "template/InitFragment.js",
+    "util/SetHelpers.js",
+    "util/property.js"
+  ],
+  "dependencies/esm/ESMExportSpecifierDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "dependencies/esm/ESMExportInitFragment.js",
+    "graph/Dependency.js",
+    "optimize/InlineExports.js",
+    "util/makeSerializable.js",
+    "util/runtime.js"
+  ],
+  "dependencies/esm/ESMExports.js": [
+    "runtime/RuntimeGlobals.js"
+  ],
+  "dependencies/esm/ESMImportBareSideEffectDependency.js": [
+    "dependencies/esm/ESMImportSideEffectDependency.js",
+    "module/ModuleSourceTypeConstants.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/esm/ESMImportDependency.js": [
+    "async-modules/AwaitDependenciesInitFragment.js",
+    "async-modules/isGeneratorLowered.js",
+    "dependencies/core/ImportPhase.js",
+    "dependencies/core/ModuleDependency.js",
+    "errors/ESMLinkingError.js",
+    "graph/Dependency.js",
+    "optimize/LazyBarrels.js",
+    "template/ConditionalInitFragment.js",
+    "template/InitFragment.js",
+    "template/Template.js",
+    "util/runtime.js"
+  ],
+  "dependencies/esm/ESMImportDependencyParserPlugin.js": [
+    "dependencies/core/ConstDependency.js",
+    "dependencies/core/ImportPhase.js",
+    "dependencies/esm/ESMAcceptDependency.js",
+    "dependencies/esm/ESMAcceptImportDependency.js",
+    "dependencies/esm/ESMEvaluatedImportSpecifierDependency.js",
+    "dependencies/esm/ESMExports.js",
+    "dependencies/esm/ESMImportBareSideEffectDependency.js",
+    "dependencies/esm/ESMImportDependency.js",
+    "dependencies/esm/ESMImportGuard.js",
+    "dependencies/esm/ESMImportSideEffectDependency.js",
+    "dependencies/esm/ESMImportSpecifierDependency.js",
+    "errors/ImportedBindingAssignmentError.js",
+    "errors/WebpackError.js",
+    "hmr/HotModuleReplacementPlugin.js",
+    "javascript/JavascriptParser.js",
+    "javascript/syntax.js",
+    "optimize/InnerGraph.js",
+    "util/memoize.js"
+  ],
+  "dependencies/esm/ESMImportGuard.js": [
+    "graph/isDependencyKind.js",
+    "javascript/syntax.js",
+    "optimize/InlineExports.js"
+  ],
+  "dependencies/esm/ESMImportSideEffectDependency.js": [
+    "dependencies/core/ImportPhase.js",
+    "dependencies/esm/ESMImportDependency.js",
+    "module/Module.js",
+    "module/ModuleSourceTypeConstants.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/esm/ESMImportSpecifierDependency.js": [
+    "dependencies/core/ImportPhase.js",
+    "dependencies/esm/ESMImportDependency.js",
+    "dependencies/esm/ESMImportGuard.js",
+    "dependencies/helpers/chainedImports.js",
+    "dependencies/helpers/referencedExports.js",
+    "dependencies/helpers/traverseDestructuringAssignmentProperties.js",
+    "graph/Dependency.js",
+    "optimize/InlineExports.js",
+    "optimize/InnerGraph.js",
+    "template/InitFragment.js",
+    "template/Template.js",
+    "util/makeSerializable.js",
+    "util/property.js"
+  ],
+  "dependencies/esm/ESMLiveExportDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "runtime/RuntimeGlobals.js",
+    "util/makeSerializable.js",
+    "util/property.js",
+    "util/runtime.js"
+  ],
+  "dependencies/esm/ESMLiveExportParserPlugin.js": [
+    "dependencies/esm/ESMImportDependencyParserPlugin.js",
+    "dependencies/esm/ESMLiveExportDependency.js",
+    "javascript/CompatibilityPlugin.js",
+    "javascript/syntax.js"
+  ],
+  "dependencies/esm/ESMModulesPlugin.js": [
+    "dependencies/esm/CreateRequireParserPlugin.js",
+    "dependencies/esm/ESMAcceptDependency.js",
+    "dependencies/esm/ESMAcceptImportDependency.js",
+    "dependencies/esm/ESMCompatibilityDependency.js",
+    "dependencies/esm/ESMDetectionParserPlugin.js",
+    "dependencies/esm/ESMEvaluatedImportSpecifierDependency.js",
+    "dependencies/esm/ESMExportDependencyParserPlugin.js",
+    "dependencies/esm/ESMExportExpressionDependency.js",
+    "dependencies/esm/ESMExportHeaderDependency.js",
+    "dependencies/esm/ESMExportImportedSideEffectDependency.js",
+    "dependencies/esm/ESMExportImportedSpecifierDependency.js",
+    "dependencies/esm/ESMExportSpecifierDependency.js",
+    "dependencies/esm/ESMImportBareSideEffectDependency.js",
+    "dependencies/esm/ESMImportDependencyParserPlugin.js",
+    "dependencies/esm/ESMImportSideEffectDependency.js",
+    "dependencies/esm/ESMImportSpecifierDependency.js",
+    "dependencies/esm/ESMTopLevelThisParserPlugin.js",
+    "dependencies/esm/TopLevelAwaitDependency.js",
+    "module/ModuleTypeConstants.js"
+  ],
+  "dependencies/esm/ESMTopLevelThisParserPlugin.js": [
+    "dependencies/core/ConstDependency.js",
+    "dependencies/esm/ESMExports.js"
+  ],
+  "dependencies/esm/TopLevelAwaitDependency.js": [
+    "async-modules/isGeneratorLowered.js",
+    "dependencies/core/NullDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/helpers/DynamicExports.js": [],
+  "dependencies/helpers/chainedImports.js": [],
+  "dependencies/helpers/getFunctionExpression.js": [],
+  "dependencies/helpers/getFunctionNode.js": [
+    "javascript/syntax.js"
+  ],
+  "dependencies/helpers/processExportInfo.js": [
+    "graph/ExportsInfo.js"
+  ],
+  "dependencies/helpers/referencedExports.js": [
+    "graph/Dependency.js"
+  ],
+  "dependencies/helpers/traverseDestructuringAssignmentProperties.js": [],
+  "dependencies/hmr/HotModuleDependency.js": [
+    "dependencies/core/ModuleDependency.js"
+  ],
+  "dependencies/hmr/ImportMetaHotAcceptDependency.js": [
+    "dependencies/core/ModuleDependencyTemplateAsId.js",
+    "dependencies/hmr/HotModuleDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/hmr/ImportMetaHotDeclineDependency.js": [
+    "dependencies/core/ModuleDependencyTemplateAsId.js",
+    "dependencies/hmr/HotModuleDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/hmr/ModuleHotAcceptDependency.js": [
+    "dependencies/core/ModuleDependencyTemplateAsId.js",
+    "dependencies/hmr/HotModuleDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/hmr/ModuleHotDeclineDependency.js": [
+    "dependencies/core/ModuleDependencyTemplateAsId.js",
+    "dependencies/hmr/HotModuleDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/html/HtmlCssModuleDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "dependencies/core/NullDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/html/HtmlCssModuleNamesDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "graph/isDependencyKind.js",
+    "html/syntax.js",
+    "util/makeSerializable.js",
+    "util/memoize.js"
+  ],
+  "dependencies/html/HtmlEntryDependency.js": [
+    "css/CssModulesPlugin.js",
+    "dependencies/core/ModuleDependency.js",
+    "html/HtmlGenerator.js",
+    "module/ModuleSourceTypeConstants.js",
+    "prefetch/ResourceHintPlugin.js",
+    "prefetch/ResourceHintRuntimeModule.js",
+    "util/makeSerializable.js",
+    "util/memoize.js",
+    "util/publicPathPlaceholder.js"
+  ],
+  "dependencies/html/HtmlInlineHtmlDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "html/HtmlGenerator.js",
+    "module/ModuleSourceTypeConstants.js",
+    "util/makeSerializable.js",
+    "util/memoize.js"
+  ],
+  "dependencies/html/HtmlInlineScriptDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "html/HtmlGenerator.js",
+    "util/makeSerializable.js",
+    "util/memoize.js"
+  ],
+  "dependencies/html/HtmlInlineStyleDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "module/ModuleSourceTypeConstants.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/html/HtmlSourceDependency.js": [
+    "asset/RawDataUrlModule.js",
+    "dependencies/core/ModuleDependency.js",
+    "errors/UnsupportedFeatureWarning.js",
+    "html/moduleSyntax.js",
+    "html/syntax.js",
+    "module/ModuleSourceTypeConstants.js",
+    "util/identifier.js",
+    "util/makeSerializable.js",
+    "util/memoize.js",
+    "util/publicPathPlaceholder.js"
+  ],
+  "dependencies/import-meta/BuildTimeConstDependency.js": [
+    "dependencies/core/ConstDependency.js",
+    "dependencies/core/NullDependency.js",
+    "javascript/replaceExpression.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/import-meta/ImportMetaMainDependency.js": [
+    "dependencies/core/ConstDependency.js",
+    "dependencies/core/NullDependency.js",
+    "javascript/replaceExpression.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/import-meta/ImportMetaPlugin.js": [
+    "../package.json",
+    "define/DefinePlugin.js",
+    "dependencies/core/ConstDependency.js",
+    "dependencies/core/ModuleInitFragmentDependency.js",
+    "dependencies/import-meta/BuildTimeConstDependency.js",
+    "dependencies/import-meta/ImportMetaMainDependency.js",
+    "dependencies/url/ImportMetaResolveDependency.js",
+    "javascript/BasicEvaluatedExpression.js",
+    "javascript/JavascriptParserHelpers.js",
+    "javascript/syntax.js",
+    "module/ModuleTypeConstants.js",
+    "optimize/InnerGraph.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js",
+    "util/createHooksRegistry.js",
+    "util/property.js"
+  ],
+  "dependencies/import/ImportContextDependency.js": [
+    "dependencies/context/ContextDependency.js",
+    "dependencies/context/ContextDependencyTemplateAsRequireCall.js",
+    "dependencies/core/ImportPhase.js",
+    "dependencies/import/importOptionsCheck.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/import/ImportDependency.js": [
+    "dependencies/core/ImportPhase.js",
+    "dependencies/core/ModuleDependency.js",
+    "dependencies/esm/ESMImportGuard.js",
+    "dependencies/helpers/referencedExports.js",
+    "dependencies/import/importOptionsCheck.js",
+    "errors/UnsupportedFeatureWarning.js",
+    "graph/Dependency.js",
+    "util/makeSerializable.js",
+    "util/memoize.js"
+  ],
+  "dependencies/import/ImportEagerDependency.js": [
+    "dependencies/core/ImportPhase.js",
+    "dependencies/import/ImportDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/import/ImportParserPlugin.js": [
+    "dependencies/context/ContextDependencyHelpers.js",
+    "dependencies/core/ImportPhase.js",
+    "dependencies/esm/ESMImportDependency.js",
+    "dependencies/esm/ESMImportGuard.js",
+    "dependencies/helpers/traverseDestructuringAssignmentProperties.js",
+    "dependencies/import/ImportContextDependency.js",
+    "dependencies/import/ImportDependency.js",
+    "dependencies/import/ImportEagerDependency.js",
+    "dependencies/import/ImportWeakDependency.js",
+    "errors/CommentCompilationWarning.js",
+    "errors/UnsupportedFeatureWarning.js",
+    "graph/AsyncDependenciesBlock.js",
+    "javascript/JavascriptParser.js",
+    "javascript/syntax.js",
+    "util/memoize.js"
+  ],
+  "dependencies/import/ImportPlugin.js": [
+    "dependencies/import/ImportContextDependency.js",
+    "dependencies/import/ImportDependency.js",
+    "dependencies/import/ImportEagerDependency.js",
+    "dependencies/import/ImportParserPlugin.js",
+    "dependencies/import/ImportWeakDependency.js",
+    "module/ModuleTypeConstants.js"
+  ],
+  "dependencies/import/ImportWeakDependency.js": [
+    "dependencies/core/ImportPhase.js",
+    "dependencies/import/ImportDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/import/importOptionsCheck.js": [
+    "template/Template.js"
+  ],
+  "dependencies/system/SystemPlugin.js": [
+    "dependencies/system/SystemRuntimeModule.js",
+    "errors/SystemImportDeprecationWarning.js",
+    "javascript/JavascriptParserHelpers.js",
+    "javascript/syntax.js",
+    "module/ModuleTypeConstants.js",
+    "runtime/RuntimeGlobals.js"
+  ],
+  "dependencies/system/SystemRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js"
+  ],
+  "dependencies/url/ImportMetaResolveDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "dependencies/url/URLDependency.js",
+    "runtime/RuntimeGlobals.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/url/URLContextDependency.js": [
+    "dependencies/context/ContextDependency.js",
+    "dependencies/context/ContextDependencyTemplateAsRequireCall.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/url/URLDependency.js": [
+    "asset/RawDataUrlModule.js",
+    "dependencies/core/ModuleDependency.js",
+    "module/ModuleSourceTypeConstants.js",
+    "optimize/InnerGraph.js",
+    "runtime/RuntimeGlobals.js",
+    "util/identifier.js",
+    "util/makeSerializable.js",
+    "util/memoize.js",
+    "util/publicPathPlaceholder.js"
+  ],
+  "dependencies/url/URLParserPlugin.js": [
+    "dependencies/context/ContextDependencyHelpers.js",
+    "dependencies/core/ConstDependency.js",
+    "dependencies/url/URLContextDependency.js",
+    "dependencies/url/URLDependency.js",
+    "errors/CommentCompilationWarning.js",
+    "errors/UnsupportedFeatureWarning.js",
+    "javascript/BasicEvaluatedExpression.js",
+    "javascript/JavascriptParserHelpers.js",
+    "javascript/syntax.js",
+    "optimize/InnerGraph.js",
+    "prefetch/ResourceHintPlugin.js",
+    "runtime/RuntimeGlobals.js",
+    "util/memoize.js"
+  ],
+  "dependencies/url/URLPlugin.js": [
+    "dependencies/url/URLContextDependency.js",
+    "dependencies/url/URLDependency.js",
+    "dependencies/url/URLParserPlugin.js",
+    "module/ModuleTypeConstants.js"
+  ],
+  "dependencies/wasm/WebAssemblyExportImportedDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "graph/Dependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/wasm/WebAssemblyImportDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "errors/UnsupportedWebAssemblyFeatureError.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/worker/CreateScriptUrlDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "runtime/RuntimeGlobals.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/worker/WorkerAndWorkletPlugin.js": [
+    "dependencies/core/ConstDependency.js",
+    "dependencies/esm/ESMImportDependencyParserPlugin.js",
+    "dependencies/worker/CreateScriptUrlDependency.js",
+    "dependencies/worker/WorkerDependency.js",
+    "dependencies/worker/WorkletDependency.js",
+    "errors/CommentCompilationWarning.js",
+    "errors/UnsupportedFeatureWarning.js",
+    "graph/AsyncDependenciesBlock.js",
+    "javascript/EnableChunkLoadingPlugin.js",
+    "javascript/JavascriptParserHelpers.js",
+    "javascript/syntax.js",
+    "module/ModuleTypeConstants.js",
+    "prefetch/parseResourceHintOptions.js",
+    "util/ArrayHelpers.js",
+    "util/createHash.js",
+    "util/identifier.js",
+    "util/memoize.js",
+    "wasm/EnableWasmLoadingPlugin.js"
+  ],
+  "dependencies/worker/WorkerDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "graph/Dependency.js",
+    "runtime/RuntimeGlobals.js",
+    "util/identifier.js",
+    "util/makeSerializable.js"
+  ],
+  "dependencies/worker/WorkletDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "graph/Dependency.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js",
+    "util/identifier.js",
+    "util/makeSerializable.js"
+  ],
+  "devtool/EvalDevToolModulePlugin.js": [
+    "devtool/ModuleFilenameHelpers.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "runtime/RuntimeGlobals.js"
+  ],
+  "devtool/EvalSourceMapDevToolPlugin.js": [
+    "devtool/ModuleFilenameHelpers.js",
+    "devtool/SourceMapDevToolModuleOptionsPlugin.js",
+    "devtool/generateDebugId.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "runtime/RuntimeGlobals.js",
+    "util/identifier.js"
+  ],
+  "devtool/ModuleFilenameHelpers.js": [
+    "util/createHash.js",
+    "util/globUtils.js",
+    "util/memoize.js"
+  ],
+  "devtool/SourceMapDevToolModuleOptionsPlugin.js": [
+    "javascript/JavascriptModulesPlugin.js"
+  ],
+  "devtool/SourceMapDevToolPlugin.js": [
+    "../schemas/plugins/SourceMapDevToolPlugin.check.js",
+    "../schemas/plugins/SourceMapDevToolPlugin.json",
+    "Compilation.js",
+    "devtool/ModuleFilenameHelpers.js",
+    "devtool/SourceMapDevToolModuleOptionsPlugin.js",
+    "devtool/generateDebugId.js",
+    "fs/fs.js",
+    "logging/ProgressPlugin.js",
+    "template/TemplatedPathPlugin.js",
+    "util/async.js",
+    "util/createHash.js",
+    "util/identifier.js",
+    "util/nonNumericOnlyHash.js"
+  ],
+  "devtool/generateDebugId.js": [
+    "util/createHash.js"
+  ],
+  "diagnostics/IgnoreWarningsPlugin.js": [],
+  "diagnostics/NoEmitOnErrorsPlugin.js": [],
+  "diagnostics/WarnCaseSensitiveModulesPlugin.js": [
+    "errors/CaseSensitiveModulesWarning.js"
+  ],
+  "diagnostics/WarnDeprecatedOptionPlugin.js": [
+    "errors/DeprecatedOptionWarning.js"
+  ],
+  "diagnostics/WarnNoModeSetPlugin.js": [
+    "errors/NoModeWarning.js"
+  ],
+  "dll/DelegatedModule.js": [
+    "dependencies/core/StaticExportsDependency.js",
+    "dll/DelegatedSourceDependency.js",
+    "graph/isDependencyKind.js",
+    "module/Module.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "util/makeSerializable.js"
+  ],
+  "dll/DelegatedModuleFactoryPlugin.js": [
+    "dll/DelegatedModule.js"
+  ],
+  "dll/DelegatedPlugin.js": [
+    "dll/DelegatedModuleFactoryPlugin.js",
+    "dll/DelegatedSourceDependency.js"
+  ],
+  "dll/DelegatedSourceDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dll/DllEntryDependency.js": [
+    "graph/Dependency.js",
+    "util/makeSerializable.js"
+  ],
+  "dll/DllEntryPlugin.js": [
+    "dll/DllEntryDependency.js",
+    "dll/DllModuleFactory.js",
+    "entry/EntryDependency.js"
+  ],
+  "dll/DllModule.js": [
+    "module/Module.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "util/makeSerializable.js"
+  ],
+  "dll/DllModuleFactory.js": [
+    "dll/DllModule.js",
+    "module/ModuleFactory.js"
+  ],
+  "dll/DllPlugin.js": [
+    "../schemas/plugins/dll/DllPlugin.check.js",
+    "../schemas/plugins/dll/DllPlugin.json",
+    "dll/DllEntryPlugin.js",
+    "dll/LibManifestPlugin.js",
+    "optimize/FlagAllModulesAsUsedPlugin.js"
+  ],
+  "dll/DllReferencePlugin.js": [
+    "../schemas/plugins/dll/DllReferencePlugin.check.js",
+    "../schemas/plugins/dll/DllReferencePlugin.json",
+    "dll/DelegatedModuleFactoryPlugin.js",
+    "dll/DelegatedSourceDependency.js",
+    "errors/DllManifestError.js",
+    "externals/ExternalModuleFactoryPlugin.js",
+    "util/identifier.js",
+    "util/parseJson.js"
+  ],
+  "dll/LibManifestPlugin.js": [
+    "fs/fs.js",
+    "graph/isDependencyKind.js",
+    "util/IterableHelpers.js",
+    "util/async.js",
+    "util/comparators.js"
+  ],
+  "electron/ElectronTargetPlugin.js": [
+    "externals/ExternalsPlugin.js"
+  ],
+  "entry/DynamicEntryPlugin.js": [
+    "entry/EntryDependency.js",
+    "entry/EntryOptionPlugin.js",
+    "entry/EntryPlugin.js"
+  ],
+  "entry/EntryDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "entry/EntryOptionPlugin.js": [
+    "entry/DynamicEntryPlugin.js",
+    "entry/EntryPlugin.js",
+    "javascript/EnableChunkLoadingPlugin.js",
+    "library/EnableLibraryPlugin.js",
+    "wasm/EnableWasmLoadingPlugin.js"
+  ],
+  "entry/EntryPlugin.js": [
+    "entry/EntryDependency.js"
+  ],
+  "errors/AbstractMethodError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/AnalyzableBailoutsWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/AssetOutsideOutputPathError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/AssetsOverSizeLimitWarning.js": [
+    "errors/WebpackError.js",
+    "util/formatSize.js"
+  ],
+  "errors/AsyncChunkWaterfallWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/AsyncDependencyToInitialChunkError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/BroadContextsWarning.js": [
+    "errors/WebpackError.js",
+    "util/formatSize.js"
+  ],
+  "errors/BuildCycleError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/CacheEffectivenessWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/CaseSensitiveModulesWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/ChunkRenderError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/CircularDependenciesWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/CodeGenerationError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/CommentCompilationWarning.js": [
+    "errors/WebpackError.js",
+    "util/makeSerializable.js"
+  ],
+  "errors/ConcurrentCompilationError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/ConflictingEntryExportsWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/ConflictingResourceHintsWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/CriticalDependencyWarning.js": [
+    "errors/WebpackError.js",
+    "util/makeSerializable.js"
+  ],
+  "errors/DeprecatedOptionWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/DllManifestError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/DotenvExpansionError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/DotenvFileError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/DuplicateModulesWarning.js": [
+    "errors/WebpackError.js",
+    "util/formatSize.js"
+  ],
+  "errors/DuplicatePackagesWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/DynamicExportsWarning.js": [
+    "WebpackError.js"
+  ],
+  "errors/ESMLinkingError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/EmbeddedSourceMapsWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/EmptyCopyPatternWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/EntrypointsOverSizeLimitWarning.js": [
+    "errors/WebpackError.js",
+    "util/formatSize.js"
+  ],
+  "errors/EnvironmentNotSupportAsyncWarning.js": [
+    "errors/WebpackError.js",
+    "util/makeSerializable.js"
+  ],
+  "errors/ErrorHelpers.js": [
+    "errors/NonErrorEmittedError.js",
+    "util/identifier.js",
+    "util/memoize.js"
+  ],
+  "errors/EvalUsageWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/ExternalStarReexportError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/FalseIIFEUmdWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/HookWebpackError.js": [
+    "errors/ErrorHelpers.js",
+    "errors/WebpackError.js",
+    "util/makeSerializable.js"
+  ],
+  "errors/HotspotsWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/IgnoreErrorModuleFactory.js": [
+    "module/ModuleFactory.js"
+  ],
+  "errors/ImportedBindingAssignmentError.js": [
+    "errors/WebpackError.js",
+    "util/makeSerializable.js"
+  ],
+  "errors/InlinedAssetsWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/InvalidChunkNameWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/InvalidDependenciesModuleWarning.js": [
+    "errors/WebpackError.js",
+    "util/makeSerializable.js"
+  ],
+  "errors/JSONParseError.js": [
+    "util/makeSerializable.js"
+  ],
+  "errors/LargeModulesWarning.js": [
+    "errors/WebpackError.js",
+    "util/formatSize.js"
+  ],
+  "errors/LegacyJavascriptWarning.js": [
+    "errors/WebpackError.js",
+    "util/formatSize.js"
+  ],
+  "errors/LoaderLoadingError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/MinMaxSizeWarning.js": [
+    "errors/WebpackError.js",
+    "util/formatSize.js"
+  ],
+  "errors/MissingSideEffectsWarning.js": [
+    "WebpackError.js"
+  ],
+  "errors/MissingSourceMapsWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/MixedExportsWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/ModuleBuildError.js": [
+    "errors/ErrorHelpers.js",
+    "errors/WebpackError.js",
+    "util/makeSerializable.js"
+  ],
+  "errors/ModuleDependencyError.js": [
+    "errors/WebpackError.js",
+    "errors/deriveStackFromNestedError.js",
+    "util/makeSerializable.js"
+  ],
+  "errors/ModuleDependencyWarning.js": [
+    "errors/WebpackError.js",
+    "errors/deriveStackFromNestedError.js",
+    "util/makeSerializable.js"
+  ],
+  "errors/ModuleError.js": [
+    "errors/ErrorHelpers.js",
+    "errors/WebpackError.js",
+    "util/makeSerializable.js"
+  ],
+  "errors/ModuleHashingError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/ModuleNotFoundError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/ModuleParseError.js": [
+    "errors/WebpackError.js",
+    "util/makeSerializable.js"
+  ],
+  "errors/ModuleRestoreError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/ModuleStoreError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/ModuleWarning.js": [
+    "errors/ErrorHelpers.js",
+    "errors/WebpackError.js",
+    "util/makeSerializable.js"
+  ],
+  "errors/NoAsyncChunksWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/NoModeWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/NodeStuffInWebError.js": [
+    "errors/WebpackError.js",
+    "util/makeSerializable.js"
+  ],
+  "errors/NonErrorEmittedError.js": [
+    "errors/WebpackError.js",
+    "util/makeSerializable.js"
+  ],
+  "errors/OsDependentRuleWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/PathVariableError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/PureAnnotationsWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/RedundantDynamicImportWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/RequireIncludeDeprecationWarning.js": [
+    "errors/WebpackError.js",
+    "util/makeSerializable.js"
+  ],
+  "errors/RuntimeInLargeChunkWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/RuntimeModuleGenerationError.js": [
+    "errors/PathVariableError.js",
+    "errors/WebpackError.js",
+    "errors/deriveStackFromNestedError.js"
+  ],
+  "errors/SSRManifestAutoPublicPathWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/ScopeHoistingBailoutsWarning.js": [
+    "WebpackError.js"
+  ],
+  "errors/SplitChunksCappedWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/SystemImportDeprecationWarning.js": [
+    "errors/WebpackError.js",
+    "util/makeSerializable.js"
+  ],
+  "errors/TinyChunksWarning.js": [
+    "errors/WebpackError.js",
+    "util/formatSize.js"
+  ],
+  "errors/TopLevelThisWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/UnhandledSchemeError.js": [
+    "errors/WebpackError.js",
+    "util/makeSerializable.js"
+  ],
+  "errors/UniversalBuiltinModuleWarning.js": [
+    "errors/WebpackError.js",
+    "util/makeSerializable.js"
+  ],
+  "errors/UnmergeableEntryExportsError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/UnsafeOutputCleanWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/UnsplitVendorsWarning.js": [
+    "errors/WebpackError.js",
+    "util/formatSize.js"
+  ],
+  "errors/UnsupportedFeatureWarning.js": [
+    "errors/WebpackError.js",
+    "util/makeSerializable.js"
+  ],
+  "errors/UnsupportedWebAssemblyFeatureError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/UnusedAliasesWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/UnusedAssetsWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/UnusedDefinesWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/UnusedExternalsWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/UnusedFederationWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/UnusedModulesWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/UnusedReexportsWarning.js": [
+    "errors/WebpackError.js",
+    "util/formatSize.js"
+  ],
+  "errors/UnusedRuleWarning.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/WebAssemblyInInitialChunkError.js": [
+    "errors/WebpackError.js"
+  ],
+  "errors/WebpackError.js": [
+    "util/makeSerializable.js"
+  ],
+  "errors/deriveStackFromNestedError.js": [],
+  "esm/ExportWebpackRequireRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js"
+  ],
+  "esm/ModuleChunkFormatPlugin.js": [
+    "index.js",
+    "javascript/ChunkHelpers.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "javascript/StartupHelpers.js",
+    "module/ModuleSourceTypeConstants.js",
+    "template/Template.js",
+    "util/identifier.js"
+  ],
+  "esm/ModuleChunkLoadingPlugin.js": [
+    "esm/ExportWebpackRequireRuntimeModule.js",
+    "esm/ModuleChunkLoadingRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "util/lazyModule.js"
+  ],
+  "esm/ModuleChunkLoadingRuntimeModule.js": [
+    "hmr/JavascriptHotModuleReplacementHelper.js",
+    "javascript/APIPlugin.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "javascript/StartupHelpers.js",
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "runtime/baseUri.js",
+    "template/Template.js",
+    "util/compileBooleanMatcher.js",
+    "util/createHooksRegistry.js",
+    "util/identifier.js",
+    "util/memoize.js"
+  ],
+  "externals/ExternalModule.js": [
+    "WebpackError.js",
+    "dependencies/core/ImportPhase.js",
+    "dependencies/core/StaticExportsDependency.js",
+    "errors/EnvironmentNotSupportAsyncWarning.js",
+    "errors/UniversalBuiltinModuleWarning.js",
+    "externals/extractUrlAndGlobal.js",
+    "graph/ExportsInfo.js",
+    "module/Module.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "node/nodeBuiltins.js",
+    "optimize/ConcatenationScope.js",
+    "runtime/RuntimeGlobals.js",
+    "template/InitFragment.js",
+    "template/Template.js",
+    "util/createHash.js",
+    "util/createHooksRegistry.js",
+    "util/identifier.js",
+    "util/makeSerializable.js",
+    "util/memoize.js",
+    "util/property.js",
+    "util/serialization.js"
+  ],
+  "externals/ExternalModuleFactoryPlugin.js": [
+    "css/mergeImportConditions.js",
+    "externals/ExternalModule.js",
+    "graph/isDependencyKind.js",
+    "module/ModuleSourceTypeConstants.js",
+    "node/nodeBuiltins.js",
+    "util/cleverMerge.js",
+    "util/memoize.js"
+  ],
+  "externals/ExternalsPlugin.js": [
+    "externals/ExternalModule.js",
+    "externals/ExternalModuleFactoryPlugin.js",
+    "optimize/ConcatenatedModule.js",
+    "util/memoize.js"
+  ],
+  "externals/extractUrlAndGlobal.js": [],
+  "fs/FileSystemInfo.js": [
+    "fs/StackedCacheMap.js",
+    "fs/fs.js",
+    "javascript/syntax.js",
+    "util/AsyncQueue.js",
+    "util/async.js",
+    "util/createHash.js",
+    "util/makeSerializable.js",
+    "util/processAsyncTree.js"
+  ],
+  "fs/StackedCacheMap.js": [],
+  "fs/fs.js": [
+    "util/identifier.js"
+  ],
+  "graph/AsyncDependenciesBlock.js": [
+    "graph/DependenciesBlock.js",
+    "hmr/chunkGroupStandIn.js",
+    "util/makeSerializable.js"
+  ],
+  "graph/Chunk.js": [
+    "graph/ChunkGraph.js",
+    "util/SetHelpers.js",
+    "util/SortableSet.js",
+    "util/StringXor.js",
+    "util/comparators.js",
+    "util/deprecation.js",
+    "util/runtime.js"
+  ],
+  "graph/ChunkGraph.js": [
+    "graph/ModuleGraphConnection.js",
+    "graph/findGraphRoots.js",
+    "util/SetHelpers.js",
+    "util/SortableSet.js",
+    "util/comparators.js",
+    "util/createHash.js",
+    "util/runtime.js"
+  ],
+  "graph/ChunkGroup.js": [
+    "util/SortableSet.js",
+    "util/comparators.js"
+  ],
+  "graph/DependenciesBlock.js": [
+    "util/makeSerializable.js"
+  ],
+  "graph/Dependency.js": [
+    "module/ModuleSourceTypeConstants.js",
+    "module/RawModule.js",
+    "util/memoize.js"
+  ],
+  "graph/Entrypoint.js": [
+    "graph/ChunkGroup.js",
+    "util/SortableSet.js"
+  ],
+  "graph/ExportsInfo.js": [
+    "dependencies/core/ImportPhase.js",
+    "optimize/InlineExports.js",
+    "util/ArrayHelpers.js",
+    "util/SortableSet.js",
+    "util/makeSerializable.js"
+  ],
+  "graph/HotUpdateChunk.js": [
+    "graph/Chunk.js"
+  ],
+  "graph/ModuleGraph.js": [
+    "dependencies/core/ImportPhase.js",
+    "graph/ExportsInfo.js",
+    "graph/ModuleGraphConnection.js",
+    "graph/isDependencyKind.js",
+    "util/SortableSet.js",
+    "util/WeakTupleMap.js",
+    "util/comparators.js"
+  ],
+  "graph/ModuleGraphConnection.js": [],
+  "graph/buildChunkGraph.js": [
+    "errors/AsyncDependencyToInitialChunkError.js",
+    "graph/ModuleGraphConnection.js",
+    "util/memoize.js",
+    "util/runtime.js"
+  ],
+  "graph/findGraphRoots.js": [
+    "util/SetHelpers.js"
+  ],
+  "graph/isDependencyKind.js": [],
+  "hmr/HotModuleReplacement.runtime.js": [],
+  "hmr/HotModuleReplacementChunkGroupRuntimeModule.js": [
+    "hmr/chunkGroupStandIn.js",
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js",
+    "util/identifier.js"
+  ],
+  "hmr/HotModuleReplacementChunkVersionCheck.runtime.js": [],
+  "hmr/HotModuleReplacementChunkVersionCheckRuntimeModule.js": [
+    "hmr/HotModuleReplacementChunkVersionCheck.runtime.js",
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js"
+  ],
+  "hmr/HotModuleReplacementChunkVersionsRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "util/comparators.js",
+    "util/createHash.js",
+    "util/identifier.js"
+  ],
+  "hmr/HotModuleReplacementLoadedChunkVersionRuntimeModule.js": [
+    "hmr/HotModuleReplacementChunkVersionsRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "util/identifier.js"
+  ],
+  "hmr/HotModuleReplacementPlugin.js": [
+    "Compilation.js",
+    "dependencies/core/ConstDependency.js",
+    "dependencies/hmr/ImportMetaHotAcceptDependency.js",
+    "dependencies/hmr/ImportMetaHotDeclineDependency.js",
+    "dependencies/hmr/ModuleHotAcceptDependency.js",
+    "dependencies/hmr/ModuleHotDeclineDependency.js",
+    "dependencies/import-meta/ImportMetaPlugin.js",
+    "dependencies/import/ImportParserPlugin.js",
+    "errors/WebpackError.js",
+    "graph/ChunkGraph.js",
+    "graph/HotUpdateChunk.js",
+    "hmr/HotModuleReplacementChunkGroupRuntimeModule.js",
+    "hmr/HotModuleReplacementChunkVersionCheckRuntimeModule.js",
+    "hmr/HotModuleReplacementChunkVersionsRuntimeModule.js",
+    "hmr/HotModuleReplacementLoadedChunkVersionRuntimeModule.js",
+    "hmr/HotModuleReplacementRuntimeModule.js",
+    "javascript/JavascriptParserHelpers.js",
+    "javascript/syntax.js",
+    "module/ModuleTypeConstants.js",
+    "module/NormalModule.js",
+    "runtime/RuntimeGlobals.js",
+    "template/getRenderManifestEntryPathWithInfo.js",
+    "util/SetHelpers.js",
+    "util/TupleSet.js",
+    "util/comparators.js",
+    "util/createHooksRegistry.js",
+    "util/memoize.js",
+    "util/runtime.js"
+  ],
+  "hmr/HotModuleReplacementRuntimeModule.js": [
+    "hmr/HotModuleReplacement.runtime.js",
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js"
+  ],
+  "hmr/JavascriptHotModuleReplacement.runtime.js": [],
+  "hmr/JavascriptHotModuleReplacementHelper.js": [
+    "hmr/JavascriptHotModuleReplacement.runtime.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js"
+  ],
+  "hmr/LazyCompilationPlugin.js": [
+    "dependencies/commonjs/CommonJsRequireDependency.js",
+    "graph/AsyncDependenciesBlock.js",
+    "graph/Dependency.js",
+    "graph/isDependencyKind.js",
+    "hmr/lazyCompilationBackend.js",
+    "module/Module.js",
+    "module/ModuleFactory.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js",
+    "util/cleverMerge.js",
+    "util/globUtils.js",
+    "util/memoize.js",
+    "util/serialization.js"
+  ],
+  "hmr/chunkGroupStandIn.js": [],
+  "hmr/lazyCompilationBackend.js": [],
+  "html/HtmlGenerator.js": [
+    "css/CssModulesPlugin.js",
+    "css/syntax.js",
+    "errors/WebpackError.js",
+    "html/data.js",
+    "html/documentEncoding.js",
+    "html/syntax.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "module/Generator.js",
+    "module/ModuleSourceTypeConstants.js",
+    "optimize/ConcatenationScope.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js",
+    "util/identifier.js",
+    "util/memoize.js",
+    "util/publicPathPlaceholder.js"
+  ],
+  "html/HtmlModule.js": [
+    "module/NormalModule.js",
+    "util/makeSerializable.js"
+  ],
+  "html/HtmlModulesPlugin.js": [
+    "../schemas/WebpackOptions.json",
+    "../schemas/plugins/HtmlGeneratorOptions.check.js",
+    "../schemas/plugins/HtmlParserOptions.check.js",
+    "Compilation.js",
+    "css/CssModulesPlugin.js",
+    "dependencies/core/ConstDependency.js",
+    "dependencies/core/StaticExportsDependency.js",
+    "dependencies/html/HtmlCssModuleDependency.js",
+    "dependencies/html/HtmlCssModuleNamesDependency.js",
+    "dependencies/html/HtmlEntryDependency.js",
+    "dependencies/html/HtmlInlineHtmlDependency.js",
+    "dependencies/html/HtmlInlineScriptDependency.js",
+    "dependencies/html/HtmlInlineStyleDependency.js",
+    "dependencies/html/HtmlSourceDependency.js",
+    "entry/EntryOptionPlugin.js",
+    "entry/EntryPlugin.js",
+    "errors/WebpackError.js",
+    "html/HtmlGenerator.js",
+    "html/HtmlModule.js",
+    "html/HtmlParser.js",
+    "html/documentEncoding.js",
+    "html/syntax.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "module/NormalModule.js",
+    "template/TemplatedPathPlugin.js",
+    "util/comparators.js",
+    "util/createHash.js",
+    "util/createHooksRegistry.js",
+    "util/identifier.js",
+    "util/implicitTypeLoaderFallback.js",
+    "util/lazyModule.js",
+    "util/memoize.js",
+    "util/mimeTypes.js",
+    "util/nonNumericOnlyHash.js",
+    "util/preloadModuleType.js",
+    "util/publicPathPlaceholder.js",
+    "util/removeBOM.js"
+  ],
+  "html/HtmlParser.js": [
+    "dependencies/core/ConstDependency.js",
+    "dependencies/core/StaticExportsDependency.js",
+    "dependencies/html/HtmlCssModuleDependency.js",
+    "dependencies/html/HtmlCssModuleNamesDependency.js",
+    "dependencies/html/HtmlEntryDependency.js",
+    "dependencies/html/HtmlInlineHtmlDependency.js",
+    "dependencies/html/HtmlInlineScriptDependency.js",
+    "dependencies/html/HtmlInlineStyleDependency.js",
+    "dependencies/html/HtmlSourceDependency.js",
+    "errors/CommentCompilationWarning.js",
+    "errors/ModuleDependencyError.js",
+    "errors/ModuleDependencyWarning.js",
+    "errors/UnsupportedFeatureWarning.js",
+    "errors/WebpackError.js",
+    "html/data.js",
+    "html/moduleSyntax.js",
+    "html/syntax.js",
+    "module/Parser.js",
+    "prefetch/ResourceHintPlugin.js",
+    "prefetch/parseResourceHintOptions.js",
+    "template/ModuleInfoHeaderPlugin.js",
+    "util/LazySet.js",
+    "util/LocConverter.js",
+    "util/URLAbsoluteSpecifier.js",
+    "util/createHash.js",
+    "util/identifier.js",
+    "util/magicComment.js",
+    "util/memoize.js"
+  ],
+  "html/builtinEmbeddedRenderer.js": [
+    "css/syntax.js",
+    "html/syntax.js",
+    "module/ModuleSourceTypeConstants.js",
+    "util/dataURL.js"
+  ],
+  "html/data.js": [],
+  "html/documentEncoding.js": [
+    "html/syntax-parser.js"
+  ],
+  "html/htmlMinify.js": [
+    "webpack.js"
+  ],
+  "html/moduleSyntax.js": [
+    "javascript/syntax.js",
+    "util/memoize.js"
+  ],
+  "html/syntax-parser.js": [
+    "css/data.js",
+    "css/syntax.js",
+    "html/data.js",
+    "module/ModuleSourceTypeConstants.js",
+    "util/LocConverter.js",
+    "util/SourceProcessor.js",
+    "util/createHash.js",
+    "util/dataURL.js",
+    "util/haltVisitors.js"
+  ],
+  "html/syntax-printer.js": [
+    "html/data.js",
+    "html/syntax-parser.js",
+    "module/ModuleSourceTypeConstants.js",
+    "util/dataURL.js"
+  ],
+  "html/syntax.js": [
+    "html/syntax-parser.js",
+    "html/syntax-printer.js",
+    "util/SourceProcessor.js"
+  ],
+  "html/xmlMinify.js": [
+    "webpack.js"
+  ],
+  "ids/ChunkModuleIdRangePlugin.js": [
+    "util/SetHelpers.js",
+    "util/comparators.js"
+  ],
+  "ids/DeterministicChunkIdsPlugin.js": [
+    "ids/IdHelpers.js",
+    "util/comparators.js"
+  ],
+  "ids/DeterministicModuleIdsPlugin.js": [
+    "ids/IdHelpers.js",
+    "util/comparators.js"
+  ],
+  "ids/HashedModuleIdsPlugin.js": [
+    "../schemas/plugins/ids/HashedModuleIdsPlugin.check.js",
+    "../schemas/plugins/ids/HashedModuleIdsPlugin.json",
+    "ids/IdHelpers.js",
+    "util/comparators.js",
+    "util/createHash.js",
+    "util/identifier.js"
+  ],
+  "ids/IdHelpers.js": [
+    "graph/isDependencyKind.js",
+    "ids/numberHash.js",
+    "util/createHash.js",
+    "util/identifier.js"
+  ],
+  "ids/NamedChunkIdsPlugin.js": [
+    "ids/IdHelpers.js",
+    "util/comparators.js",
+    "util/identifier.js"
+  ],
+  "ids/NamedModuleIdsPlugin.js": [
+    "ids/IdHelpers.js",
+    "util/comparators.js"
+  ],
+  "ids/NaturalChunkIdsPlugin.js": [
+    "ids/IdHelpers.js",
+    "util/comparators.js"
+  ],
+  "ids/NaturalModuleIdsPlugin.js": [
+    "ids/IdHelpers.js",
+    "util/comparators.js"
+  ],
+  "ids/OccurrenceChunkIdsPlugin.js": [
+    "../schemas/plugins/ids/OccurrenceChunkIdsPlugin.check.js",
+    "../schemas/plugins/ids/OccurrenceChunkIdsPlugin.json",
+    "ids/IdHelpers.js",
+    "util/comparators.js"
+  ],
+  "ids/OccurrenceModuleIdsPlugin.js": [
+    "../schemas/plugins/ids/OccurrenceModuleIdsPlugin.check.js",
+    "../schemas/plugins/ids/OccurrenceModuleIdsPlugin.json",
+    "ids/IdHelpers.js",
+    "util/comparators.js"
+  ],
+  "ids/RecordIdsPlugin.js": [
+    "util/comparators.js",
+    "util/identifier.js"
+  ],
+  "ids/SyncModuleIdsPlugin.js": [
+    "ids/IdHelpers.js",
+    "index.js"
+  ],
+  "ids/numberHash.js": [],
+  "index.js": [
+    "../package.json",
+    "../schemas/WebpackOptions.check.js",
+    "../schemas/WebpackOptions.json",
+    "Compilation.js",
+    "Compiler.js",
+    "MultiCompiler.js",
+    "asset/AssetModulesPlugin.js",
+    "bun/BunTargetPlugin.js",
+    "cache/Cache.js",
+    "cache/MemoryCachePlugin.js",
+    "config/PlatformPlugin.js",
+    "config/WebpackOptionsApply.js",
+    "config/WebpackOptionsDefaulter.js",
+    "config/cli.js",
+    "config/defaults.js",
+    "config/defineConfig.js",
+    "config/normalization.js",
+    "config/validateSchema.js",
+    "container/ContainerPlugin.js",
+    "container/ContainerReferencePlugin.js",
+    "container/ModuleFederationPlugin.js",
+    "container/options.js",
+    "context/ContextExclusionPlugin.js",
+    "context/ContextReplacementPlugin.js",
+    "css/CssLoadingRuntimeModule.js",
+    "css/CssModulesPlugin.js",
+    "css/cssMinify.js",
+    "css/syntax.js",
+    "debug/ProfilingPlugin.js",
+    "define/DefinePlugin.js",
+    "define/DotenvPlugin.js",
+    "define/EnvironmentPlugin.js",
+    "deno/DenoTargetPlugin.js",
+    "dependencies/core/ConstDependency.js",
+    "dependencies/core/ModuleDependency.js",
+    "dependencies/core/NullDependency.js",
+    "dependencies/core/StaticExportsDependency.js",
+    "dependencies/esm/ESMImportDependency.js",
+    "devtool/EvalDevToolModulePlugin.js",
+    "devtool/EvalSourceMapDevToolPlugin.js",
+    "devtool/ModuleFilenameHelpers.js",
+    "devtool/SourceMapDevToolPlugin.js",
+    "diagnostics/NoEmitOnErrorsPlugin.js",
+    "dll/DelegatedPlugin.js",
+    "dll/DllPlugin.js",
+    "dll/DllReferencePlugin.js",
+    "dll/LibManifestPlugin.js",
+    "electron/ElectronTargetPlugin.js",
+    "entry/DynamicEntryPlugin.js",
+    "entry/EntryDependency.js",
+    "entry/EntryOptionPlugin.js",
+    "entry/EntryPlugin.js",
+    "errors/ModuleNotFoundError.js",
+    "errors/WebpackError.js",
+    "esm/ModuleChunkLoadingRuntimeModule.js",
+    "externals/ExternalModule.js",
+    "externals/ExternalsPlugin.js",
+    "externals/extractUrlAndGlobal.js",
+    "graph/AsyncDependenciesBlock.js",
+    "graph/Chunk.js",
+    "graph/ChunkGraph.js",
+    "graph/Dependency.js",
+    "graph/ExportsInfo.js",
+    "graph/HotUpdateChunk.js",
+    "graph/ModuleGraph.js",
+    "graph/ModuleGraphConnection.js",
+    "hmr/HotModuleReplacementPlugin.js",
+    "hmr/LazyCompilationPlugin.js",
+    "html/HtmlModulesPlugin.js",
+    "html/builtinEmbeddedRenderer.js",
+    "html/htmlMinify.js",
+    "html/syntax.js",
+    "html/xmlMinify.js",
+    "ids/ChunkModuleIdRangePlugin.js",
+    "ids/DeterministicChunkIdsPlugin.js",
+    "ids/DeterministicModuleIdsPlugin.js",
+    "ids/HashedModuleIdsPlugin.js",
+    "ids/NamedChunkIdsPlugin.js",
+    "ids/NamedModuleIdsPlugin.js",
+    "ids/NaturalModuleIdsPlugin.js",
+    "ids/OccurrenceChunkIdsPlugin.js",
+    "ids/OccurrenceModuleIdsPlugin.js",
+    "ids/SyncModuleIdsPlugin.js",
+    "javascript/ChunkHelpers.js",
+    "javascript/EnableChunkLoadingPlugin.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "javascript/JavascriptParser.js",
+    "javascript/syntax.js",
+    "json/JsonModulesPlugin.js",
+    "library/AbstractLibraryPlugin.js",
+    "library/EnableLibraryPlugin.js",
+    "library/LibraryTemplatePlugin.js",
+    "loaders/LoaderOptionsPlugin.js",
+    "loaders/LoaderTargetPlugin.js",
+    "logging/ProgressPlugin.js",
+    "module/Generator.js",
+    "module/Module.js",
+    "module/ModuleFactory.js",
+    "module/NormalModule.js",
+    "module/NullFactory.js",
+    "module/Parser.js",
+    "node/NodeEnvironmentPlugin.js",
+    "node/NodeSourcePlugin.js",
+    "node/NodeTargetPlugin.js",
+    "node/NodeTemplatePlugin.js",
+    "node/ReadFileCompileAsyncWasmPlugin.js",
+    "node/ReadFileCompileWasmPlugin.js",
+    "optimize/AggressiveMergingPlugin.js",
+    "optimize/AggressiveSplittingPlugin.js",
+    "optimize/ConcatenationScope.js",
+    "optimize/InnerGraph.js",
+    "optimize/LimitChunkCountPlugin.js",
+    "optimize/MergeDuplicateChunksPlugin.js",
+    "optimize/MinChunkSizePlugin.js",
+    "optimize/ModuleConcatenationPlugin.js",
+    "optimize/OptimizationStages.js",
+    "optimize/RealContentHashPlugin.js",
+    "optimize/RuntimeChunkPlugin.js",
+    "optimize/SideEffectsFlagPlugin.js",
+    "optimize/SplitChunksPlugin.js",
+    "output/BannerPlugin.js",
+    "output/CleanPlugin.js",
+    "output/CopyPlugin.js",
+    "output/ManifestPlugin.js",
+    "output/SSRManifestPlugin.js",
+    "prefetch/AutomaticPrefetchPlugin.js",
+    "prefetch/ChunkPrefetchPreloadPlugin.js",
+    "prefetch/PrefetchPlugin.js",
+    "provide/ProvidePlugin.js",
+    "resolve/IgnorePlugin.js",
+    "resolve/NormalModuleReplacementPlugin.js",
+    "runtime/GetChunkFilenameRuntimeModule.js",
+    "runtime/LoadScriptRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "runtime/StartupEntrypointRuntimeModule.js",
+    "schemes/HttpUriPlugin.js",
+    "schemes/VirtualUrlPlugin.js",
+    "sharing/ConsumeSharedPlugin.js",
+    "sharing/ProvideSharedPlugin.js",
+    "sharing/SharePlugin.js",
+    "sharing/semver.js",
+    "stats/Stats.js",
+    "template/DependencyTemplate.js",
+    "template/InitFragment.js",
+    "template/Template.js",
+    "util/LazySet.js",
+    "util/RequestShortener.js",
+    "util/SetHelpers.js",
+    "util/SortableSet.js",
+    "util/cleverMerge.js",
+    "util/comparators.js",
+    "util/compileBooleanMatcher.js",
+    "util/createHash.js",
+    "util/dataURL.js",
+    "util/extractComments.js",
+    "util/identifier.js",
+    "util/makeSerializable.js",
+    "util/memoize.js",
+    "util/runtime.js",
+    "util/serialization.js",
+    "util/terminalColors.js",
+    "wasm/AsyncWebAssemblyModulesPlugin.js",
+    "wasm/EnableWasmLoadingPlugin.js",
+    "watch/WatchIgnorePlugin.js",
+    "web/FetchCompileAsyncWasmPlugin.js",
+    "web/FetchCompileWasmPlugin.js",
+    "web/JsonpChunkLoadingRuntimeModule.js",
+    "web/JsonpTemplatePlugin.js",
+    "webpack.js",
+    "webworker/WebWorkerTemplatePlugin.js"
+  ],
+  "javascript/APIPlugin.js": [
+    "dependencies/core/ConstDependency.js",
+    "dependencies/core/ModuleInitFragmentDependency.js",
+    "dependencies/core/RuntimeRequirementsDependency.js",
+    "errors/WebpackError.js",
+    "externals/ExternalModule.js",
+    "javascript/BasicEvaluatedExpression.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "javascript/JavascriptParserHelpers.js",
+    "javascript/syntax.js",
+    "module/ModuleTypeConstants.js",
+    "optimize/ConcatenatedModule.js",
+    "runtime/ChunkNameRuntimeModule.js",
+    "runtime/GetFullHashRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "util/memoize.js",
+    "util/runtime.js"
+  ],
+  "javascript/ArrayPushCallbackChunkFormatPlugin.js": [
+    "index.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "javascript/StartupHelpers.js",
+    "template/Template.js",
+    "util/identifier.js"
+  ],
+  "javascript/BasicEvaluatedExpression.js": [
+    "javascript/syntax.js"
+  ],
+  "javascript/ChunkHelpers.js": [
+    "javascript/StartupHelpers.js"
+  ],
+  "javascript/CommonJsChunkFormatPlugin.js": [
+    "javascript/ChunkHelpers.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "javascript/StartupHelpers.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js",
+    "util/identifier.js"
+  ],
+  "javascript/CompatibilityPlugin.js": [
+    "dependencies/core/ConstDependency.js",
+    "javascript/syntax.js",
+    "module/ModuleTypeConstants.js",
+    "runtime/RuntimeGlobals.js"
+  ],
+  "javascript/ConstPlugin.js": [
+    "dependencies/core/CachedConstDependency.js",
+    "dependencies/core/ConstDependency.js",
+    "javascript/JavascriptParserHelpers.js",
+    "javascript/syntax.js",
+    "module/ModuleTypeConstants.js",
+    "util/identifier.js"
+  ],
+  "javascript/EnableChunkLoadingPlugin.js": [
+    "esm/ModuleChunkLoadingPlugin.js",
+    "node/CommonJsChunkLoadingPlugin.js",
+    "util/memoize.js",
+    "web/JsonpChunkLoadingPlugin.js",
+    "webworker/ImportScriptsChunkLoadingPlugin.js"
+  ],
+  "javascript/ExportsInfoApiPlugin.js": [
+    "dependencies/core/ConstDependency.js",
+    "javascript/ExportsInfoDependency.js",
+    "module/ModuleTypeConstants.js"
+  ],
+  "javascript/ExportsInfoDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "graph/ExportsInfo.js",
+    "javascript/replaceExpression.js",
+    "util/makeSerializable.js"
+  ],
+  "javascript/JavascriptGenerator.js": [
+    "graph/isDependencyKind.js",
+    "javascript/syntax.js",
+    "module/Generator.js",
+    "module/ModuleSourceTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "template/InitFragment.js",
+    "typescript/blankTypeScript.js",
+    "util/memoize.js"
+  ],
+  "javascript/JavascriptMetaInfoPlugin.js": [
+    "javascript/JavascriptParserHelpers.js",
+    "module/ModuleTypeConstants.js",
+    "optimize/InnerGraph.js",
+    "util/buildDiagnostics.js"
+  ],
+  "javascript/JavascriptModule.js": [
+    "module/NormalModule.js",
+    "util/makeSerializable.js"
+  ],
+  "javascript/JavascriptModulesPlugin.js": [
+    "errors/ConflictingEntryExportsWarning.js",
+    "errors/HookWebpackError.js",
+    "errors/UnmergeableEntryExportsError.js",
+    "javascript/ChunkHelpers.js",
+    "javascript/JavascriptGenerator.js",
+    "javascript/JavascriptModule.js",
+    "javascript/JavascriptParser.js",
+    "javascript/MergedEntryExports.js",
+    "javascript/ScopeAnalyzer.js",
+    "javascript/StartupHelpers.js",
+    "javascript/syntax.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "module/NormalModule.js",
+    "runtime/RuntimeGlobals.js",
+    "template/InitFragment.js",
+    "template/Template.js",
+    "util/IterableHelpers.js",
+    "util/StringXor.js",
+    "util/comparators.js",
+    "util/concatenate.js",
+    "util/createHash.js",
+    "util/createHooksRegistry.js",
+    "util/identifier.js",
+    "util/nonNumericOnlyHash.js",
+    "util/property.js",
+    "util/removeBOM.js",
+    "util/runtime.js"
+  ],
+  "javascript/JavascriptParser.js": [
+    "WebpackError.js",
+    "javascript/BasicEvaluatedExpression.js",
+    "javascript/StackedMap.js",
+    "javascript/side-effects.js",
+    "javascript/syntax.js",
+    "module/Parser.js",
+    "typescript/blankTypeScript.js",
+    "util/LocConverter.js",
+    "util/binarySearchBounds.js",
+    "util/magicComment.js",
+    "util/memoize.js"
+  ],
+  "javascript/JavascriptParserHelpers.js": [
+    "dependencies/core/ConstDependency.js",
+    "errors/UnsupportedFeatureWarning.js",
+    "javascript/BasicEvaluatedExpression.js",
+    "javascript/syntax.js",
+    "util/memoize.js"
+  ],
+  "javascript/JavascriptSourceProcessor.js": [
+    "javascript/syntax-printer.js",
+    "javascript/syntax.js",
+    "util/SourceProcessor.js"
+  ],
+  "javascript/MergedEntryExports.js": [
+    "module/ModuleSourceTypeConstants.js"
+  ],
+  "javascript/ScopeAnalyzer.js": [
+    "javascript/data.js",
+    "javascript/syntax-parser.js"
+  ],
+  "javascript/StackedMap.js": [],
+  "javascript/StartupHelpers.js": [
+    "javascript/ChunkHelpers.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js",
+    "util/SetHelpers.js",
+    "util/identifier.js"
+  ],
+  "javascript/UseStrictPlugin.js": [
+    "dependencies/core/ConstDependency.js",
+    "javascript/syntax.js",
+    "module/ModuleTypeConstants.js"
+  ],
+  "javascript/WebpackIsIncludedDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "graph/Dependency.js",
+    "javascript/replaceExpression.js",
+    "template/Template.js",
+    "util/makeSerializable.js"
+  ],
+  "javascript/WebpackIsIncludedPlugin.js": [
+    "errors/IgnoreErrorModuleFactory.js",
+    "javascript/JavascriptParserHelpers.js",
+    "javascript/WebpackIsIncludedDependency.js",
+    "javascript/syntax.js",
+    "module/ModuleTypeConstants.js"
+  ],
+  "javascript/data.js": [],
+  "javascript/jsMinify.js": [
+    "../package.json",
+    "webpack.js"
+  ],
+  "javascript/parse-error-codes.js": [],
+  "javascript/regexp.js": [
+    "javascript/data.js",
+    "javascript/syntax-parser.js"
+  ],
+  "javascript/replaceExpression.js": [
+    "javascript/syntax.js"
+  ],
+  "javascript/side-effects.js": [
+    "javascript/syntax-printer-data.js",
+    "javascript/syntax.js"
+  ],
+  "javascript/syntax-parser.js": [
+    "javascript/data.js",
+    "javascript/parse-error-codes.js",
+    "javascript/regexp.js",
+    "javascript/syntax-printer.js",
+    "javascript/syntax-specifiers.js",
+    "util/LocConverter.js",
+    "util/haltVisitors.js",
+    "util/memoize.js"
+  ],
+  "javascript/syntax-printer-data.js": [],
+  "javascript/syntax-printer.js": [
+    "javascript/ScopeAnalyzer.js",
+    "javascript/data.js",
+    "javascript/regexp.js",
+    "javascript/side-effects.js",
+    "javascript/syntax-parser.js",
+    "javascript/syntax-printer-data.js",
+    "javascript/terser-option-names.js",
+    "util/LocConverter.js"
+  ],
+  "javascript/syntax-specifiers.js": [
+    "javascript/syntax-parser.js"
+  ],
+  "javascript/syntax.js": [
+    "javascript/JavascriptSourceProcessor.js",
+    "javascript/ScopeAnalyzer.js",
+    "javascript/syntax-parser.js",
+    "javascript/syntax-printer.js"
+  ],
+  "javascript/terser-option-names.js": [],
+  "json/JsonData.js": [
+    "util/serialization.js"
+  ],
+  "json/JsonExportsDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "json/JsonGenerator.js": [
+    "graph/ExportsInfo.js",
+    "module/Generator.js",
+    "module/ModuleSourceTypeConstants.js",
+    "optimize/ConcatenationScope.js",
+    "runtime/RuntimeGlobals.js",
+    "util/publicPathPlaceholder.js"
+  ],
+  "json/JsonModule.js": [
+    "module/NormalModule.js",
+    "util/makeSerializable.js"
+  ],
+  "json/JsonModulesPlugin.js": [
+    "../schemas/plugins/json/JsonModulesPluginGenerator.check.js",
+    "../schemas/plugins/json/JsonModulesPluginGenerator.json",
+    "../schemas/plugins/json/JsonModulesPluginParser.check.js",
+    "../schemas/plugins/json/JsonModulesPluginParser.json",
+    "json/JsonGenerator.js",
+    "json/JsonModule.js",
+    "json/JsonParser.js",
+    "module/ModuleTypeConstants.js"
+  ],
+  "json/JsonParser.js": [
+    "json/JsonData.js",
+    "json/JsonExportsDependency.js",
+    "module/Parser.js",
+    "util/parseJson.js"
+  ],
+  "json/jsonMinify.js": [],
+  "library/AbstractLibraryPlugin.js": [
+    "errors/AbstractMethodError.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "runtime/RuntimeGlobals.js"
+  ],
+  "library/AmdLibraryPlugin.js": [
+    "library/AbstractLibraryPlugin.js",
+    "template/Template.js"
+  ],
+  "library/AssignLibraryPlugin.js": [
+    "graph/ExportsInfo.js",
+    "javascript/MergedEntryExports.js",
+    "library/AbstractLibraryPlugin.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js",
+    "util/property.js",
+    "util/runtime.js"
+  ],
+  "library/EnableLibraryPlugin.js": [
+    "errors/FalseIIFEUmdWarning.js",
+    "library/AmdLibraryPlugin.js",
+    "library/AssignLibraryPlugin.js",
+    "library/ExportPropertyLibraryPlugin.js",
+    "library/JsonpLibraryPlugin.js",
+    "library/ModuleLibraryPlugin.js",
+    "library/SystemLibraryPlugin.js",
+    "library/UmdLibraryPlugin.js",
+    "util/memoize.js"
+  ],
+  "library/ExportPropertyLibraryPlugin.js": [
+    "graph/ExportsInfo.js",
+    "library/AbstractLibraryPlugin.js",
+    "runtime/RuntimeGlobals.js",
+    "util/property.js",
+    "util/runtime.js"
+  ],
+  "library/JsonpLibraryPlugin.js": [
+    "library/AbstractLibraryPlugin.js"
+  ],
+  "library/LibraryTemplatePlugin.js": [
+    "library/EnableLibraryPlugin.js"
+  ],
+  "library/ModuleLibraryPlugin.js": [
+    "dependencies/esm/ESMLiveExportDependency.js",
+    "dependencies/esm/ESMLiveExportParserPlugin.js",
+    "errors/ExternalStarReexportError.js",
+    "graph/ExportsInfo.js",
+    "graph/isDependencyKind.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "javascript/MergedEntryExports.js",
+    "library/AbstractLibraryPlugin.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "optimize/InlineExports.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js",
+    "util/IterableHelpers.js",
+    "util/concatenate.js",
+    "util/property.js",
+    "util/runtime.js"
+  ],
+  "library/SystemLibraryPlugin.js": [
+    "graph/ExportsInfo.js",
+    "library/AbstractLibraryPlugin.js",
+    "template/Template.js",
+    "util/property.js"
+  ],
+  "library/UmdLibraryPlugin.js": [
+    "library/AbstractLibraryPlugin.js",
+    "template/Template.js"
+  ],
+  "loaders/LoaderDependency.js": [
+    "dependencies/core/ModuleDependency.js"
+  ],
+  "loaders/LoaderImportDependency.js": [
+    "dependencies/core/ModuleDependency.js"
+  ],
+  "loaders/LoaderOptionsPlugin.js": [
+    "../schemas/plugins/LoaderOptionsPlugin.check.js",
+    "../schemas/plugins/LoaderOptionsPlugin.json",
+    "devtool/ModuleFilenameHelpers.js",
+    "module/NormalModule.js"
+  ],
+  "loaders/LoaderPlugin.js": [
+    "loaders/LoaderDependency.js",
+    "loaders/LoaderImportDependency.js",
+    "loaders/LoaderRunner.js",
+    "module/NormalModule.js",
+    "util/LazySet.js"
+  ],
+  "loaders/LoaderRunner.js": [
+    "loaders/loadLoader.js",
+    "util/identifier.js",
+    "util/removeBOM.js"
+  ],
+  "loaders/LoaderTargetPlugin.js": [
+    "module/NormalModule.js"
+  ],
+  "loaders/loadLoader.js": [
+    "errors/LoaderLoadingError.js",
+    "util/memoize.js"
+  ],
+  "logging/Logger.js": [],
+  "logging/ProgressPlugin.js": [
+    "../schemas/plugins/ProgressPlugin.check.js",
+    "../schemas/plugins/ProgressPlugin.json",
+    "Compiler.js",
+    "MultiCompiler.js",
+    "module/NormalModule.js",
+    "util/identifier.js",
+    "util/memoize.js",
+    "util/terminalColors.js"
+  ],
+  "logging/createConsoleLogger.js": [
+    "logging/Logger.js"
+  ],
+  "logging/runtime.js": [
+    "logging/Logger.js",
+    "logging/createConsoleLogger.js"
+  ],
+  "logging/truncateArgs.js": [],
+  "module/CodeGenerationResults.js": [
+    "util/MapHelpers.js",
+    "util/SetHelpers.js",
+    "util/createHash.js",
+    "util/runtime.js"
+  ],
+  "module/Generator.js": [
+    "errors/AbstractMethodError.js",
+    "errors/ErrorHelpers.js",
+    "errors/ModuleParseError.js",
+    "module/ModuleSourceTypeConstants.js",
+    "util/memoize.js"
+  ],
+  "module/Module.js": [
+    "errors/AbstractMethodError.js",
+    "graph/ChunkGraph.js",
+    "graph/DependenciesBlock.js",
+    "graph/ModuleGraph.js",
+    "module/ModuleSourceTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "util/SetHelpers.js",
+    "util/comparators.js",
+    "util/makeSerializable.js"
+  ],
+  "module/ModuleFactory.js": [
+    "errors/AbstractMethodError.js"
+  ],
+  "module/ModuleProfile.js": [],
+  "module/ModuleSourceTypeConstants.js": [],
+  "module/ModuleTypeConstants.js": [],
+  "module/NormalModule.js": [
+    "errors/ErrorHelpers.js",
+    "errors/HookWebpackError.js",
+    "errors/InvalidDependenciesModuleWarning.js",
+    "errors/ModuleBuildError.js",
+    "errors/ModuleError.js",
+    "errors/ModuleParseError.js",
+    "errors/ModuleWarning.js",
+    "errors/UnhandledSchemeError.js",
+    "fs/fs.js",
+    "graph/Dependency.js",
+    "graph/ModuleGraphConnection.js",
+    "graph/isDependencyKind.js",
+    "loaders/LoaderRunner.js",
+    "module/Generator.js",
+    "module/Module.js",
+    "module/ModuleTypeConstants.js",
+    "module/extractSourceMap.js",
+    "runtime/RuntimeGlobals.js",
+    "util/LazySet.js",
+    "util/SetHelpers.js",
+    "util/URLAbsoluteSpecifier.js",
+    "util/buildDiagnostics.js",
+    "util/comparators.js",
+    "util/createHash.js",
+    "util/createHooksRegistry.js",
+    "util/deprecation.js",
+    "util/formatLocation.js",
+    "util/globUtils.js",
+    "util/identifier.js",
+    "util/makeSerializable.js",
+    "util/memoize.js",
+    "util/parseJson.js",
+    "util/validateSchema.js"
+  ],
+  "module/NormalModuleFactory.js": [
+    "dependencies/core/ImportPhase.js",
+    "fs/fs.js",
+    "graph/ChunkGraph.js",
+    "graph/ModuleGraph.js",
+    "loaders/LoaderRunner.js",
+    "module/Module.js",
+    "module/ModuleFactory.js",
+    "module/ModuleTypeConstants.js",
+    "module/NormalModule.js",
+    "module/findCaseMismatch.js",
+    "rules/BasicEffectRulePlugin.js",
+    "rules/BasicMatcherRulePlugin.js",
+    "rules/GlobMatcherRulePlugin.js",
+    "rules/ObjectMatcherRulePlugin.js",
+    "rules/RuleSetCompiler.js",
+    "rules/UseEffectRulePlugin.js",
+    "util/LazySet.js",
+    "util/URLAbsoluteSpecifier.js",
+    "util/async.js",
+    "util/cleverMerge.js",
+    "util/identifier.js",
+    "util/matchAlias.js"
+  ],
+  "module/NullFactory.js": [
+    "module/ModuleFactory.js"
+  ],
+  "module/Parser.js": [
+    "errors/AbstractMethodError.js"
+  ],
+  "module/RawModule.js": [
+    "module/Module.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "util/makeSerializable.js"
+  ],
+  "module/SelfModuleFactory.js": [],
+  "module/extractSourceMap.js": [
+    "fs/fs.js"
+  ],
+  "module/findCaseMismatch.js": [
+    "fs/fs.js"
+  ],
+  "node/CommonJsChunkLoadingPlugin.js": [
+    "node/ReadFileChunkLoadingRuntimeModule.js",
+    "node/RequireChunkLoadingRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "runtime/StartupChunkDependenciesPlugin.js"
+  ],
+  "node/ExternalModuleDependency.js": [
+    "dependencies/core/CachedConstDependency.js",
+    "node/ExternalModuleInitFragment.js",
+    "util/makeSerializable.js"
+  ],
+  "node/ExternalModuleInitFragment.js": [
+    "template/InitFragment.js",
+    "util/makeSerializable.js"
+  ],
+  "node/ExternalModuleInitFragmentDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "node/ExternalModuleInitFragment.js",
+    "template/DependencyTemplate.js",
+    "util/makeSerializable.js"
+  ],
+  "node/NodeEnvironmentPlugin.js": [
+    "logging/createConsoleLogger.js",
+    "node/NodeWatchFileSystem.js",
+    "node/nodeConsole.js"
+  ],
+  "node/NodeSourcePlugin.js": [],
+  "node/NodeStuffPlugin.js": [
+    "dependencies/core/CachedConstDependency.js",
+    "dependencies/core/ConstDependency.js",
+    "dependencies/import-meta/ImportMetaPlugin.js",
+    "errors/NodeStuffInWebError.js",
+    "fs/fs.js",
+    "javascript/JavascriptParserHelpers.js",
+    "module/ModuleTypeConstants.js",
+    "node/ExternalModuleDependency.js",
+    "node/ExternalModuleInitFragmentDependency.js",
+    "runtime/RuntimeGlobals.js",
+    "util/identifier.js",
+    "util/memoize.js"
+  ],
+  "node/NodeTargetPlugin.js": [
+    "externals/ExternalsPlugin.js",
+    "node/nodeBuiltins.js"
+  ],
+  "node/NodeTemplatePlugin.js": [
+    "javascript/CommonJsChunkFormatPlugin.js",
+    "javascript/EnableChunkLoadingPlugin.js"
+  ],
+  "node/NodeWatchFileSystem.js": [
+    "util/memoize.js"
+  ],
+  "node/ReadFileChunkLoadingRuntimeModule.js": [
+    "hmr/JavascriptHotModuleReplacementHelper.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "javascript/StartupHelpers.js",
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "runtime/baseUri.js",
+    "template/Template.js",
+    "util/compileBooleanMatcher.js",
+    "util/identifier.js"
+  ],
+  "node/ReadFileCompileAsyncWasmPlugin.js": [
+    "module/ModuleTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js",
+    "template/TemplatedPathPlugin.js",
+    "wasm/AsyncWasmCompileRuntimeModule.js",
+    "wasm/AsyncWasmLoadingRuntimeModule.js",
+    "wasm/wasmModuleFilename.js"
+  ],
+  "node/ReadFileCompileWasmPlugin.js": [
+    "module/ModuleTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js",
+    "template/TemplatedPathPlugin.js",
+    "wasm-sync/WasmChunkLoadingRuntimeModule.js",
+    "wasm/wasmModuleFilename.js"
+  ],
+  "node/RequireChunkLoadingRuntimeModule.js": [
+    "hmr/JavascriptHotModuleReplacementHelper.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "javascript/StartupHelpers.js",
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "runtime/baseUri.js",
+    "template/Template.js",
+    "util/compileBooleanMatcher.js",
+    "util/identifier.js"
+  ],
+  "node/nodeBuiltins.js": [],
+  "node/nodeConsole.js": [
+    "logging/truncateArgs.js",
+    "util/terminalColors.js"
+  ],
+  "optimize/AggressiveMergingPlugin.js": [
+    "optimize/OptimizationStages.js"
+  ],
+  "optimize/AggressiveSplittingPlugin.js": [
+    "../schemas/plugins/optimize/AggressiveSplittingPlugin.check.js",
+    "../schemas/plugins/optimize/AggressiveSplittingPlugin.json",
+    "optimize/OptimizationStages.js",
+    "util/SetHelpers.js",
+    "util/comparators.js",
+    "util/identifier.js"
+  ],
+  "optimize/CircularModulesPlugin.js": [
+    "errors/CircularDependenciesWarning.js",
+    "graph/isDependencyKind.js",
+    "util/comparators.js"
+  ],
+  "optimize/ConcatenatedModule.js": [
+    "dependencies/core/ImportPhase.js",
+    "graph/Dependency.js",
+    "graph/ExportsInfo.js",
+    "graph/isDependencyKind.js",
+    "javascript/JavascriptParser.js",
+    "javascript/ScopeAnalyzer.js",
+    "module/Module.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "optimize/ConcatenationScope.js",
+    "optimize/InlineExports.js",
+    "runtime/MakeDeferredNamespaceObjectRuntime.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js",
+    "util/ArrayHelpers.js",
+    "util/LazySet.js",
+    "util/buildDiagnostics.js",
+    "util/comparators.js",
+    "util/concatenate.js",
+    "util/createHash.js",
+    "util/createHooksRegistry.js",
+    "util/identifier.js",
+    "util/makeSerializable.js",
+    "util/memoize.js",
+    "util/property.js",
+    "util/runtime.js"
+  ],
+  "optimize/ConcatenationScope.js": [
+    "util/concatenate.js"
+  ],
+  "optimize/ConstExportsPlugin.js": [
+    "graph/ExportsInfo.js",
+    "javascript/BasicEvaluatedExpression.js",
+    "javascript/JavascriptParser.js",
+    "javascript/syntax.js",
+    "module/ModuleTypeConstants.js",
+    "optimize/CircularModulesPlugin.js",
+    "optimize/InlineExports.js"
+  ],
+  "optimize/EnsureChunkConditionsPlugin.js": [
+    "optimize/OptimizationStages.js"
+  ],
+  "optimize/FlagAllModulesAsUsedPlugin.js": [
+    "util/runtime.js"
+  ],
+  "optimize/FlagDependencyExportsPlugin.js": [
+    "optimize/Queue.js",
+    "util/async.js",
+    "util/comparators.js",
+    "util/createHash.js"
+  ],
+  "optimize/FlagDependencyUsagePlugin.js": [
+    "graph/Dependency.js",
+    "graph/ExportsInfo.js",
+    "graph/ModuleGraphConnection.js",
+    "optimize/OptimizationStages.js",
+    "optimize/TupleQueue.js",
+    "util/ArrayQueue.js",
+    "util/TupleSet.js",
+    "util/runtime.js"
+  ],
+  "optimize/FlagEntryExportAsUsedPlugin.js": [
+    "util/runtime.js"
+  ],
+  "optimize/FlagIncludedChunksPlugin.js": [
+    "util/comparators.js",
+    "util/runtime.js"
+  ],
+  "optimize/InlineExports.js": [
+    "util/makeSerializable.js",
+    "util/property.js"
+  ],
+  "optimize/InnerGraph.js": [
+    "graph/ExportsInfo.js",
+    "javascript/JavascriptParser.js"
+  ],
+  "optimize/InnerGraphPlugin.js": [
+    "dependencies/esm/ESMImportDependencyParserPlugin.js",
+    "graph/isDependencyKind.js",
+    "javascript/syntax.js",
+    "module/ModuleTypeConstants.js",
+    "optimize/InnerGraph.js",
+    "optimize/PureExpressionDependency.js",
+    "runtime/RuntimeGlobals.js"
+  ],
+  "optimize/LazyBarrels.js": [
+    "dependencies/core/ImportPhase.js",
+    "graph/Dependency.js",
+    "graph/isDependencyKind.js"
+  ],
+  "optimize/LazyBucketSortedSet.js": [
+    "util/SetHelpers.js",
+    "util/SortableSet.js"
+  ],
+  "optimize/LimitChunkCountPlugin.js": [
+    "../schemas/plugins/optimize/LimitChunkCountPlugin.check.js",
+    "../schemas/plugins/optimize/LimitChunkCountPlugin.json",
+    "optimize/LazyBucketSortedSet.js",
+    "optimize/OptimizationStages.js",
+    "util/comparators.js"
+  ],
+  "optimize/MangleExportsPlugin.js": [
+    "graph/ExportsInfo.js",
+    "ids/IdHelpers.js",
+    "template/Template.js",
+    "util/comparators.js"
+  ],
+  "optimize/MergeDuplicateChunksPlugin.js": [
+    "../schemas/plugins/optimize/MergeDuplicateChunksPlugin.check.js",
+    "../schemas/plugins/optimize/MergeDuplicateChunksPlugin.json",
+    "optimize/OptimizationStages.js",
+    "util/runtime.js"
+  ],
+  "optimize/MinChunkSizePlugin.js": [
+    "../schemas/plugins/optimize/MinChunkSizePlugin.check.js",
+    "../schemas/plugins/optimize/MinChunkSizePlugin.json",
+    "optimize/OptimizationStages.js"
+  ],
+  "optimize/ModuleConcatenationPlugin.js": [
+    "dependencies/core/ImportPhase.js",
+    "graph/ChunkGraph.js",
+    "graph/Dependency.js",
+    "graph/ModuleGraph.js",
+    "graph/isDependencyKind.js",
+    "module/Module.js",
+    "module/ModuleSourceTypeConstants.js",
+    "optimize/ConcatenatedModule.js",
+    "optimize/OptimizationStages.js",
+    "util/async.js",
+    "util/comparators.js",
+    "util/concatenate.js",
+    "util/runtime.js"
+  ],
+  "optimize/OptimizationStages.js": [],
+  "optimize/PureExpressionDependency.js": [
+    "dependencies/core/NullDependency.js",
+    "graph/ExportsInfo.js",
+    "util/makeSerializable.js",
+    "util/runtime.js"
+  ],
+  "optimize/Queue.js": [],
+  "optimize/RealContentHashPlugin.js": [
+    "Compilation.js",
+    "errors/WebpackError.js",
+    "util/comparators.js",
+    "util/createHash.js",
+    "util/createHooksRegistry.js",
+    "util/source.js"
+  ],
+  "optimize/RemoveEmptyChunksPlugin.js": [
+    "optimize/OptimizationStages.js"
+  ],
+  "optimize/RemoveParentModulesPlugin.js": [
+    "optimize/OptimizationStages.js"
+  ],
+  "optimize/RuntimeChunkPlugin.js": [],
+  "optimize/SideEffectsFlagPlugin.js": [
+    "dependencies/core/ImportPhase.js",
+    "dependencies/esm/ESMExports.js",
+    "fs/fs.js",
+    "graph/isDependencyKind.js",
+    "javascript/syntax.js",
+    "module/ModuleTypeConstants.js",
+    "optimize/OptimizationStages.js",
+    "util/buildDiagnostics.js",
+    "util/formatLocation.js",
+    "util/globUtils.js",
+    "util/identifier.js",
+    "util/magicComment.js"
+  ],
+  "optimize/SplitChunksPlugin.js": [
+    "errors/MinMaxSizeWarning.js",
+    "errors/WebpackError.js",
+    "ids/IdHelpers.js",
+    "optimize/OptimizationStages.js",
+    "optimize/chunkSetIntersections.js",
+    "optimize/deterministicGrouping.js",
+    "util/SetHelpers.js",
+    "util/SortableSet.js",
+    "util/comparators.js",
+    "util/createHash.js",
+    "util/globUtils.js",
+    "util/identifier.js",
+    "util/memoize.js"
+  ],
+  "optimize/TupleQueue.js": [
+    "util/TupleSet.js"
+  ],
+  "optimize/chunkSetIntersections.js": [],
+  "optimize/deterministicGrouping.js": [],
+  "output/BannerPlugin.js": [
+    "../schemas/plugins/BannerPlugin.check.js",
+    "../schemas/plugins/BannerPlugin.json",
+    "Compilation.js",
+    "devtool/ModuleFilenameHelpers.js",
+    "template/Template.js"
+  ],
+  "output/CleanPlugin.js": [
+    "../schemas/WebpackOptions.json",
+    "../schemas/plugins/output/CleanOptions.check.js",
+    "errors/UnsafeOutputCleanWarning.js",
+    "fs/fs.js",
+    "output/allowOutside.js",
+    "util/async.js",
+    "util/createHooksRegistry.js",
+    "util/globUtils.js",
+    "util/identifier.js",
+    "util/memoize.js",
+    "util/processAsyncTree.js"
+  ],
+  "output/CopyPlugin.js": [
+    "Compilation.js",
+    "errors/EmptyCopyPatternWarning.js",
+    "errors/WebpackError.js",
+    "fs/fs.js",
+    "output/allowOutside.js",
+    "util/async.js",
+    "util/createHash.js",
+    "util/createHooksRegistry.js",
+    "util/globUtils.js",
+    "util/identifier.js"
+  ],
+  "output/ManifestPlugin.js": [
+    "../schemas/plugins/ManifestPlugin.check.js",
+    "../schemas/plugins/ManifestPlugin.json",
+    "Compilation.js",
+    "util/createHash.js"
+  ],
+  "output/SSRManifestPlugin.js": [
+    "../schemas/plugins/SSRManifestPlugin.check.js",
+    "../schemas/plugins/SSRManifestPlugin.json",
+    "Compilation.js",
+    "css/CssModulesPlugin.js",
+    "errors/SSRManifestAutoPublicPathWarning.js",
+    "runtime/RuntimeGlobals.js",
+    "util/SetHelpers.js",
+    "util/identifier.js"
+  ],
+  "output/allowOutside.js": [
+    "fs/fs.js",
+    "util/identifier.js"
+  ],
+  "performance/AnalyzableBailoutsPlugin.js": [
+    "errors/AnalyzableBailoutsWarning.js"
+  ],
+  "performance/AsyncChunkWaterfallsPlugin.js": [
+    "errors/AsyncChunkWaterfallWarning.js"
+  ],
+  "performance/BroadContextsPlugin.js": [
+    "errors/BroadContextsWarning.js",
+    "performance/getModuleSize.js",
+    "util/comparators.js"
+  ],
+  "performance/CacheEffectivenessPlugin.js": [
+    "errors/CacheEffectivenessWarning.js"
+  ],
+  "performance/ConflictingResourceHintsPlugin.js": [
+    "errors/ConflictingResourceHintsWarning.js",
+    "util/comparators.js"
+  ],
+  "performance/DuplicateModulesPlugin.js": [
+    "errors/DuplicateModulesWarning.js",
+    "performance/getModuleSize.js",
+    "util/comparators.js"
+  ],
+  "performance/DuplicatePackagesPlugin.js": [
+    "errors/DuplicatePackagesWarning.js"
+  ],
+  "performance/DynamicExportsPlugin.js": [
+    "errors/DynamicExportsWarning.js",
+    "performance/getModuleSize.js",
+    "util/comparators.js"
+  ],
+  "performance/EmbeddedSourceMapsPlugin.js": [
+    "errors/EmbeddedSourceMapsWarning.js"
+  ],
+  "performance/EvalUsagePlugin.js": [
+    "errors/EvalUsageWarning.js",
+    "module/ModuleTypeConstants.js",
+    "util/buildDiagnostics.js",
+    "util/comparators.js"
+  ],
+  "performance/HotspotsPlugin.js": [
+    "errors/HotspotsWarning.js",
+    "loaders/LoaderRunner.js",
+    "module/NormalModule.js",
+    "util/comparators.js",
+    "util/identifier.js"
+  ],
+  "performance/InlinedAssetsPlugin.js": [
+    "errors/InlinedAssetsWarning.js",
+    "performance/getModuleSize.js",
+    "util/comparators.js"
+  ],
+  "performance/LargeModulesPlugin.js": [
+    "errors/LargeModulesWarning.js",
+    "performance/getModuleSize.js",
+    "util/comparators.js"
+  ],
+  "performance/LegacyJavascriptPlugin.js": [
+    "errors/LegacyJavascriptWarning.js",
+    "performance/getModuleSize.js",
+    "util/comparators.js",
+    "util/identifier.js"
+  ],
+  "performance/MissingSideEffectsPlugin.js": [
+    "errors/MissingSideEffectsWarning.js",
+    "performance/getModuleSize.js",
+    "performance/hasOnlyUnusedExports.js",
+    "util/comparators.js"
+  ],
+  "performance/MissingSourceMapsPlugin.js": [
+    "errors/MissingSourceMapsWarning.js",
+    "util/comparators.js"
+  ],
+  "performance/MixedExportsPlugin.js": [
+    "errors/MixedExportsWarning.js",
+    "util/comparators.js"
+  ],
+  "performance/OsDependentRuleWarningPlugin.js": [
+    "errors/OsDependentRuleWarning.js"
+  ],
+  "performance/PureAnnotationsPlugin.js": [
+    "errors/PureAnnotationsWarning.js",
+    "javascript/syntax.js",
+    "module/ModuleTypeConstants.js",
+    "util/buildDiagnostics.js",
+    "util/comparators.js",
+    "util/magicComment.js",
+    "util/memoize.js"
+  ],
+  "performance/RedundantDynamicImportsPlugin.js": [
+    "errors/RedundantDynamicImportWarning.js",
+    "util/comparators.js",
+    "util/formatLocation.js"
+  ],
+  "performance/ScopeHoistingBailoutsPlugin.js": [
+    "errors/ScopeHoistingBailoutsWarning.js",
+    "optimize/ModuleConcatenationPlugin.js",
+    "performance/getModuleSize.js",
+    "util/comparators.js"
+  ],
+  "performance/SizeLimitsPlugin.js": [
+    "errors/AssetsOverSizeLimitWarning.js",
+    "errors/EntrypointsOverSizeLimitWarning.js",
+    "errors/NoAsyncChunksWarning.js",
+    "errors/RuntimeInLargeChunkWarning.js",
+    "performance/getModuleSize.js",
+    "runtime/RuntimeGlobals.js",
+    "util/SetHelpers.js",
+    "util/comparators.js"
+  ],
+  "performance/SplitChunksCappedPlugin.js": [
+    "errors/SplitChunksCappedWarning.js",
+    "optimize/SplitChunksPlugin.js",
+    "util/comparators.js"
+  ],
+  "performance/TinyChunksPlugin.js": [
+    "errors/TinyChunksWarning.js",
+    "util/comparators.js"
+  ],
+  "performance/TopLevelThisPlugin.js": [
+    "errors/TopLevelThisWarning.js",
+    "javascript/syntax.js",
+    "module/ModuleTypeConstants.js",
+    "util/buildDiagnostics.js",
+    "util/comparators.js",
+    "util/memoize.js"
+  ],
+  "performance/UnsplitVendorsPlugin.js": [
+    "errors/UnsplitVendorsWarning.js",
+    "performance/getModuleSize.js",
+    "util/comparators.js",
+    "util/identifier.js"
+  ],
+  "performance/UnusedAliasesPlugin.js": [
+    "errors/UnusedAliasesWarning.js",
+    "fs/fs.js",
+    "util/identifier.js",
+    "util/matchAlias.js"
+  ],
+  "performance/UnusedAssetsPlugin.js": [
+    "errors/UnusedAssetsWarning.js",
+    "graph/isDependencyKind.js",
+    "module/ModuleSourceTypeConstants.js",
+    "performance/getModuleSize.js",
+    "util/comparators.js"
+  ],
+  "performance/UnusedDefinesPlugin.js": [
+    "define/DefinePlugin.js",
+    "errors/UnusedDefinesWarning.js"
+  ],
+  "performance/UnusedExternalsPlugin.js": [
+    "errors/UnusedExternalsWarning.js",
+    "externals/ExternalModuleFactoryPlugin.js",
+    "graph/isDependencyKind.js"
+  ],
+  "performance/UnusedFederationPlugin.js": [
+    "container/declaredRemotes.js",
+    "errors/UnusedFederationWarning.js",
+    "sharing/declaredShared.js",
+    "util/comparators.js"
+  ],
+  "performance/UnusedModulesPlugin.js": [
+    "errors/UnusedModulesWarning.js",
+    "graph/isDependencyKind.js",
+    "performance/getModuleSize.js",
+    "performance/hasOnlyUnusedExports.js",
+    "performance/isOnlyReexported.js",
+    "util/comparators.js"
+  ],
+  "performance/UnusedReexportsPlugin.js": [
+    "errors/UnusedReexportsWarning.js",
+    "performance/getModuleSize.js",
+    "performance/hasOnlyUnusedExports.js",
+    "performance/isOnlyReexported.js",
+    "util/comparators.js"
+  ],
+  "performance/UnusedRuleWarningPlugin.js": [
+    "errors/UnusedRuleWarning.js"
+  ],
+  "performance/getModuleSize.js": [],
+  "performance/hasOnlyUnusedExports.js": [
+    "graph/ExportsInfo.js"
+  ],
+  "performance/isOnlyReexported.js": [
+    "graph/isDependencyKind.js"
+  ],
+  "prefetch/AutomaticPrefetchPlugin.js": [
+    "prefetch/PrefetchDependency.js",
+    "util/async.js"
+  ],
+  "prefetch/ChunkPrefetchFunctionRuntimeModule.js": [
+    "runtime/RuntimeModule.js",
+    "template/Template.js",
+    "util/handlerKeys.js",
+    "util/property.js"
+  ],
+  "prefetch/ChunkPrefetchPreloadPlugin.js": [
+    "prefetch/ChunkPrefetchFunctionRuntimeModule.js",
+    "prefetch/ChunkPrefetchStartupRuntimeModule.js",
+    "prefetch/ChunkPrefetchTriggerRuntimeModule.js",
+    "prefetch/ChunkPreloadTriggerRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "util/lazyModule.js"
+  ],
+  "prefetch/ChunkPrefetchStartupRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js",
+    "util/identifier.js"
+  ],
+  "prefetch/ChunkPrefetchTriggerRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js",
+    "util/identifier.js"
+  ],
+  "prefetch/ChunkPreloadTriggerRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js",
+    "util/identifier.js"
+  ],
+  "prefetch/PrefetchDependency.js": [
+    "dependencies/core/ModuleDependency.js"
+  ],
+  "prefetch/PrefetchPlugin.js": [
+    "prefetch/PrefetchDependency.js"
+  ],
+  "prefetch/ResourceHintPlugin.js": [
+    "Compilation.js",
+    "graph/isDependencyKind.js",
+    "module/ModuleSourceTypeConstants.js",
+    "prefetch/ResourceHintRuntimeModule.js",
+    "prefetch/StartupAssetHintRuntimeModule.js",
+    "prefetch/parseResourceHintOptions.js",
+    "rules/RuleSetCompiler.js",
+    "runtime/RuntimeGlobals.js",
+    "util/lazyModule.js",
+    "util/publicPathPlaceholder.js"
+  ],
+  "prefetch/ResourceHintRuntimeModule.js": [
+    "Compilation.js",
+    "prefetch/parseResourceHintOptions.js",
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js"
+  ],
+  "prefetch/StartupAssetHintRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js"
+  ],
+  "prefetch/parseResourceHintOptions.js": [
+    "errors/UnsupportedFeatureWarning.js",
+    "util/memoize.js"
+  ],
+  "provide/ProvidePlugin.js": [
+    "dependencies/core/ConstDependency.js",
+    "javascript/JavascriptParserHelpers.js",
+    "javascript/syntax.js",
+    "module/ModuleTypeConstants.js",
+    "provide/ProvidedDependency.js"
+  ],
+  "provide/ProvidedDependency.js": [
+    "async-modules/AwaitDependenciesInitFragment.js",
+    "async-modules/isGeneratorLowered.js",
+    "dependencies/core/ModuleDependency.js",
+    "graph/Dependency.js",
+    "optimize/InlineExports.js",
+    "template/InitFragment.js",
+    "template/Template.js",
+    "util/makeSerializable.js",
+    "util/property.js"
+  ],
+  "resolve/IgnorePlugin.js": [
+    "../schemas/plugins/IgnorePlugin.check.js",
+    "../schemas/plugins/IgnorePlugin.json",
+    "graph/isDependencyKind.js",
+    "module/RawModule.js"
+  ],
+  "resolve/NormalModuleReplacementPlugin.js": [
+    "fs/fs.js"
+  ],
+  "resolve/ResolverFactory.js": [
+    "resolve/getResolveOptionsKey.js",
+    "util/cleverMerge.js",
+    "util/globUtils.js",
+    "util/memoize.js"
+  ],
+  "resolve/getResolveOptionsKey.js": [],
+  "rules/BasicEffectRulePlugin.js": [],
+  "rules/BasicMatcherRulePlugin.js": [],
+  "rules/GlobMatcherRulePlugin.js": [],
+  "rules/ObjectMatcherRulePlugin.js": [],
+  "rules/RuleSetCompiler.js": [
+    "util/globUtils.js",
+    "util/identifier.js"
+  ],
+  "rules/UseEffectRulePlugin.js": [],
+  "runtime/AsyncModuleGeneratorRuntimeModule.js": [
+    "runtime/HelperRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js"
+  ],
+  "runtime/AsyncModuleRuntimeModule.js": [
+    "runtime/HelperRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js"
+  ],
+  "runtime/AutoPublicPathRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js"
+  ],
+  "runtime/BaseUriRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "runtime/baseUri.js"
+  ],
+  "runtime/ChunkNameRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "util/identifier.js"
+  ],
+  "runtime/CompatGetDefaultExportRuntimeModule.js": [
+    "runtime/HelperRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js"
+  ],
+  "runtime/CompatRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js"
+  ],
+  "runtime/ConcatenationWrapRuntimeModule.js": [
+    "runtime/HelperRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js"
+  ],
+  "runtime/ConstructRequireRuntimeModule.js": [
+    "runtime/HelperRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js"
+  ],
+  "runtime/CreateFakeNamespaceObjectRuntimeModule.js": [
+    "runtime/HelperRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js"
+  ],
+  "runtime/CreateScriptRuntimeModule.js": [
+    "runtime/HelperRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js"
+  ],
+  "runtime/CreateScriptUrlRuntimeModule.js": [
+    "runtime/HelperRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js"
+  ],
+  "runtime/DefinePropertyGettersRuntimeModule.js": [
+    "runtime/HelperRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js"
+  ],
+  "runtime/EnsureChunkRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js",
+    "util/handlerKeys.js",
+    "util/property.js"
+  ],
+  "runtime/GetChunkFilenameRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js",
+    "template/TemplatedPathPlugin.js",
+    "util/SetHelpers.js",
+    "util/identifier.js"
+  ],
+  "runtime/GetFullHashRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js"
+  ],
+  "runtime/GetMainFilenameRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js"
+  ],
+  "runtime/GetTrustedTypesPolicyRuntimeModule.js": [
+    "runtime/HelperRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js"
+  ],
+  "runtime/GetWorkletBootstrapRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js"
+  ],
+  "runtime/GlobalRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js"
+  ],
+  "runtime/HasOwnPropertyRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js"
+  ],
+  "runtime/HelperRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js"
+  ],
+  "runtime/LoadScriptRuntimeModule.js": [
+    "runtime/HelperRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js",
+    "util/createHooksRegistry.js"
+  ],
+  "runtime/MakeDeferredNamespaceObjectRuntime.js": [
+    "graph/isDependencyKind.js",
+    "runtime/HelperRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js"
+  ],
+  "runtime/MakeNamespaceObjectRuntimeModule.js": [
+    "runtime/HelperRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js"
+  ],
+  "runtime/NonceRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js"
+  ],
+  "runtime/OnChunksLoadedRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js",
+    "util/handlerKeys.js",
+    "util/property.js"
+  ],
+  "runtime/PublicPathRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js"
+  ],
+  "runtime/RelativeUrlRuntimeModule.js": [
+    "runtime/HelperRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js"
+  ],
+  "runtime/RuntimeGlobals.js": [],
+  "runtime/RuntimeIdRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "util/identifier.js"
+  ],
+  "runtime/RuntimeModule.js": [
+    "errors/AbstractMethodError.js",
+    "errors/ErrorHelpers.js",
+    "errors/RuntimeModuleGenerationError.js",
+    "module/Module.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js"
+  ],
+  "runtime/RuntimePlugin.js": [
+    "css/CssModulesPlugin.js",
+    "css/CssServerStylesRuntimeModule.js",
+    "dependencies/core/RuntimeRequirementsDependency.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "runtime/AsyncModuleGeneratorRuntimeModule.js",
+    "runtime/AsyncModuleRuntimeModule.js",
+    "runtime/AutoPublicPathRuntimeModule.js",
+    "runtime/BaseUriRuntimeModule.js",
+    "runtime/CompatGetDefaultExportRuntimeModule.js",
+    "runtime/CompatRuntimeModule.js",
+    "runtime/ConcatenationWrapRuntimeModule.js",
+    "runtime/ConstructRequireRuntimeModule.js",
+    "runtime/CreateFakeNamespaceObjectRuntimeModule.js",
+    "runtime/CreateScriptRuntimeModule.js",
+    "runtime/CreateScriptUrlRuntimeModule.js",
+    "runtime/DefinePropertyGettersRuntimeModule.js",
+    "runtime/EnsureChunkRuntimeModule.js",
+    "runtime/GetChunkFilenameRuntimeModule.js",
+    "runtime/GetMainFilenameRuntimeModule.js",
+    "runtime/GetTrustedTypesPolicyRuntimeModule.js",
+    "runtime/GetWorkletBootstrapRuntimeModule.js",
+    "runtime/GlobalRuntimeModule.js",
+    "runtime/HasOwnPropertyRuntimeModule.js",
+    "runtime/LoadScriptRuntimeModule.js",
+    "runtime/MakeDeferredNamespaceObjectRuntime.js",
+    "runtime/MakeNamespaceObjectRuntimeModule.js",
+    "runtime/NonceRuntimeModule.js",
+    "runtime/OnChunksLoadedRuntimeModule.js",
+    "runtime/PublicPathRuntimeModule.js",
+    "runtime/RelativeUrlRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeIdRuntimeModule.js",
+    "runtime/SetAnonymousDefaultNameRuntimeModule.js",
+    "runtime/SpecNamespaceObjectRuntimeModule.js",
+    "runtime/SystemContextRuntimeModule.js",
+    "runtime/ToBinaryRuntimeModule.js",
+    "runtime/WorkerRuntimeModule.js",
+    "sharing/ShareRuntimeModule.js",
+    "template/TemplatedPathPlugin.js",
+    "util/StringXor.js",
+    "util/lazyModule.js"
+  ],
+  "runtime/SetAnonymousDefaultNameRuntimeModule.js": [
+    "runtime/HelperRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js"
+  ],
+  "runtime/SpecNamespaceObjectRuntimeModule.js": [
+    "runtime/HelperRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js"
+  ],
+  "runtime/StartupChunkDependenciesPlugin.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/StartupChunkDependenciesRuntimeModule.js",
+    "runtime/StartupEntrypointRuntimeModule.js",
+    "util/lazyModule.js"
+  ],
+  "runtime/StartupChunkDependenciesRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js",
+    "util/identifier.js"
+  ],
+  "runtime/StartupEntrypointRuntimeModule.js": [
+    "javascript/StartupHelpers.js",
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js"
+  ],
+  "runtime/SystemContextRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js"
+  ],
+  "runtime/ToBinaryRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js"
+  ],
+  "runtime/WorkerRuntimeModule.js": [
+    "runtime/HelperRuntimeModule.js",
+    "runtime/RuntimeGlobals.js"
+  ],
+  "runtime/baseUri.js": [
+    "runtime/RuntimeGlobals.js"
+  ],
+  "schemes/DataUriPlugin.js": [
+    "module/NormalModule.js",
+    "util/dataURL.js"
+  ],
+  "schemes/FileUriPlugin.js": [
+    "index.js"
+  ],
+  "schemes/HttpUriPlugin.js": [
+    "../schemas/plugins/schemes/HttpUriPlugin.check.js",
+    "../schemas/plugins/schemes/HttpUriPlugin.json",
+    "fs/fs.js",
+    "module/NormalModule.js",
+    "util/createHash.js",
+    "util/identifier.js",
+    "util/memoize.js"
+  ],
+  "schemes/VirtualUrlPlugin.js": [
+    "../schemas/plugins/schemes/VirtualUrlPlugin.check.js",
+    "../schemas/plugins/schemes/VirtualUrlPlugin.json",
+    "errors/ModuleNotFoundError.js",
+    "fs/fs.js",
+    "loaders/LoaderRunner.js",
+    "module/NormalModule.js",
+    "util/identifier.js",
+    "util/memoize.js"
+  ],
+  "serialization/AggregateErrorSerializer.js": [],
+  "serialization/ArraySerializer.js": [],
+  "serialization/BinaryMiddleware.js": [
+    "serialization/SerializerMiddleware.js",
+    "util/memoize.js"
+  ],
+  "serialization/DateObjectSerializer.js": [],
+  "serialization/ErrorObjectSerializer.js": [],
+  "serialization/FileMiddleware.js": [
+    "fs/fs.js",
+    "serialization/SerializerMiddleware.js",
+    "util/createHash.js",
+    "util/memoize.js"
+  ],
+  "serialization/MapObjectSerializer.js": [],
+  "serialization/NullPrototypeObjectSerializer.js": [],
+  "serialization/ObjectMiddleware.js": [
+    "serialization/AggregateErrorSerializer.js",
+    "serialization/ArraySerializer.js",
+    "serialization/DateObjectSerializer.js",
+    "serialization/ErrorObjectSerializer.js",
+    "serialization/MapObjectSerializer.js",
+    "serialization/NullPrototypeObjectSerializer.js",
+    "serialization/PlainObjectSerializer.js",
+    "serialization/RegExpObjectSerializer.js",
+    "serialization/SerializerMiddleware.js",
+    "serialization/SetObjectSerializer.js",
+    "util/createHash.js"
+  ],
+  "serialization/PlainObjectSerializer.js": [],
+  "serialization/RegExpObjectSerializer.js": [],
+  "serialization/Serializer.js": [],
+  "serialization/SerializerMiddleware.js": [
+    "errors/AbstractMethodError.js",
+    "util/memoize.js"
+  ],
+  "serialization/SetObjectSerializer.js": [],
+  "serialization/SingleItemMiddleware.js": [
+    "serialization/SerializerMiddleware.js"
+  ],
+  "serialization/types.js": [],
+  "sharing/ConsumeSharedFallbackDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "sharing/ConsumeSharedModule.js": [
+    "graph/AsyncDependenciesBlock.js",
+    "module/Module.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "sharing/ConsumeSharedFallbackDependency.js",
+    "sharing/semver.js",
+    "util/makeSerializable.js"
+  ],
+  "sharing/ConsumeSharedPlugin.js": [
+    "../schemas/plugins/sharing/ConsumeSharedPlugin.check.js",
+    "../schemas/plugins/sharing/ConsumeSharedPlugin.json",
+    "container/options.js",
+    "errors/ModuleNotFoundError.js",
+    "errors/WebpackError.js",
+    "graph/isDependencyKind.js",
+    "module/ModuleSourceTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "sharing/ConsumeSharedFallbackDependency.js",
+    "sharing/ConsumeSharedModule.js",
+    "sharing/ConsumeSharedRuntimeModule.js",
+    "sharing/declaredShared.js",
+    "sharing/resolveMatchedConfigs.js",
+    "sharing/semver.js",
+    "sharing/utils.js",
+    "util/LazySet.js",
+    "util/memoize.js"
+  ],
+  "sharing/ConsumeSharedRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "sharing/semver.js",
+    "template/Template.js",
+    "util/comparators.js",
+    "util/identifier.js"
+  ],
+  "sharing/ProvideForSharedDependency.js": [
+    "dependencies/core/ModuleDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "sharing/ProvideSharedDependency.js": [
+    "graph/Dependency.js",
+    "util/makeSerializable.js"
+  ],
+  "sharing/ProvideSharedModule.js": [
+    "graph/AsyncDependenciesBlock.js",
+    "module/Module.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "sharing/ProvideForSharedDependency.js",
+    "util/makeSerializable.js"
+  ],
+  "sharing/ProvideSharedModuleFactory.js": [
+    "module/ModuleFactory.js",
+    "sharing/ProvideSharedModule.js"
+  ],
+  "sharing/ProvideSharedPlugin.js": [
+    "../schemas/plugins/sharing/ProvideSharedPlugin.check.js",
+    "../schemas/plugins/sharing/ProvideSharedPlugin.json",
+    "container/options.js",
+    "errors/WebpackError.js",
+    "sharing/ProvideForSharedDependency.js",
+    "sharing/ProvideSharedDependency.js",
+    "sharing/ProvideSharedModuleFactory.js",
+    "sharing/utils.js",
+    "util/identifier.js"
+  ],
+  "sharing/SharePlugin.js": [
+    "container/options.js",
+    "sharing/ConsumeSharedPlugin.js",
+    "sharing/ProvideSharedPlugin.js",
+    "sharing/utils.js"
+  ],
+  "sharing/ShareRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js",
+    "util/comparators.js"
+  ],
+  "sharing/declaredShared.js": [],
+  "sharing/resolveMatchedConfigs.js": [
+    "errors/ModuleNotFoundError.js",
+    "util/LazySet.js",
+    "util/identifier.js",
+    "util/memoize.js"
+  ],
+  "sharing/semver.js": [],
+  "sharing/utils.js": [
+    "fs/fs.js",
+    "sharing/semver.js"
+  ],
+  "stats/DefaultStatsFactoryPlugin.js": [
+    "../package.json",
+    "graph/isDependencyKind.js",
+    "logging/Logger.js",
+    "module/ModuleTypeConstants.js",
+    "optimize/AggressiveSplittingPlugin.js",
+    "performance/SizeLimitsPlugin.js",
+    "prefetch/ResourceHintPlugin.js",
+    "util/IterableHelpers.js",
+    "util/comparators.js",
+    "util/formatLocation.js",
+    "util/identifier.js"
+  ],
+  "stats/DefaultStatsPresetPlugin.js": [
+    "util/RequestShortener.js"
+  ],
+  "stats/DefaultStatsPrinterPlugin.js": [
+    "util/formatSize.js"
+  ],
+  "stats/MultiStats.js": [
+    "util/identifier.js"
+  ],
+  "stats/Stats.js": [],
+  "stats/StatsFactory.js": [
+    "stats/smartGrouping.js"
+  ],
+  "stats/StatsPrinter.js": [],
+  "stats/smartGrouping.js": [],
+  "template/ChunkTemplate.js": [
+    "javascript/JavascriptModulesPlugin.js"
+  ],
+  "template/ConditionalInitFragment.js": [
+    "template/InitFragment.js",
+    "template/Template.js",
+    "util/runtime.js"
+  ],
+  "template/DependencyTemplate.js": [
+    "errors/AbstractMethodError.js"
+  ],
+  "template/DependencyTemplates.js": [
+    "util/createHash.js"
+  ],
+  "template/InitFragment.js": [
+    "util/makeSerializable.js"
+  ],
+  "template/MainTemplate.js": [
+    "javascript/JavascriptModulesPlugin.js",
+    "runtime/LoadScriptRuntimeModule.js",
+    "runtime/RuntimeGlobals.js",
+    "util/memoize.js",
+    "web/JsonpTemplatePlugin.js"
+  ],
+  "template/ModuleInfoHeaderPlugin.js": [
+    "css/CssModulesPlugin.js",
+    "graph/ExportsInfo.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "template/Template.js",
+    "util/publicPathPlaceholder.js"
+  ],
+  "template/ModuleTemplate.js": [
+    "javascript/JavascriptModulesPlugin.js"
+  ],
+  "template/RuntimeTemplate.js": [
+    "Compilation.js",
+    "async-modules/AsyncModuleHelpers.js",
+    "css/CssModulesPlugin.js",
+    "dependencies/core/ImportPhase.js",
+    "graph/isDependencyKind.js",
+    "hmr/chunkGroupStandIn.js",
+    "javascript/APIPlugin.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "optimize/ConcatenatedModule.js",
+    "optimize/InlineExports.js",
+    "runtime/MakeDeferredNamespaceObjectRuntime.js",
+    "runtime/RuntimeGlobals.js",
+    "runtime/baseUri.js",
+    "template/InitFragment.js",
+    "template/Template.js",
+    "template/TemplatedPathPlugin.js",
+    "util/ArrayHelpers.js",
+    "util/URLAbsoluteSpecifier.js",
+    "util/compileBooleanMatcher.js",
+    "util/identifier.js",
+    "util/memoize.js",
+    "util/property.js",
+    "util/runtime.js"
+  ],
+  "template/Template.js": [
+    "module/ModuleTypeConstants.js",
+    "runtime/RuntimeGlobals.js"
+  ],
+  "template/TemplatedPathPlugin.js": [
+    "errors/PathVariableError.js",
+    "graph/Chunk.js",
+    "module/Module.js",
+    "util/hash/hash-digest.js",
+    "util/identifier.js",
+    "util/memoize.js",
+    "util/mimeTypes.js"
+  ],
+  "template/getRenderManifestEntryPathWithInfo.js": [],
+  "typescript/blankTypeScript.js": [
+    "util/identifier.js"
+  ],
+  "util/ArrayHelpers.js": [],
+  "util/ArrayQueue.js": [],
+  "util/AsyncQueue.js": [
+    "errors/HookWebpackError.js",
+    "errors/WebpackError.js",
+    "util/ArrayQueue.js"
+  ],
+  "util/Hash.js": [
+    "errors/AbstractMethodError.js"
+  ],
+  "util/IterableHelpers.js": [],
+  "util/LazySet.js": [
+    "util/makeSerializable.js"
+  ],
+  "util/LocConverter.js": [],
+  "util/MapHelpers.js": [],
+  "util/ParallelismFactorCalculator.js": [
+    "util/binarySearchBounds.js"
+  ],
+  "util/RequestShortener.js": [
+    "util/identifier.js"
+  ],
+  "util/SetHelpers.js": [],
+  "util/SortableSet.js": [],
+  "util/SourceProcessor.js": [
+    "util/createHash.js"
+  ],
+  "util/StringXor.js": [],
+  "util/TupleSet.js": [],
+  "util/URLAbsoluteSpecifier.js": [],
+  "util/WeakTupleMap.js": [],
+  "util/async.js": [],
+  "util/binarySearchBounds.js": [],
+  "util/buildDiagnostics.js": [],
+  "util/cleverMerge.js": [],
+  "util/comparators.js": [
+    "ids/IdHelpers.js",
+    "util/runtime.js"
+  ],
+  "util/compileBooleanMatcher.js": [
+    "util/identifier.js"
+  ],
+  "util/concatenate.js": [
+    "template/Template.js"
+  ],
+  "util/createHash.js": [
+    "util/hash/BatchedHash.js",
+    "util/hash/BulkUpdateHash.js",
+    "util/hash/DebugHash.js",
+    "util/hash/md4.js",
+    "util/hash/xxhash64.js"
+  ],
+  "util/createHooksRegistry.js": [],
+  "util/createMappings.js": [],
+  "util/dataURL.js": [
+    "util/memoize.js",
+    "util/mimeTypes.js"
+  ],
+  "util/deprecation.js": [],
+  "util/extractComments.js": [],
+  "util/extractUrlAndGlobal.js": [
+    "externals/extractUrlAndGlobal.js"
+  ],
+  "util/formatLocation.js": [],
+  "util/formatSize.js": [],
+  "util/fs.js": [
+    "fs/fs.js"
+  ],
+  "util/globUtils.js": [
+    "fs/fs.js",
+    "util/identifier.js",
+    "util/memoize.js"
+  ],
+  "util/haltVisitors.js": [],
+  "util/handlerKeys.js": [],
+  "util/hash/BatchedHash.js": [
+    "util/Hash.js",
+    "util/hash/hash-digest.js",
+    "util/hash/wasm-hash.js"
+  ],
+  "util/hash/BulkUpdateHash.js": [
+    "util/Hash.js",
+    "util/hash/hash-digest.js"
+  ],
+  "util/hash/DebugHash.js": [
+    "util/Hash.js"
+  ],
+  "util/hash/hash-digest.js": [],
+  "util/hash/md4.js": [
+    "util/hash/wasm-hash.js"
+  ],
+  "util/hash/wasm-hash.js": [
+    "util/Hash.js"
+  ],
+  "util/hash/xxhash64.js": [
+    "util/hash/wasm-hash.js"
+  ],
+  "util/identifier.js": [
+    "util/URLAbsoluteSpecifier.js"
+  ],
+  "util/implicitTypeLoaderFallback.js": [
+    "module/ModuleTypeConstants.js",
+    "util/identifier.js"
+  ],
+  "util/internalSerializables.js": [
+    "asset/AssetModule.js",
+    "asset/RawDataUrlModule.js",
+    "cache/PackFileCacheStrategy.js",
+    "cache/ResolverCachePlugin.js",
+    "container/ContainerEntryDependency.js",
+    "container/ContainerEntryModule.js",
+    "container/ContainerExposedDependency.js",
+    "container/FallbackDependency.js",
+    "container/FallbackItemDependency.js",
+    "container/FallbackModule.js",
+    "container/RemoteModule.js",
+    "container/RemoteToExternalDependency.js",
+    "context/ContextModule.js",
+    "css/CssModule.js",
+    "dependencies/amd/AMDDefineDependency.js",
+    "dependencies/amd/AMDRequireArrayDependency.js",
+    "dependencies/amd/AMDRequireContextDependency.js",
+    "dependencies/amd/AMDRequireDependenciesBlock.js",
+    "dependencies/amd/AMDRequireDependency.js",
+    "dependencies/amd/AMDRequireItemDependency.js",
+    "dependencies/amd/LocalModule.js",
+    "dependencies/amd/LocalModuleDependency.js",
+    "dependencies/amd/UnsupportedDependency.js",
+    "dependencies/commonjs/CommonJsExportRequireDependency.js",
+    "dependencies/commonjs/CommonJsExportsDependency.js",
+    "dependencies/commonjs/CommonJsFullRequireDependency.js",
+    "dependencies/commonjs/CommonJsObjectExportDependency.js",
+    "dependencies/commonjs/CommonJsRequireContextDependency.js",
+    "dependencies/commonjs/CommonJsRequireDependency.js",
+    "dependencies/commonjs/CommonJsSelfReferenceDependency.js",
+    "dependencies/commonjs/ModuleDecoratorDependency.js",
+    "dependencies/commonjs/RequireEnsureDependenciesBlock.js",
+    "dependencies/commonjs/RequireEnsureDependency.js",
+    "dependencies/commonjs/RequireEnsureItemDependency.js",
+    "dependencies/commonjs/RequireHeaderDependency.js",
+    "dependencies/commonjs/RequireIncludeDependency.js",
+    "dependencies/commonjs/RequireResolveContextDependency.js",
+    "dependencies/commonjs/RequireResolveDependency.js",
+    "dependencies/commonjs/RequireResolveHeaderDependency.js",
+    "dependencies/context/ContextDependency.js",
+    "dependencies/context/ContextElementDependency.js",
+    "dependencies/context/ImportMetaContextDependency.js",
+    "dependencies/context/ImportMetaGlobDependency.js",
+    "dependencies/context/RequireContextDependency.js",
+    "dependencies/core/CachedConstDependency.js",
+    "dependencies/core/ConstDependency.js",
+    "dependencies/core/ModuleInitFragmentDependency.js",
+    "dependencies/core/RuntimeRequirementsDependency.js",
+    "dependencies/core/StaticExportsDependency.js",
+    "dependencies/css/CssIcssExportDependency.js",
+    "dependencies/css/CssIcssImportDependency.js",
+    "dependencies/css/CssIcssSymbolDependency.js",
+    "dependencies/css/CssImportDependency.js",
+    "dependencies/css/CssUrlDependency.js",
+    "dependencies/esm/ESMAcceptDependency.js",
+    "dependencies/esm/ESMAcceptImportDependency.js",
+    "dependencies/esm/ESMCompatibilityDependency.js",
+    "dependencies/esm/ESMEvaluatedImportSpecifierDependency.js",
+    "dependencies/esm/ESMExportExpressionDependency.js",
+    "dependencies/esm/ESMExportHeaderDependency.js",
+    "dependencies/esm/ESMExportImportedSideEffectDependency.js",
+    "dependencies/esm/ESMExportImportedSpecifierDependency.js",
+    "dependencies/esm/ESMExportSpecifierDependency.js",
+    "dependencies/esm/ESMImportBareSideEffectDependency.js",
+    "dependencies/esm/ESMImportSideEffectDependency.js",
+    "dependencies/esm/ESMImportSpecifierDependency.js",
+    "dependencies/esm/ESMLiveExportDependency.js",
+    "dependencies/esm/TopLevelAwaitDependency.js",
+    "dependencies/hmr/ImportMetaHotAcceptDependency.js",
+    "dependencies/hmr/ImportMetaHotDeclineDependency.js",
+    "dependencies/hmr/ModuleHotAcceptDependency.js",
+    "dependencies/hmr/ModuleHotDeclineDependency.js",
+    "dependencies/html/HtmlCssModuleDependency.js",
+    "dependencies/html/HtmlCssModuleNamesDependency.js",
+    "dependencies/html/HtmlEntryDependency.js",
+    "dependencies/html/HtmlInlineHtmlDependency.js",
+    "dependencies/html/HtmlInlineScriptDependency.js",
+    "dependencies/html/HtmlInlineStyleDependency.js",
+    "dependencies/html/HtmlSourceDependency.js",
+    "dependencies/import-meta/BuildTimeConstDependency.js",
+    "dependencies/import-meta/ImportMetaMainDependency.js",
+    "dependencies/import/ImportContextDependency.js",
+    "dependencies/import/ImportDependency.js",
+    "dependencies/import/ImportEagerDependency.js",
+    "dependencies/import/ImportWeakDependency.js",
+    "dependencies/url/ImportMetaResolveDependency.js",
+    "dependencies/url/URLContextDependency.js",
+    "dependencies/url/URLDependency.js",
+    "dependencies/wasm/WebAssemblyExportImportedDependency.js",
+    "dependencies/wasm/WebAssemblyImportDependency.js",
+    "dependencies/worker/CreateScriptUrlDependency.js",
+    "dependencies/worker/WorkerDependency.js",
+    "dependencies/worker/WorkletDependency.js",
+    "dll/DelegatedModule.js",
+    "dll/DelegatedSourceDependency.js",
+    "dll/DllEntryDependency.js",
+    "dll/DllModule.js",
+    "entry/EntryDependency.js",
+    "errors/CommentCompilationWarning.js",
+    "errors/CriticalDependencyWarning.js",
+    "errors/EnvironmentNotSupportAsyncWarning.js",
+    "errors/HookWebpackError.js",
+    "errors/ImportedBindingAssignmentError.js",
+    "errors/InvalidDependenciesModuleWarning.js",
+    "errors/JSONParseError.js",
+    "errors/ModuleBuildError.js",
+    "errors/ModuleDependencyError.js",
+    "errors/ModuleDependencyWarning.js",
+    "errors/ModuleError.js",
+    "errors/ModuleParseError.js",
+    "errors/ModuleWarning.js",
+    "errors/NodeStuffInWebError.js",
+    "errors/NonErrorEmittedError.js",
+    "errors/RequireIncludeDeprecationWarning.js",
+    "errors/SystemImportDeprecationWarning.js",
+    "errors/UnhandledSchemeError.js",
+    "errors/UniversalBuiltinModuleWarning.js",
+    "errors/UnsupportedFeatureWarning.js",
+    "errors/WebpackError.js",
+    "externals/ExternalModule.js",
+    "fs/FileSystemInfo.js",
+    "graph/AsyncDependenciesBlock.js",
+    "graph/DependenciesBlock.js",
+    "graph/ExportsInfo.js",
+    "html/HtmlModule.js",
+    "javascript/ExportsInfoDependency.js",
+    "javascript/JavascriptModule.js",
+    "javascript/WebpackIsIncludedDependency.js",
+    "json/JsonData.js",
+    "json/JsonExportsDependency.js",
+    "json/JsonModule.js",
+    "module/Module.js",
+    "module/NormalModule.js",
+    "module/RawModule.js",
+    "node/ExternalModuleDependency.js",
+    "node/ExternalModuleInitFragment.js",
+    "node/ExternalModuleInitFragmentDependency.js",
+    "optimize/ConcatenatedModule.js",
+    "optimize/InlineExports.js",
+    "optimize/PureExpressionDependency.js",
+    "provide/ProvidedDependency.js",
+    "sharing/ConsumeSharedFallbackDependency.js",
+    "sharing/ConsumeSharedModule.js",
+    "sharing/ProvideForSharedDependency.js",
+    "sharing/ProvideSharedDependency.js",
+    "sharing/ProvideSharedModule.js",
+    "template/InitFragment.js",
+    "util/LazySet.js",
+    "wasm-sync/SyncWasmModule.js",
+    "wasm/AsyncWasmModule.js"
+  ],
+  "util/lazyModule.js": [],
+  "util/magicComment.js": [
+    "util/binarySearchBounds.js",
+    "util/memoize.js"
+  ],
+  "util/makeSerializable.js": [
+    "util/serialization.js"
+  ],
+  "util/matchAlias.js": [],
+  "util/memoize.js": [],
+  "util/mimeTypes.js": [
+    "util/memoize.js"
+  ],
+  "util/nonNumericOnlyHash.js": [],
+  "util/parseJson.js": [
+    "errors/JSONParseError.js",
+    "util/memoize.js"
+  ],
+  "util/preloadModuleType.js": [],
+  "util/processAsyncTree.js": [],
+  "util/property.js": [],
+  "util/publicPathPlaceholder.js": [],
+  "util/registerExternalSerializer.js": [
+    "javascript/syntax.js",
+    "util/serialization.js"
+  ],
+  "util/removeBOM.js": [
+    "util/createMappings.js"
+  ],
+  "util/runtime.js": [
+    "util/SortableSet.js"
+  ],
+  "util/semver.js": [
+    "sharing/semver.js"
+  ],
+  "util/serialization.js": [
+    "serialization/BinaryMiddleware.js",
+    "serialization/FileMiddleware.js",
+    "serialization/ObjectMiddleware.js",
+    "serialization/Serializer.js",
+    "serialization/SerializerMiddleware.js",
+    "serialization/SingleItemMiddleware.js",
+    "util/internalSerializables.js",
+    "util/memoize.js",
+    "util/registerExternalSerializer.js"
+  ],
+  "util/source.js": [],
+  "util/terminalColors.js": [],
+  "util/validateSchema.js": [
+    "util/memoize.js"
+  ],
+  "wasm-sync/SyncWasmModule.js": [
+    "module/NormalModule.js",
+    "util/makeSerializable.js"
+  ],
+  "wasm-sync/WasmChunkLoadingRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js",
+    "util/comparators.js",
+    "util/property.js",
+    "wasm-sync/WebAssemblyUtils.js",
+    "wasm/wasmModuleFilename.js"
+  ],
+  "wasm-sync/WasmFinalizeExportsPlugin.js": [
+    "errors/UnsupportedWebAssemblyFeatureError.js",
+    "util/formatLocation.js"
+  ],
+  "wasm-sync/WebAssemblyGenerator.js": [
+    "graph/isDependencyKind.js",
+    "module/Generator.js",
+    "module/ModuleSourceTypeConstants.js",
+    "wasm-sync/WebAssemblyUtils.js"
+  ],
+  "wasm-sync/WebAssemblyJavascriptGenerator.js": [
+    "graph/ExportsInfo.js",
+    "graph/isDependencyKind.js",
+    "module/Generator.js",
+    "module/ModuleSourceTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "template/InitFragment.js",
+    "template/Template.js"
+  ],
+  "wasm-sync/WebAssemblyModulesPlugin.js": [
+    "dependencies/wasm/WebAssemblyExportImportedDependency.js",
+    "dependencies/wasm/WebAssemblyImportDependency.js",
+    "errors/WebAssemblyInInitialChunkError.js",
+    "module/Generator.js",
+    "module/ModuleSourceTypeConstants.js",
+    "module/ModuleTypeConstants.js",
+    "util/comparators.js",
+    "util/lazyModule.js",
+    "util/preloadModuleType.js",
+    "wasm-sync/SyncWasmModule.js",
+    "wasm-sync/WebAssemblyGenerator.js",
+    "wasm-sync/WebAssemblyJavascriptGenerator.js",
+    "wasm-sync/WebAssemblyParser.js"
+  ],
+  "wasm-sync/WebAssemblyParser.js": [
+    "dependencies/core/StaticExportsDependency.js",
+    "dependencies/wasm/WebAssemblyExportImportedDependency.js",
+    "dependencies/wasm/WebAssemblyImportDependency.js",
+    "module/Parser.js"
+  ],
+  "wasm-sync/WebAssemblyUtils.js": [
+    "graph/isDependencyKind.js",
+    "template/Template.js"
+  ],
+  "wasm/AsyncWasmCompileRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js",
+    "wasm/wasmModuleFilename.js"
+  ],
+  "wasm/AsyncWasmLoadingRuntimeModule.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "template/Template.js",
+    "wasm/wasmModuleFilename.js"
+  ],
+  "wasm/AsyncWasmModule.js": [
+    "module/NormalModule.js",
+    "util/makeSerializable.js"
+  ],
+  "wasm/AsyncWebAssemblyGenerator.js": [
+    "module/Generator.js",
+    "module/ModuleSourceTypeConstants.js"
+  ],
+  "wasm/AsyncWebAssemblyJavascriptGenerator.js": [
+    "graph/isDependencyKind.js",
+    "module/Generator.js",
+    "module/ModuleSourceTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "template/InitFragment.js",
+    "template/Template.js",
+    "util/property.js"
+  ],
+  "wasm/AsyncWebAssemblyModulesPlugin.js": [
+    "dependencies/wasm/WebAssemblyImportDependency.js",
+    "errors/HookWebpackError.js",
+    "module/Generator.js",
+    "module/ModuleTypeConstants.js",
+    "util/comparators.js",
+    "util/createHooksRegistry.js",
+    "util/implicitTypeLoaderFallback.js",
+    "util/lazyModule.js",
+    "util/preloadModuleType.js",
+    "wasm/AsyncWasmModule.js",
+    "wasm/AsyncWebAssemblyGenerator.js",
+    "wasm/AsyncWebAssemblyJavascriptGenerator.js",
+    "wasm/AsyncWebAssemblyParser.js"
+  ],
+  "wasm/AsyncWebAssemblyParser.js": [
+    "dependencies/core/StaticExportsDependency.js",
+    "dependencies/wasm/WebAssemblyImportDependency.js",
+    "errors/EnvironmentNotSupportAsyncWarning.js",
+    "module/Parser.js",
+    "util/memoize.js"
+  ],
+  "wasm/EnableWasmLoadingPlugin.js": [
+    "node/ReadFileCompileAsyncWasmPlugin.js",
+    "node/ReadFileCompileWasmPlugin.js",
+    "wasm/UniversalCompileAsyncWasmPlugin.js",
+    "web/FetchCompileAsyncWasmPlugin.js",
+    "web/FetchCompileWasmPlugin.js"
+  ],
+  "wasm/UniversalCompileAsyncWasmPlugin.js": [
+    "module/ModuleTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "template/Template.js",
+    "template/TemplatedPathPlugin.js",
+    "wasm/AsyncWasmCompileRuntimeModule.js",
+    "wasm/AsyncWasmLoadingRuntimeModule.js",
+    "wasm/wasmModuleFilename.js"
+  ],
+  "wasm/wasmModuleFilename.js": [
+    "runtime/RuntimeGlobals.js",
+    "template/TemplatedPathPlugin.js"
+  ],
+  "watch/MultiWatching.js": [
+    "util/async.js"
+  ],
+  "watch/WatchIgnorePlugin.js": [
+    "../schemas/plugins/WatchIgnorePlugin.check.js",
+    "../schemas/plugins/WatchIgnorePlugin.json",
+    "util/ArrayHelpers.js",
+    "util/globUtils.js",
+    "util/memoize.js"
+  ],
+  "watch/Watching.js": [
+    "stats/Stats.js"
+  ],
+  "web/FetchCompileAsyncWasmPlugin.js": [
+    "module/ModuleTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "template/TemplatedPathPlugin.js",
+    "wasm/AsyncWasmCompileRuntimeModule.js",
+    "wasm/AsyncWasmLoadingRuntimeModule.js",
+    "wasm/wasmModuleFilename.js"
+  ],
+  "web/FetchCompileWasmPlugin.js": [
+    "module/ModuleTypeConstants.js",
+    "runtime/RuntimeGlobals.js",
+    "template/TemplatedPathPlugin.js",
+    "wasm-sync/WasmChunkLoadingRuntimeModule.js",
+    "wasm/wasmModuleFilename.js"
+  ],
+  "web/JsonpChunkLoadingPlugin.js": [
+    "runtime/RuntimeGlobals.js",
+    "util/lazyModule.js",
+    "web/JsonpChunkLoadingRuntimeModule.js"
+  ],
+  "web/JsonpChunkLoadingRuntimeModule.js": [
+    "hmr/JavascriptHotModuleReplacementHelper.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "javascript/StartupHelpers.js",
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "runtime/baseUri.js",
+    "template/Template.js",
+    "util/compileBooleanMatcher.js",
+    "util/createHooksRegistry.js",
+    "util/identifier.js"
+  ],
+  "web/JsonpTemplatePlugin.js": [
+    "javascript/ArrayPushCallbackChunkFormatPlugin.js",
+    "javascript/EnableChunkLoadingPlugin.js",
+    "web/JsonpChunkLoadingRuntimeModule.js"
+  ],
+  "webpack.js": [
+    "../schemas/WebpackOptions.check.js",
+    "../schemas/WebpackOptions.json",
+    "Compiler.js",
+    "MultiCompiler.js",
+    "config/WebpackOptionsApply.js",
+    "config/defaults.js",
+    "config/normalization.js",
+    "config/validateSchema.js",
+    "logging/ProgressPlugin.js",
+    "node/NodeEnvironmentPlugin.js",
+    "util/memoize.js"
+  ],
+  "webworker/ImportScriptsChunkLoadingPlugin.js": [
+    "runtime/RuntimeGlobals.js",
+    "runtime/StartupChunkDependenciesPlugin.js",
+    "util/lazyModule.js",
+    "webworker/ImportScriptsChunkLoadingRuntimeModule.js"
+  ],
+  "webworker/ImportScriptsChunkLoadingRuntimeModule.js": [
+    "hmr/JavascriptHotModuleReplacementHelper.js",
+    "javascript/JavascriptModulesPlugin.js",
+    "javascript/StartupHelpers.js",
+    "runtime/RuntimeGlobals.js",
+    "runtime/RuntimeModule.js",
+    "runtime/baseUri.js",
+    "template/Template.js",
+    "util/compileBooleanMatcher.js",
+    "util/identifier.js"
+  ],
+  "webworker/WebWorkerTemplatePlugin.js": [
+    "javascript/ArrayPushCallbackChunkFormatPlugin.js",
+    "javascript/EnableChunkLoadingPlugin.js"
+  ]
+}

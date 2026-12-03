@@ -1,0 +1,9 @@
+﻿Repositorio,Madge_mediana_segundos_5_repeticiones,DependencyCruiser_mediana_segundos_5_repeticiones,Madge_grafo_disponible,Java_modulos,Java_aristas,DependencyCruiser_modulos_raw_dentro_directorio,DependencyCruiser_aristas_raw_dentro_directorio,Modulos_ciclicos_referencia
+express,0.992079,0.966411,yes,6,6,41,51,0
+axios,1.032522,1.268608,yes,73,184,87,206,0
+redux,0.800983,0.971399,no,17,38,17,38,0
+zustand,0.84565,0.9762,no,15,21,21,30,0
+vue-runtime-core,1.411462,2.312048,no,65,444,68,541,62
+execa,1.24154,1.44731,yes,110,300,138,412,6
+eslint,2.089513,2.44995,yes,389,664,440,795,0
+webpack,5.568957,13.569678,yes,829,3460,931,3736,620

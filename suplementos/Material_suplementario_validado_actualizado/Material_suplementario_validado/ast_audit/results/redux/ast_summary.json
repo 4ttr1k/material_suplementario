@@ -1,0 +1,23 @@
+{
+  "tool": "TypeScript Compiler API",
+  "typescriptVersion": "5.9.3",
+  "root": "C:\\Users\\PC\\Downloads\\repos\\repos\\redux",
+  "scope": "JS/TS source files; excludes node_modules, .git, dist, coverage, test directories, .d.ts, .test and .spec files",
+  "limitations": [
+    "No tsconfig path-alias or package-exports resolution",
+    "Computed imports and non-literal require/import calls are not inventoried",
+    "Relative resolution uses extensions and index files listed in audit.js",
+    "This audit is not a complete runtime dependency oracle"
+  ],
+  "filesParsed": 95,
+  "declarations": 290,
+  "relative": 134,
+  "resolved": 107,
+  "unresolved": 27,
+  "external": 156,
+  "typeOnly": 50,
+  "dynamicImport": 2,
+  "require": 7,
+  "reexport": 10,
+  "importEquals": 0
+}

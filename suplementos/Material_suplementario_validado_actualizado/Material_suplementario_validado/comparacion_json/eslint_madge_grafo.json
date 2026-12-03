@@ -1,0 +1,1315 @@
+﻿{
+  "../conf/ecma-version.js": [],
+  "../conf/globals.js": [],
+  "../conf/replacements.json": [],
+  "../package.json": [],
+  "api.js": [
+    "eslint/eslint.js",
+    "languages/js/source-code/index.js",
+    "linter/index.js",
+    "rule-tester/index.js"
+  ],
+  "cli-engine/formatters/html.js": [],
+  "cli-engine/formatters/json-with-metadata.js": [],
+  "cli-engine/formatters/json.js": [],
+  "cli-engine/formatters/stylish.js": [
+    "shared/text-table.js"
+  ],
+  "cli-engine/hash.js": [],
+  "cli-engine/lint-result-cache.js": [
+    "../package.json",
+    "cli-engine/hash.js",
+    "shared/assert.js"
+  ],
+  "cli.js": [
+    "eslint/eslint-helpers.js",
+    "eslint/eslint.js",
+    "options.js",
+    "services/suppressions-service.js",
+    "shared/logging.js",
+    "shared/runtime-info.js",
+    "shared/translate-cli-options.js"
+  ],
+  "config-api.js": [],
+  "config/config-loader.js": [
+    "config/flat-config-array.js",
+    "services/warning-service.js"
+  ],
+  "config/config.js": [
+    "../conf/replacements.json",
+    "config/flat-config-schema.js",
+    "shared/ajv.js",
+    "shared/deep-merge-arrays.js"
+  ],
+  "config/default-config.js": [
+    "languages/js/index.js",
+    "rules/index.js"
+  ],
+  "config/flat-config-array.js": [
+    "config/config.js",
+    "config/default-config.js",
+    "config/flat-config-schema.js"
+  ],
+  "config/flat-config-schema.js": [
+    "shared/severity.js"
+  ],
+  "eslint/eslint-helpers.js": [
+    "cli-engine/hash.js",
+    "cli-engine/lint-result-cache.js",
+    "config/config-loader.js",
+    "linter/index.js",
+    "services/suppressions-service.js",
+    "shared/message-counts.js",
+    "shared/naming.js"
+  ],
+  "eslint/eslint.js": [
+    "../package.json",
+    "config/config-loader.js",
+    "config/config.js",
+    "config/default-config.js",
+    "eslint/eslint-helpers.js",
+    "linter/timing.js",
+    "services/suppressions-service.js",
+    "services/warning-service.js",
+    "shared/naming.js",
+    "shared/relative-module-resolver.js"
+  ],
+  "eslint/index.js": [
+    "eslint/eslint.js"
+  ],
+  "eslint/worker.js": [
+    "eslint/eslint-helpers.js",
+    "linter/timing.js",
+    "services/warning-service.js"
+  ],
+  "languages/js/index.js": [
+    "../conf/ecma-version.js",
+    "languages/js/source-code/index.js",
+    "languages/js/validate-language-options.js",
+    "shared/ast-utils.js"
+  ],
+  "languages/js/source-code/index.js": [
+    "languages/js/source-code/source-code.js"
+  ],
+  "languages/js/source-code/source-code.js": [
+    "../conf/globals.js",
+    "languages/js/source-code/token-store/index.js",
+    "linter/code-path-analysis/code-path-analyzer.js",
+    "shared/ast-utils.js",
+    "shared/directives.js",
+    "shared/traverser.js"
+  ],
+  "languages/js/source-code/token-store/backward-token-comment-cursor.js": [
+    "languages/js/source-code/token-store/cursor.js",
+    "languages/js/source-code/token-store/utils.js"
+  ],
+  "languages/js/source-code/token-store/backward-token-cursor.js": [
+    "languages/js/source-code/token-store/cursor.js",
+    "languages/js/source-code/token-store/utils.js"
+  ],
+  "languages/js/source-code/token-store/cursor.js": [],
+  "languages/js/source-code/token-store/cursors.js": [
+    "languages/js/source-code/token-store/backward-token-comment-cursor.js",
+    "languages/js/source-code/token-store/backward-token-cursor.js",
+    "languages/js/source-code/token-store/filter-cursor.js",
+    "languages/js/source-code/token-store/forward-token-comment-cursor.js",
+    "languages/js/source-code/token-store/forward-token-cursor.js",
+    "languages/js/source-code/token-store/limit-cursor.js",
+    "languages/js/source-code/token-store/skip-cursor.js"
+  ],
+  "languages/js/source-code/token-store/decorative-cursor.js": [
+    "languages/js/source-code/token-store/cursor.js"
+  ],
+  "languages/js/source-code/token-store/filter-cursor.js": [
+    "languages/js/source-code/token-store/decorative-cursor.js"
+  ],
+  "languages/js/source-code/token-store/forward-token-comment-cursor.js": [
+    "languages/js/source-code/token-store/cursor.js",
+    "languages/js/source-code/token-store/utils.js"
+  ],
+  "languages/js/source-code/token-store/forward-token-cursor.js": [
+    "languages/js/source-code/token-store/cursor.js",
+    "languages/js/source-code/token-store/utils.js"
+  ],
+  "languages/js/source-code/token-store/index.js": [
+    "languages/js/source-code/token-store/cursors.js",
+    "languages/js/source-code/token-store/forward-token-cursor.js",
+    "languages/js/source-code/token-store/padded-token-cursor.js",
+    "languages/js/source-code/token-store/utils.js",
+    "shared/assert.js"
+  ],
+  "languages/js/source-code/token-store/limit-cursor.js": [
+    "languages/js/source-code/token-store/decorative-cursor.js"
+  ],
+  "languages/js/source-code/token-store/padded-token-cursor.js": [
+    "languages/js/source-code/token-store/forward-token-cursor.js"
+  ],
+  "languages/js/source-code/token-store/skip-cursor.js": [
+    "languages/js/source-code/token-store/decorative-cursor.js"
+  ],
+  "languages/js/source-code/token-store/utils.js": [],
+  "languages/js/validate-language-options.js": [],
+  "linter/apply-disable-directives.js": [
+    "config/config.js"
+  ],
+  "linter/code-path-analysis/code-path-analyzer.js": [
+    "linter/code-path-analysis/code-path-segment.js",
+    "linter/code-path-analysis/code-path.js",
+    "linter/code-path-analysis/debug-helpers.js",
+    "linter/code-path-analysis/id-generator.js",
+    "shared/assert.js",
+    "shared/ast-utils.js"
+  ],
+  "linter/code-path-analysis/code-path-segment.js": [
+    "linter/code-path-analysis/debug-helpers.js"
+  ],
+  "linter/code-path-analysis/code-path-state.js": [
+    "linter/code-path-analysis/code-path-segment.js",
+    "linter/code-path-analysis/fork-context.js"
+  ],
+  "linter/code-path-analysis/code-path.js": [
+    "linter/code-path-analysis/code-path-state.js",
+    "linter/code-path-analysis/id-generator.js"
+  ],
+  "linter/code-path-analysis/debug-helpers.js": [],
+  "linter/code-path-analysis/fork-context.js": [
+    "linter/code-path-analysis/code-path-segment.js",
+    "shared/assert.js"
+  ],
+  "linter/code-path-analysis/id-generator.js": [],
+  "linter/esquery.js": [],
+  "linter/file-context.js": [],
+  "linter/file-report.js": [
+    "../conf/replacements.json",
+    "linter/interpolate.js",
+    "linter/rule-fixer.js",
+    "shared/assert.js"
+  ],
+  "linter/index.js": [
+    "linter/linter.js",
+    "linter/source-code-fixer.js"
+  ],
+  "linter/interpolate.js": [],
+  "linter/linter.js": [
+    "../package.json",
+    "config/config.js",
+    "config/flat-config-array.js",
+    "config/flat-config-schema.js",
+    "languages/js/source-code/index.js",
+    "linter/apply-disable-directives.js",
+    "linter/file-context.js",
+    "linter/file-report.js",
+    "linter/source-code-fixer.js",
+    "linter/source-code-traverser.js",
+    "linter/source-code-visitor.js",
+    "linter/timing.js",
+    "linter/vfile.js",
+    "services/parser-service.js",
+    "services/processor-service.js",
+    "services/warning-service.js",
+    "shared/deep-merge-arrays.js",
+    "shared/flags.js",
+    "shared/option-utils.js",
+    "shared/severity.js",
+    "shared/stats.js",
+    "shared/traverser.js"
+  ],
+  "linter/rule-fixer.js": [],
+  "linter/source-code-fixer.js": [],
+  "linter/source-code-traverser.js": [
+    "linter/esquery.js"
+  ],
+  "linter/source-code-visitor.js": [],
+  "linter/timing.js": [
+    "shared/stats.js"
+  ],
+  "linter/vfile.js": [],
+  "options.js": [],
+  "rule-tester/index.js": [
+    "rule-tester/rule-tester.js"
+  ],
+  "rule-tester/rule-tester.js": [
+    "config/config.js",
+    "config/default-config.js",
+    "config/flat-config-array.js",
+    "languages/js/index.js",
+    "languages/js/source-code/index.js",
+    "linter/index.js",
+    "linter/interpolate.js",
+    "shared/ajv.js",
+    "shared/serialization.js",
+    "shared/traverser.js"
+  ],
+  "rules/accessor-pairs.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/array-bracket-newline.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/array-bracket-spacing.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/array-callback-return.js": [
+    "rules/utils/ast-utils.js",
+    "rules/utils/code-path-utils.js"
+  ],
+  "rules/array-element-newline.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/arrow-body-style.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/arrow-parens.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/arrow-spacing.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/block-scoped-var.js": [],
+  "rules/block-spacing.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/brace-style.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/callback-return.js": [],
+  "rules/camelcase.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/capitalized-comments.js": [
+    "rules/utils/ast-utils.js",
+    "rules/utils/string-utils.js"
+  ],
+  "rules/class-methods-use-this.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/comma-dangle.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/comma-spacing.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/comma-style.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/complexity.js": [
+    "rules/utils/ast-utils.js",
+    "shared/string-utils.js"
+  ],
+  "rules/computed-property-spacing.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/consistent-return.js": [
+    "rules/utils/ast-utils.js",
+    "rules/utils/code-path-utils.js",
+    "shared/string-utils.js"
+  ],
+  "rules/consistent-this.js": [],
+  "rules/constructor-super.js": [],
+  "rules/curly.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/default-case-last.js": [],
+  "rules/default-case.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/default-param-last.js": [],
+  "rules/dot-location.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/dot-notation.js": [
+    "rules/utils/ast-utils.js",
+    "rules/utils/keywords.js"
+  ],
+  "rules/eol-last.js": [],
+  "rules/eqeqeq.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/for-direction.js": [],
+  "rules/func-call-spacing.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/func-name-matching.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/func-names.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/func-style.js": [],
+  "rules/function-call-argument-newline.js": [],
+  "rules/function-paren-newline.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/generator-star-spacing.js": [],
+  "rules/getter-return.js": [
+    "rules/utils/ast-utils.js",
+    "rules/utils/code-path-utils.js"
+  ],
+  "rules/global-require.js": [],
+  "rules/grouped-accessor-pairs.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/guard-for-in.js": [],
+  "rules/handle-callback-err.js": [],
+  "rules/id-blacklist.js": [],
+  "rules/id-denylist.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/id-length.js": [
+    "rules/utils/ast-utils.js",
+    "shared/string-utils.js"
+  ],
+  "rules/id-match.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/implicit-arrow-linebreak.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/indent-legacy.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/indent.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/index.js": [
+    "rules/accessor-pairs.js",
+    "rules/array-bracket-newline.js",
+    "rules/array-bracket-spacing.js",
+    "rules/array-callback-return.js",
+    "rules/array-element-newline.js",
+    "rules/arrow-body-style.js",
+    "rules/arrow-parens.js",
+    "rules/arrow-spacing.js",
+    "rules/block-scoped-var.js",
+    "rules/block-spacing.js",
+    "rules/brace-style.js",
+    "rules/callback-return.js",
+    "rules/camelcase.js",
+    "rules/capitalized-comments.js",
+    "rules/class-methods-use-this.js",
+    "rules/comma-dangle.js",
+    "rules/comma-spacing.js",
+    "rules/comma-style.js",
+    "rules/complexity.js",
+    "rules/computed-property-spacing.js",
+    "rules/consistent-return.js",
+    "rules/consistent-this.js",
+    "rules/constructor-super.js",
+    "rules/curly.js",
+    "rules/default-case-last.js",
+    "rules/default-case.js",
+    "rules/default-param-last.js",
+    "rules/dot-location.js",
+    "rules/dot-notation.js",
+    "rules/eol-last.js",
+    "rules/eqeqeq.js",
+    "rules/for-direction.js",
+    "rules/func-call-spacing.js",
+    "rules/func-name-matching.js",
+    "rules/func-names.js",
+    "rules/func-style.js",
+    "rules/function-call-argument-newline.js",
+    "rules/function-paren-newline.js",
+    "rules/generator-star-spacing.js",
+    "rules/getter-return.js",
+    "rules/global-require.js",
+    "rules/grouped-accessor-pairs.js",
+    "rules/guard-for-in.js",
+    "rules/handle-callback-err.js",
+    "rules/id-blacklist.js",
+    "rules/id-denylist.js",
+    "rules/id-length.js",
+    "rules/id-match.js",
+    "rules/implicit-arrow-linebreak.js",
+    "rules/indent-legacy.js",
+    "rules/indent.js",
+    "rules/init-declarations.js",
+    "rules/jsx-quotes.js",
+    "rules/key-spacing.js",
+    "rules/keyword-spacing.js",
+    "rules/line-comment-position.js",
+    "rules/linebreak-style.js",
+    "rules/lines-around-comment.js",
+    "rules/lines-around-directive.js",
+    "rules/lines-between-class-members.js",
+    "rules/logical-assignment-operators.js",
+    "rules/max-classes-per-file.js",
+    "rules/max-depth.js",
+    "rules/max-len.js",
+    "rules/max-lines-per-function.js",
+    "rules/max-lines.js",
+    "rules/max-nested-callbacks.js",
+    "rules/max-params.js",
+    "rules/max-statements-per-line.js",
+    "rules/max-statements.js",
+    "rules/multiline-comment-style.js",
+    "rules/multiline-ternary.js",
+    "rules/new-cap.js",
+    "rules/new-parens.js",
+    "rules/newline-after-var.js",
+    "rules/newline-before-return.js",
+    "rules/newline-per-chained-call.js",
+    "rules/no-alert.js",
+    "rules/no-array-constructor.js",
+    "rules/no-async-promise-executor.js",
+    "rules/no-await-in-loop.js",
+    "rules/no-bitwise.js",
+    "rules/no-buffer-constructor.js",
+    "rules/no-caller.js",
+    "rules/no-case-declarations.js",
+    "rules/no-catch-shadow.js",
+    "rules/no-class-assign.js",
+    "rules/no-compare-neg-zero.js",
+    "rules/no-cond-assign.js",
+    "rules/no-confusing-arrow.js",
+    "rules/no-console.js",
+    "rules/no-const-assign.js",
+    "rules/no-constant-binary-expression.js",
+    "rules/no-constant-condition.js",
+    "rules/no-constructor-return.js",
+    "rules/no-continue.js",
+    "rules/no-control-regex.js",
+    "rules/no-debugger.js",
+    "rules/no-delete-var.js",
+    "rules/no-div-regex.js",
+    "rules/no-dupe-args.js",
+    "rules/no-dupe-class-members.js",
+    "rules/no-dupe-else-if.js",
+    "rules/no-dupe-keys.js",
+    "rules/no-duplicate-case.js",
+    "rules/no-duplicate-imports.js",
+    "rules/no-else-return.js",
+    "rules/no-empty-character-class.js",
+    "rules/no-empty-function.js",
+    "rules/no-empty-pattern.js",
+    "rules/no-empty-static-block.js",
+    "rules/no-empty.js",
+    "rules/no-eq-null.js",
+    "rules/no-eval.js",
+    "rules/no-ex-assign.js",
+    "rules/no-extend-native.js",
+    "rules/no-extra-bind.js",
+    "rules/no-extra-boolean-cast.js",
+    "rules/no-extra-label.js",
+    "rules/no-extra-parens.js",
+    "rules/no-extra-semi.js",
+    "rules/no-fallthrough.js",
+    "rules/no-floating-decimal.js",
+    "rules/no-func-assign.js",
+    "rules/no-global-assign.js",
+    "rules/no-implicit-coercion.js",
+    "rules/no-implicit-globals.js",
+    "rules/no-implied-eval.js",
+    "rules/no-import-assign.js",
+    "rules/no-inline-comments.js",
+    "rules/no-inner-declarations.js",
+    "rules/no-invalid-regexp.js",
+    "rules/no-invalid-this.js",
+    "rules/no-irregular-whitespace.js",
+    "rules/no-iterator.js",
+    "rules/no-label-var.js",
+    "rules/no-labels.js",
+    "rules/no-lone-blocks.js",
+    "rules/no-lonely-if.js",
+    "rules/no-loop-func.js",
+    "rules/no-loss-of-precision.js",
+    "rules/no-magic-numbers.js",
+    "rules/no-misleading-character-class.js",
+    "rules/no-mixed-operators.js",
+    "rules/no-mixed-requires.js",
+    "rules/no-mixed-spaces-and-tabs.js",
+    "rules/no-multi-assign.js",
+    "rules/no-multi-spaces.js",
+    "rules/no-multi-str.js",
+    "rules/no-multiple-empty-lines.js",
+    "rules/no-native-reassign.js",
+    "rules/no-negated-condition.js",
+    "rules/no-negated-in-lhs.js",
+    "rules/no-nested-ternary.js",
+    "rules/no-new-func.js",
+    "rules/no-new-native-nonconstructor.js",
+    "rules/no-new-object.js",
+    "rules/no-new-require.js",
+    "rules/no-new-symbol.js",
+    "rules/no-new-wrappers.js",
+    "rules/no-new.js",
+    "rules/no-nonoctal-decimal-escape.js",
+    "rules/no-obj-calls.js",
+    "rules/no-object-constructor.js",
+    "rules/no-octal-escape.js",
+    "rules/no-octal.js",
+    "rules/no-param-reassign.js",
+    "rules/no-path-concat.js",
+    "rules/no-plusplus.js",
+    "rules/no-process-env.js",
+    "rules/no-process-exit.js",
+    "rules/no-promise-executor-return.js",
+    "rules/no-proto.js",
+    "rules/no-prototype-builtins.js",
+    "rules/no-redeclare.js",
+    "rules/no-regex-spaces.js",
+    "rules/no-restricted-exports.js",
+    "rules/no-restricted-globals.js",
+    "rules/no-restricted-imports.js",
+    "rules/no-restricted-modules.js",
+    "rules/no-restricted-properties.js",
+    "rules/no-restricted-syntax.js",
+    "rules/no-return-assign.js",
+    "rules/no-return-await.js",
+    "rules/no-script-url.js",
+    "rules/no-self-assign.js",
+    "rules/no-self-compare.js",
+    "rules/no-sequences.js",
+    "rules/no-setter-return.js",
+    "rules/no-shadow-restricted-names.js",
+    "rules/no-shadow.js",
+    "rules/no-spaced-func.js",
+    "rules/no-sparse-arrays.js",
+    "rules/no-sync.js",
+    "rules/no-tabs.js",
+    "rules/no-template-curly-in-string.js",
+    "rules/no-ternary.js",
+    "rules/no-this-before-super.js",
+    "rules/no-throw-literal.js",
+    "rules/no-trailing-spaces.js",
+    "rules/no-unassigned-vars.js",
+    "rules/no-undef-init.js",
+    "rules/no-undef.js",
+    "rules/no-undefined.js",
+    "rules/no-underscore-dangle.js",
+    "rules/no-unexpected-multiline.js",
+    "rules/no-unmodified-loop-condition.js",
+    "rules/no-unneeded-ternary.js",
+    "rules/no-unreachable-loop.js",
+    "rules/no-unreachable.js",
+    "rules/no-unsafe-finally.js",
+    "rules/no-unsafe-negation.js",
+    "rules/no-unsafe-optional-chaining.js",
+    "rules/no-unused-expressions.js",
+    "rules/no-unused-labels.js",
+    "rules/no-unused-private-class-members.js",
+    "rules/no-unused-vars.js",
+    "rules/no-use-before-define.js",
+    "rules/no-useless-assignment.js",
+    "rules/no-useless-backreference.js",
+    "rules/no-useless-call.js",
+    "rules/no-useless-catch.js",
+    "rules/no-useless-computed-key.js",
+    "rules/no-useless-concat.js",
+    "rules/no-useless-constructor.js",
+    "rules/no-useless-escape.js",
+    "rules/no-useless-rename.js",
+    "rules/no-useless-return.js",
+    "rules/no-var.js",
+    "rules/no-void.js",
+    "rules/no-warning-comments.js",
+    "rules/no-whitespace-before-property.js",
+    "rules/no-with.js",
+    "rules/nonblock-statement-body-position.js",
+    "rules/object-curly-newline.js",
+    "rules/object-curly-spacing.js",
+    "rules/object-property-newline.js",
+    "rules/object-shorthand.js",
+    "rules/one-var-declaration-per-line.js",
+    "rules/one-var.js",
+    "rules/operator-assignment.js",
+    "rules/operator-linebreak.js",
+    "rules/padded-blocks.js",
+    "rules/padding-line-between-statements.js",
+    "rules/prefer-arrow-callback.js",
+    "rules/prefer-const.js",
+    "rules/prefer-destructuring.js",
+    "rules/prefer-exponentiation-operator.js",
+    "rules/prefer-named-capture-group.js",
+    "rules/prefer-numeric-literals.js",
+    "rules/prefer-object-has-own.js",
+    "rules/prefer-object-spread.js",
+    "rules/prefer-promise-reject-errors.js",
+    "rules/prefer-reflect.js",
+    "rules/prefer-regex-literals.js",
+    "rules/prefer-rest-params.js",
+    "rules/prefer-spread.js",
+    "rules/prefer-template.js",
+    "rules/preserve-caught-error.js",
+    "rules/quote-props.js",
+    "rules/quotes.js",
+    "rules/radix.js",
+    "rules/require-atomic-updates.js",
+    "rules/require-await.js",
+    "rules/require-unicode-regexp.js",
+    "rules/require-yield.js",
+    "rules/rest-spread-spacing.js",
+    "rules/semi-spacing.js",
+    "rules/semi-style.js",
+    "rules/semi.js",
+    "rules/sort-imports.js",
+    "rules/sort-keys.js",
+    "rules/sort-vars.js",
+    "rules/space-before-blocks.js",
+    "rules/space-before-function-paren.js",
+    "rules/space-in-parens.js",
+    "rules/space-infix-ops.js",
+    "rules/space-unary-ops.js",
+    "rules/spaced-comment.js",
+    "rules/strict.js",
+    "rules/switch-colon-spacing.js",
+    "rules/symbol-description.js",
+    "rules/template-curly-spacing.js",
+    "rules/template-tag-spacing.js",
+    "rules/unicode-bom.js",
+    "rules/use-isnan.js",
+    "rules/utils/lazy-loading-rule-map.js",
+    "rules/valid-typeof.js",
+    "rules/vars-on-top.js",
+    "rules/wrap-iife.js",
+    "rules/wrap-regex.js",
+    "rules/yield-star-spacing.js",
+    "rules/yoda.js"
+  ],
+  "rules/init-declarations.js": [],
+  "rules/jsx-quotes.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/key-spacing.js": [
+    "rules/utils/ast-utils.js",
+    "shared/string-utils.js"
+  ],
+  "rules/keyword-spacing.js": [
+    "rules/utils/ast-utils.js",
+    "rules/utils/keywords.js"
+  ],
+  "rules/line-comment-position.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/linebreak-style.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/lines-around-comment.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/lines-around-directive.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/lines-between-class-members.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/logical-assignment-operators.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/max-classes-per-file.js": [],
+  "rules/max-depth.js": [],
+  "rules/max-len.js": [],
+  "rules/max-lines-per-function.js": [
+    "rules/utils/ast-utils.js",
+    "shared/string-utils.js"
+  ],
+  "rules/max-lines.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/max-nested-callbacks.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/max-params.js": [
+    "rules/utils/ast-utils.js",
+    "shared/string-utils.js"
+  ],
+  "rules/max-statements-per-line.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/max-statements.js": [
+    "rules/utils/ast-utils.js",
+    "shared/string-utils.js"
+  ],
+  "rules/multiline-comment-style.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/multiline-ternary.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/new-cap.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/new-parens.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/newline-after-var.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/newline-before-return.js": [],
+  "rules/newline-per-chained-call.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-alert.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-array-constructor.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-async-promise-executor.js": [],
+  "rules/no-await-in-loop.js": [],
+  "rules/no-bitwise.js": [],
+  "rules/no-buffer-constructor.js": [],
+  "rules/no-caller.js": [],
+  "rules/no-case-declarations.js": [],
+  "rules/no-catch-shadow.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-class-assign.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-compare-neg-zero.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-cond-assign.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-confusing-arrow.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-console.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-const-assign.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-constant-binary-expression.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-constant-condition.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-constructor-return.js": [],
+  "rules/no-continue.js": [],
+  "rules/no-control-regex.js": [],
+  "rules/no-debugger.js": [],
+  "rules/no-delete-var.js": [],
+  "rules/no-div-regex.js": [],
+  "rules/no-dupe-args.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-dupe-class-members.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-dupe-else-if.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-dupe-keys.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-duplicate-case.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-duplicate-imports.js": [],
+  "rules/no-else-return.js": [
+    "rules/utils/ast-utils.js",
+    "rules/utils/fix-tracker.js"
+  ],
+  "rules/no-empty-character-class.js": [],
+  "rules/no-empty-function.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-empty-pattern.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-empty-static-block.js": [],
+  "rules/no-empty.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-eq-null.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-eval.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-ex-assign.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-extend-native.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-extra-bind.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-extra-boolean-cast.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-extra-label.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-extra-parens.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-extra-semi.js": [
+    "rules/utils/ast-utils.js",
+    "rules/utils/fix-tracker.js"
+  ],
+  "rules/no-fallthrough.js": [
+    "rules/utils/code-path-utils.js",
+    "shared/directives.js"
+  ],
+  "rules/no-floating-decimal.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-func-assign.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-global-assign.js": [],
+  "rules/no-implicit-coercion.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-implicit-globals.js": [],
+  "rules/no-implied-eval.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-import-assign.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-inline-comments.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-inner-declarations.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-invalid-regexp.js": [],
+  "rules/no-invalid-this.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-irregular-whitespace.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-iterator.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-label-var.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-labels.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-lone-blocks.js": [],
+  "rules/no-lonely-if.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-loop-func.js": [],
+  "rules/no-loss-of-precision.js": [],
+  "rules/no-magic-numbers.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-misleading-character-class.js": [
+    "rules/utils/ast-utils.js",
+    "rules/utils/char-source.js",
+    "rules/utils/regular-expressions.js",
+    "rules/utils/unicode/index.js"
+  ],
+  "rules/no-mixed-operators.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-mixed-requires.js": [],
+  "rules/no-mixed-spaces-and-tabs.js": [],
+  "rules/no-multi-assign.js": [],
+  "rules/no-multi-spaces.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-multi-str.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-multiple-empty-lines.js": [],
+  "rules/no-native-reassign.js": [],
+  "rules/no-negated-condition.js": [],
+  "rules/no-negated-in-lhs.js": [],
+  "rules/no-nested-ternary.js": [],
+  "rules/no-new-func.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-new-native-nonconstructor.js": [],
+  "rules/no-new-object.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-new-require.js": [],
+  "rules/no-new-symbol.js": [],
+  "rules/no-new-wrappers.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-new.js": [],
+  "rules/no-nonoctal-decimal-escape.js": [],
+  "rules/no-obj-calls.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-object-constructor.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-octal-escape.js": [],
+  "rules/no-octal.js": [],
+  "rules/no-param-reassign.js": [],
+  "rules/no-path-concat.js": [],
+  "rules/no-plusplus.js": [],
+  "rules/no-process-env.js": [],
+  "rules/no-process-exit.js": [],
+  "rules/no-promise-executor-return.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-proto.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-prototype-builtins.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-redeclare.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-regex-spaces.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-restricted-exports.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-restricted-globals.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-restricted-imports.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-restricted-modules.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-restricted-properties.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-restricted-syntax.js": [],
+  "rules/no-return-assign.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-return-await.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-script-url.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-self-assign.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-self-compare.js": [],
+  "rules/no-sequences.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-setter-return.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-shadow-restricted-names.js": [],
+  "rules/no-shadow.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-spaced-func.js": [],
+  "rules/no-sparse-arrays.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-sync.js": [],
+  "rules/no-tabs.js": [],
+  "rules/no-template-curly-in-string.js": [],
+  "rules/no-ternary.js": [],
+  "rules/no-this-before-super.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-throw-literal.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-trailing-spaces.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-unassigned-vars.js": [],
+  "rules/no-undef-init.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-undef.js": [],
+  "rules/no-undefined.js": [],
+  "rules/no-underscore-dangle.js": [],
+  "rules/no-unexpected-multiline.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-unmodified-loop-condition.js": [
+    "rules/utils/ast-utils.js",
+    "shared/traverser.js"
+  ],
+  "rules/no-unneeded-ternary.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-unreachable-loop.js": [
+    "rules/utils/code-path-utils.js"
+  ],
+  "rules/no-unreachable.js": [
+    "rules/utils/code-path-utils.js"
+  ],
+  "rules/no-unsafe-finally.js": [],
+  "rules/no-unsafe-negation.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-unsafe-optional-chaining.js": [],
+  "rules/no-unused-expressions.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-unused-labels.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-unused-private-class-members.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-unused-vars.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-use-before-define.js": [],
+  "rules/no-useless-assignment.js": [],
+  "rules/no-useless-backreference.js": [],
+  "rules/no-useless-call.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-useless-catch.js": [],
+  "rules/no-useless-computed-key.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-useless-concat.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-useless-constructor.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-useless-escape.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-useless-rename.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-useless-return.js": [
+    "rules/utils/ast-utils.js",
+    "rules/utils/code-path-utils.js",
+    "rules/utils/fix-tracker.js"
+  ],
+  "rules/no-var.js": [
+    "rules/utils/ast-utils.js",
+    "rules/utils/fix-tracker.js"
+  ],
+  "rules/no-void.js": [],
+  "rules/no-warning-comments.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-whitespace-before-property.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/no-with.js": [],
+  "rules/nonblock-statement-body-position.js": [],
+  "rules/object-curly-newline.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/object-curly-spacing.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/object-property-newline.js": [],
+  "rules/object-shorthand.js": [
+    "rules/utils/ast-utils.js",
+    "rules/utils/string-utils.js"
+  ],
+  "rules/one-var-declaration-per-line.js": [],
+  "rules/one-var.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/operator-assignment.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/operator-linebreak.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/padded-blocks.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/padding-line-between-statements.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/prefer-arrow-callback.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/prefer-const.js": [
+    "rules/utils/ast-utils.js",
+    "rules/utils/fix-tracker.js"
+  ],
+  "rules/prefer-destructuring.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/prefer-exponentiation-operator.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/prefer-named-capture-group.js": [],
+  "rules/prefer-numeric-literals.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/prefer-object-has-own.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/prefer-object-spread.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/prefer-promise-reject-errors.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/prefer-reflect.js": [],
+  "rules/prefer-regex-literals.js": [
+    "rules/utils/ast-utils.js",
+    "rules/utils/regular-expressions.js"
+  ],
+  "rules/prefer-rest-params.js": [],
+  "rules/prefer-spread.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/prefer-template.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/preserve-caught-error.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/quote-props.js": [
+    "rules/utils/ast-utils.js",
+    "rules/utils/keywords.js"
+  ],
+  "rules/quotes.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/radix.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/require-atomic-updates.js": [],
+  "rules/require-await.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/require-unicode-regexp.js": [
+    "rules/utils/ast-utils.js",
+    "rules/utils/regular-expressions.js"
+  ],
+  "rules/require-yield.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/rest-spread-spacing.js": [],
+  "rules/semi-spacing.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/semi-style.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/semi.js": [
+    "rules/utils/ast-utils.js",
+    "rules/utils/fix-tracker.js"
+  ],
+  "rules/sort-imports.js": [],
+  "rules/sort-keys.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/sort-vars.js": [],
+  "rules/space-before-blocks.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/space-before-function-paren.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/space-in-parens.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/space-infix-ops.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/space-unary-ops.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/spaced-comment.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/strict.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/switch-colon-spacing.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/symbol-description.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/template-curly-spacing.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/template-tag-spacing.js": [],
+  "rules/unicode-bom.js": [],
+  "rules/use-isnan.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/utils/ast-utils.js": [
+    "../conf/ecma-version.js",
+    "../conf/globals.js",
+    "shared/ast-utils.js"
+  ],
+  "rules/utils/char-source.js": [],
+  "rules/utils/code-path-utils.js": [],
+  "rules/utils/fix-tracker.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/utils/keywords.js": [],
+  "rules/utils/lazy-loading-rule-map.js": [],
+  "rules/utils/regular-expressions.js": [],
+  "rules/utils/string-utils.js": [],
+  "rules/utils/unicode/index.js": [
+    "rules/utils/unicode/is-combining-character.js",
+    "rules/utils/unicode/is-emoji-modifier.js",
+    "rules/utils/unicode/is-regional-indicator-symbol.js",
+    "rules/utils/unicode/is-surrogate-pair.js"
+  ],
+  "rules/utils/unicode/is-combining-character.js": [],
+  "rules/utils/unicode/is-emoji-modifier.js": [],
+  "rules/utils/unicode/is-regional-indicator-symbol.js": [],
+  "rules/utils/unicode/is-surrogate-pair.js": [],
+  "rules/valid-typeof.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/vars-on-top.js": [],
+  "rules/wrap-iife.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "rules/wrap-regex.js": [],
+  "rules/yield-star-spacing.js": [],
+  "rules/yoda.js": [
+    "rules/utils/ast-utils.js"
+  ],
+  "services/parser-service.js": [],
+  "services/processor-service.js": [
+    "linter/vfile.js"
+  ],
+  "services/suppressions-service.js": [
+    "shared/message-counts.js"
+  ],
+  "services/warning-service.js": [],
+  "shared/ajv.js": [],
+  "shared/assert.js": [],
+  "shared/ast-utils.js": [],
+  "shared/deep-merge-arrays.js": [],
+  "shared/directives.js": [],
+  "shared/flags.js": [],
+  "shared/logging.js": [],
+  "shared/message-counts.js": [],
+  "shared/naming.js": [],
+  "shared/option-utils.js": [],
+  "shared/relative-module-resolver.js": [],
+  "shared/runtime-info.js": [
+    "../package.json",
+    "shared/logging.js"
+  ],
+  "shared/serialization.js": [],
+  "shared/severity.js": [],
+  "shared/stats.js": [],
+  "shared/string-utils.js": [],
+  "shared/text-table.js": [],
+  "shared/translate-cli-options.js": [
+    "shared/naming.js",
+    "shared/severity.js"
+  ],
+  "shared/traverser.js": [],
+  "universal.js": [
+    "linter/linter.js"
+  ],
+  "unsupported-api.js": [
+    "eslint/eslint.js",
+    "rules/index.js"
+  ]
+}

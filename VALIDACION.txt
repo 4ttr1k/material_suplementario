@@ -1,14 +1,21 @@
 VALIDACION DE LA APLICACION Y DEL MATERIAL SUPLEMENTARIO
 
-- Los conjuntos de nodos y aristas de los ocho grafos Java coinciden con los grafos de referencia: 1,504 modulos y 5,117 aristas en total.
+- Los ocho grafos Java de referencia contienen 1,504 modulos y 5,117 aristas en total.
+- Los grafos JSON de referencia se incluyen en suplementos/Material_suplementario_validado_actualizado.zip.
 - DFS identifica aristas de retorno y Tarjan identifica componentes fuertemente conexas.
 - La diagonal de la clausura de Warshall se contrasta con el conjunto de modulos ciclicos obtenido mediante Tarjan.
-- Se probo la lectura y exportacion de grafos CSV.
-- El protocolo del benchmark Java utiliza 10 calentamientos y 30 ejecuciones medidas, y reporta medianas.
+- El benchmark Java de la Tabla 8 utiliza 10 calentamientos y 30 ejecuciones medidas; los valores publicados estan en tablas/benchmark_java.csv dentro del ZIP suplementario.
 - El payload n*n de la matriz es una estimacion teorica; los bytes asignados durante Warshall no representan el pico de memoria JVM ni RSS.
-- El manuscrito describe el benchmark Java como ejecutado en Windows con JDK 24. El modelo exacto de CPU, la compilacion de Windows y la memoria disponible no quedaron registrados en la salida del benchmark.
-- El benchmark separado de Madge y dependency-cruiser se describe con Node.js v22.23.5 en Windows x64, cinco repeticiones por repositorio y medianas. Incluye el inicio de Node.js y no es directamente comparable con el benchmark Java.
-- La auditoria AST integrada utiliza TypeScript 5.9.3. La concordancia AST-Java representa acuerdo entre extractores bajo un alcance alineado, no exactitud absoluta.
+- El manuscrito describe el benchmark Java como ejecutado en Windows con JDK 24. El modelo exacto de CPU, la compilacion de Windows y la memoria disponible no quedaron registrados.
+- El benchmark separado de Madge y dependency-cruiser usa Node.js v22.23.5 en Windows x64, cinco repeticiones y medianas. Incluye el inicio de Node.js y no es directamente comparable con el benchmark Java.
+- La comparacion AST-Java alineada registra 5,117 aristas coincidentes y cero diferencias. Esto expresa acuerdo entre extractores bajo el alcance alineado, no exactitud absoluta.
+- Las metricas Gini, concentracion top 10 % y umbrales de 10/25/50 % se pueden recalcular con scripts/recalcular_metricas_alcanzabilidad.py a partir de los grafos Java de referencia.
+- Los nombres y rutas de los módulos de entrada de la Tabla 6 se incluyen en tablas/entry_modules_table6.csv dentro del ZIP suplementario.
+- Las métricas de Gini, concentración top 10 % y umbrales de 10/25/50 % se recalcularon desde los ocho grafos de referencia; la ejecución del script reproduce el CSV incluido.
+- La auditoría AST–Java incluye archivos por repositorio y comparación detallada; la coincidencia de 5,117 aristas se interpreta como acuerdo bajo alcance alineado, no como exactitud absoluta.
 
 NOTA
-Este archivo resume el protocolo descrito en el manuscrito. No sustituye los CSV crudos, registros de ejecucion ni identificacion de commits de los ocho repositorios fuente.
+Los tiempos de archivos JSON procedentes de otras ejecuciones pueden diferir de la Tabla 8. No deben mezclarse corridas. Para la Tabla 8, use exclusivamente tablas/benchmark_java.csv del ZIP suplementario actualizado.
+
+- La licencia MIT aplica solo al código propio; las licencias de los repositorios fuente y herramientas de terceros se mantienen separadas.
+- Los metadatos para Zenodo están preparados en .zenodo.json; no existe DOI hasta que el depósito se publique desde una cuenta autenticada.

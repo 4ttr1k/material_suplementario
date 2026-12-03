@@ -1,0 +1,26 @@
+MATERIAL SUPLEMENTARIO VALIDADO
+
+Contenido
+- comparacion_json/: salidas JSON de Madge y dependency-cruiser para los ocho repositorios.
+- grafos_java_referencia/: grafos de referencia exportados por la aplicación Java.
+- tablas/resumen_comparacion_herramientas.csv: tiempos medianos corregidos (5 repeticiones) y conteos de comparación.
+- tablas/benchmark_java.csv: resultados Java usados en la Tabla 8 del manuscrito.
+
+Entorno y protocolo
+- Madge 8.0.0; dependency-cruiser 18.6.0.
+- Los análisis de CLI se ejecutaron en Windows x64 con Node.js v22.23.5; cada tiempo es la mediana de cinco repeticiones e incluye el arranque de Node.js.
+- Para dependency-cruiser, el CSV usa los tiempos del archivo resumen_dependency_cruiser.csv de la última ejecución validada. No se reutilizan los tiempos antiguos de dependency-cruiser incluidos en resumen_tiempos.csv.
+- Los JSON de dependency-cruiser conservan la salida completa. Los conteos raw dentro de la carpeta analizada pueden incluir archivos .d.ts que la aplicación Java excluye. Al excluir .d.ts y conservar solo dependencias internas resueltas dentro de la carpeta analizada, los conjuntos de nodos y aristas coinciden exactamente con Java en los ocho proyectos.
+- Madge produjo grafos utilizables para express, axios, execa, eslint y webpack. Los JSON de redux, zustand y vue-runtime-core están vacíos; se consideran no disponibles, no como evidencia de ausencia de dependencias.
+- Los Jaccard de Madge presentados en el manuscrito comparan la salida completa de Madge con el grafo Java; las diferencias pueden incluir archivos fuera del alcance JS/TS de la aplicación.
+- Los resultados de ciclos de Madge son rutas, no cantidades de módulos únicos ni de componentes fuertemente conexas. En webpack: 438 rutas, 459 módulos distintos; referencia Java/Tarjan: 620 módulos cíclicos.
+- El benchmark Java usa 10 calentamientos y 30 ejecuciones medidas. El payload de matriz es una estimación teórica n*n bytes; los bytes asignados por ThreadMXBean no son memoria pico ni RSS.
+
+Repositorios y commits
+Express 43fca52d; Axios 9f0f4ddf; Redux 67a2f960; Zustand 9fed2eb2; Vue core 942d307f; Execa 6f856d55; ESLint 48207902; Webpack c5f31ab4.
+
+Puntos de entrada
+Las rutas exactas de los módulos seleccionados para la Tabla 6 están en `tablas/entry_modules_table6.csv` y se explican en `ENTRY_POINTS.md`.
+
+Limitaciones
+La comparación es estática y depende de las reglas de resolución y del alcance de cada herramienta. No demuestra causalidad entre una dependencia y un fallo.

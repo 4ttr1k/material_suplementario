@@ -1,0 +1,41 @@
+CONCORDANCIA ENTRE AST Y GRAFOS JAVA — OCHO REPOSITORIOS
+
+Archivos:
+- resumen_concordancia_AST_Java.csv: métricas agregadas por repositorio.
+- detalle_concordancia_AST_Java.csv: resultado de cada par dirigido.
+- Concordancia_AST_Java_8_Repositorios.xlsx: resumen y detalle en hojas separadas.
+
+Método:
+1. Se consideraron únicamente declaraciones AST marcadas como relativas y resueltas.
+2. Se restringieron origen y destino al mismo ámbito funcional usado por el grafo Java:
+   Express: lib/
+   Axios: lib/
+   Redux: src/
+   Zustand: src/
+   Vue (core): packages/runtime-core/src/
+   Execa: lib/
+   ESLint: lib/
+   Webpack: lib/
+3. Se eliminó el prefijo del ámbito y se compararon pares dirigidos únicos (origen, destino)
+   del AST con las aristas del CSV Java.
+
+Resultado:
+- Pares únicos AST dentro del ámbito: 5,117
+- Aristas Java: 5,117
+- Pares coincidentes: 5,117
+- Solo AST: 0
+- Solo Java: 0
+- Jaccard agregado: 1.000 (100 %)
+
+Interpretación y limitación importante:
+Este resultado demuestra concordancia entre las dos extracciones después de alinear sus
+ámbitos y normalizar las rutas. NO demuestra por sí solo que ambos métodos tengan 100 %
+de precisión o recall frente a todas las dependencias reales del software, ni constituye
+una validación externa independiente. Los dos procesos pueden compartir supuestos o
+limitaciones. La auditoría AST documenta limitaciones como alias de tsconfig y package
+exports no resueltos, imports calculados y llamadas require/import no literales no
+inventariadas. Por ello, en el artículo debe describirse como concordancia entre métodos
+de extracción, no como exactitud absoluta o ground truth.
+
+Las filas de "AST_resueltas_en_ambito" cuentan declaraciones resueltas dentro del ámbito;
+"Pares_unicos_AST" elimina duplicados de pares origen-destino antes de compararlos.

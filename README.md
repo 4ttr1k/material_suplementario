@@ -1,67 +1,55 @@
-﻿# Dependencias críticas en proyectos de software
+# Dependencias críticas en proyectos de software
 
 Aplicación Java para analizar grafos dirigidos de dependencias JavaScript/TypeScript mediante DFS, Tarjan y Warshall. Incluye auditoría AST complementaria con TypeScript Compiler API.
 
 ## Requisitos
 - JDK 17 o superior (el benchmark Java del manuscrito se ejecutó con JDK 24).
 - Node.js 18 o superior; TypeScript 5.9.3.
-- Eclipse, NetBeans u otro IDE Java.
+- Eclipse u otro IDE Java.
 - Internet durante la instalación inicial de TypeScript.
 
 ## Estructura
 - `src/`: código fuente Java.
 - `examples/`: ejemplos.
 - `ast-audit/`: auditoría AST.
-- `resultados/ast/`: resultados AST.
-- `resultados/java/`: resultados Java.
-- `resultados/concordancia/`: comparación AST-Java.
+- `resultados/`: salidas originales del flujo Java/AST.
 - `repositorios_fuente/`: copias de los ocho proyectos analizados.
+- `suplementos/Material_suplementario_validado_actualizado.zip`: grafos JSON, salidas de Madge y dependency-cruiser, benchmark Java, métricas de alcanzabilidad, lista explícita de entradas de la Tabla 6 y auditoría AST–Java.
 - `scripts/`: automatización.
 - `INSTALAR_AST.bat`: instala TypeScript.
 - `run.bat`: lanzador de Windows.
-- `FUENTES.md`: enlaces y commits de los repositorios originales.
+- `FUENTES.md`: enlaces y commits completos de los repositorios originales.
 
 ## Ejecutar la aplicación
-Abra el proyecto en Eclipse o NetBeans y ejecute `pe.utp.dependencias.Main` como Java Application. En Windows también puede utilizar `run.bat`.
+Abra el proyecto Eclipse y ejecute `pe.utp.dependencias.Main` como Java Application. En Windows también puede utilizar `run.bat`.
 
-## Auditoría AST desde Java
+## Auditoría AST
 1. Ejecute `INSTALAR_AST.bat` una vez.
 2. Abra la aplicación Java.
 3. Pulse **Auditoría AST**.
-4. Seleccione la raíz del repositorio JavaScript/TypeScript.
-5. Consulte `ast-results/ast_summary.json` y `ast-results/ast_imports.csv` dentro de la carpeta seleccionada.
+4. Seleccione la raíz de un repositorio JavaScript/TypeScript.
+5. Consulte `ast-results/ast_summary.json` y `ast-results/ast_imports.csv`.
 
-El AST recorre los archivos JS/TS bajo la raíz seleccionada y excluye `node_modules`, `.git`, `dist`, `coverage`, carpetas de pruebas, `.d.ts` y archivos `.test`/`.spec`. Reconoce import/export, import-equals, `require()` literal e `import()` literal. No resuelve aliases de `tsconfig`, `package exports` ni imports calculados.
+La auditoría usa TypeScript Compiler API. Reconoce import/export, import-equals, `require()` literal e `import()` literal; no resuelve aliases de `tsconfig`, `package exports` ni imports calculados. La comparación AST-Java se interpreta como acuerdo entre extractores bajo alcance alineado, no como exactitud absoluta.
 
-## Benchmark de los ocho proyectos
-Compile el proyecto y ejecute:
+## Benchmark Java
+El protocolo descrito en el manuscrito usa 10 calentamientos y 30 ejecuciones medidas, reportando medianas. Los valores de la Tabla 8 están en `suplementos/Material_suplementario_validado_actualizado.zip`, en `tablas/benchmark_java.csv`.
 
-```bash
-java -Xms512m -Xmx4g -cp bin pe.utp.dependencias.BenchmarkRunner RUTA_A_REPOS
-```
+Para regenerar los grafos de referencia desde las copias locales, ejecute `Generar_Grafos_Java_8_Repositorios_PORTABLE.ps1` desde la raíz del repositorio. Por defecto utiliza `repositorios_fuente/` y escribe en `resultados/reproducibilidad_java/`. Revise `resumen_validacion_grafos.csv` antes de afirmar que la reproducción coincide.
 
-La ruta debe contener las carpetas `express`, `axios`, `redux`, `zustand`, `core`, `execa`, `eslint` y `webpack` con los commits fijados en `FUENTES.md`. El benchmark imprime una línea CSV por proyecto.
+## Datos comparativos
+El ZIP suplementario contiene:
+- `tablas/resumen_comparacion_herramientas.csv`: medianas de cinco repeticiones para Madge y dependency-cruiser.
+- `comparacion_json/`: salidas JSON de ambas herramientas.
+- `grafos_java_referencia/`: grafos de referencia Java.
+- `tablas/metricas_alcanzabilidad_recalculadas.csv` y `scripts/recalcular_metricas_alcanzabilidad.py`: reproducción de Gini, top 10 % y umbrales de criticidad.
 
-## Alcances
-- **Auditoría AST:** raíz del repositorio, aplicando las exclusiones anteriores.
-- **Grafo Java del estudio:** directorio de código delimitado por proyecto (`lib/`, `src/` o `packages/runtime-core/src/`).
-
-Los conteos AST y Java solo deben compararse tras alinear el ámbito y normalizar las rutas. La concordancia AST-Java es acuerdo entre extractores dentro del alcance evaluado; no demuestra exactitud absoluta.
-
-## Algoritmos y medición
-DFS detecta aristas de retorno; Tarjan identifica componentes fuertemente conexas; Warshall calcula la clausura transitiva.
-
-El benchmark Java usa 10 calentamientos y 30 mediciones y reporta medianas. El tiempo DFS incluye el recorrido DFS para aristas de retorno y Tarjan para identificar los vértices pertenecientes a componentes cíclicas. Warshall se mide por separado.
-
-El payload teórico de la matriz y los bytes asignados durante Warshall no equivalen al consumo total ni al pico de memoria JVM/RSS.
-
-El manuscrito describe el benchmark Java como ejecutado en Windows con JDK 24. El benchmark separado de Madge y dependency-cruiser se describe con Node.js v22.23.5 en Windows x64, cinco repeticiones y medianas. Incluye el inicio de Node.js y no es directamente comparable con el benchmark Java.
-
-## Repositorios fuente
-Se incluyen los ocho proyectos utilizados en el estudio dentro de `repositorios_fuente/`. Sus versiones están identificadas mediante los commits SHA documentados en `FUENTES.md`.
-
-## Resultados
-El estudio incluye Express, Axios, Redux, Zustand, Vue Runtime Core, Execa, ESLint y Webpack: 1,504 módulos y 5,117 aristas Java en total. Los resultados disponibles se encuentran en `resultados/`.
+Los tiempos CLI incluyen el arranque de Node.js y no son directamente comparables con el benchmark Java. No se midió memoria pico. Los nombres y rutas de los módulos de entrada de la Tabla 6 están documentados en `tablas/entry_modules_table6.csv` dentro del ZIP suplementario. La concordancia AST–Java expresa acuerdo entre extractores bajo alcance alineado, no exactitud absoluta.
 
 ## Limitaciones
-El extractor Java es léxico, no un parser completo. El AST tampoco resuelve todos los mecanismos de dependencias. La alcanzabilidad estática no demuestra que un cambio cause fallos ni que un módulo inaccesible sea código muerto.
+El extractor Java es léxico, no un parser completo. La alcanzabilidad estática no demuestra que un cambio cause fallos ni que un módulo inaccesible sea código muerto.
+
+## Licencia y citación
+- `LICENSE` aplica únicamente al código y documentación originales del proyecto.
+- Las licencias de los ocho repositorios fuente y demás herramientas de terceros se mantienen por separado; véase `THIRD_PARTY_NOTICES.md`.
+- `CITATION.cff` y `.zenodo.json` contienen metadatos de citación y depósito. El DOI se añadirá después de publicar una versión en Zenodo.

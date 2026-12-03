@@ -1,0 +1,23 @@
+{
+  "tool": "TypeScript Compiler API",
+  "typescriptVersion": "5.9.3",
+  "root": "C:\\Users\\PC\\Downloads\\repos\\repos\\eslint",
+  "scope": "JS/TS source files; excludes node_modules, .git, dist, coverage, test directories, .d.ts, .test and .spec files",
+  "limitations": [
+    "No tsconfig path-alias or package-exports resolution",
+    "Computed imports and non-literal require/import calls are not inventoried",
+    "Relative resolution uses extensions and index files listed in audit.js",
+    "This audit is not a complete runtime dependency oracle"
+  ],
+  "filesParsed": 474,
+  "declarations": 965,
+  "relative": 732,
+  "resolved": 714,
+  "unresolved": 18,
+  "external": 233,
+  "typeOnly": 0,
+  "dynamicImport": 3,
+  "require": 950,
+  "reexport": 0,
+  "importEquals": 0
+}

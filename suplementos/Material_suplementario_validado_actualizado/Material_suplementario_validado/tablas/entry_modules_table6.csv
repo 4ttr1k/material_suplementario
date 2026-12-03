@@ -1,0 +1,9 @@
+﻿project,selected_entry_modules_count,entry_modules_repository_relative_paths,selection_basis
+express,1,lib/express.js,Selected from package public entry structure (package.json/main and documented entry).
+axios,2,lib/axios.js; lib/adapters/http.js,Selected from package main/exports and documented entry structure.
+redux,1,src/index.ts,Selected from package public entry structure.
+zustand,6,src/index.ts; src/middleware.ts; src/react.ts; src/shallow.ts; src/traditional.ts; src/vanilla.ts,Six top-level source files exposed by the package exports map.
+vue-runtime-core,1,packages/runtime-core/src/index.ts,Selected from package public entry structure.
+execa,6,lib/methods/create.js; lib/methods/node.js; lib/methods/script.js; lib/ipc/methods.js; lib/methods/command.js; lib/return/final-error.js,The six relative modules imported directly by the repository root index.js at the pinned revision.
+eslint,4,lib/api.js; lib/config-api.js; lib/unsupported-api.js; lib/universal.js,Selected from package public entry structure and documented API entry points.
+webpack,1,lib/index.js,Selected from package public entry structure.

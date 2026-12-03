@@ -1,0 +1,9 @@
+﻿Proyecto,Archivos con imports AST,Declaraciones AST,Imports relativos resueltos AST,Aristas AST únicas (incluye JSON),Duplicados AST eliminados al deduplicar,Aristas Java,Coincidencias exactas AST-Java,AST fuera de alcance: JSON,AST fuera de alcance: otros archivos,Aristas Java sin correspondencia AST,Jaccard bruto antes de filtrar alcance,Jaccard dentro del alcance compartido,Precisión dentro del alcance compartido,Recall dentro del alcance compartido,F1 dentro del alcance compartido
+express,6,57,11,6,5,6,6,0,0,0,1,1,1,1,1
+axios,50,206,184,184,0,184,184,0,0,0,1,1,1,1,1
+redux,9,39,39,38,1,38,38,0,0,0,1,1,1,1,1
+zustand,13,30,23,21,2,21,21,0,0,0,1,1,1,1,1
+vue-runtime-core,63,569,481,444,37,444,444,0,0,0,1,1,1,1,1
+execa,97,412,300,300,0,300,300,0,0,0,1,1,1,1,1
+eslint,269,797,675,674,1,664,664,6,4,0,0.9851632047477745,1,1,1,1
+webpack,723,3914,3714,3543,171,3460,3460,40,43,0,0.9765735252610782,1,1,1,1

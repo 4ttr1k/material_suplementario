@@ -1,0 +1,23 @@
+{
+  "tool": "TypeScript Compiler API",
+  "typescriptVersion": "5.9.3",
+  "root": "C:\\Users\\PC\\Downloads\\repos\\repos\\webpack",
+  "scope": "JS/TS source files; excludes node_modules, .git, dist, coverage, test directories, .d.ts, .test and .spec files",
+  "limitations": [
+    "No tsconfig path-alias or package-exports resolution",
+    "Computed imports and non-literal require/import calls are not inventoried",
+    "Relative resolution uses extensions and index files listed in audit.js",
+    "This audit is not a complete runtime dependency oracle"
+  ],
+  "filesParsed": 1423,
+  "declarations": 4662,
+  "relative": 4097,
+  "resolved": 3981,
+  "unresolved": 116,
+  "external": 565,
+  "typeOnly": 0,
+  "dynamicImport": 42,
+  "require": 4388,
+  "reexport": 25,
+  "importEquals": 0
+}

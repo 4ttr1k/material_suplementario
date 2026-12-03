@@ -1,0 +1,9 @@
+﻿Proyecto,DFS_Tarjan_ms,Warshall_ms,Analisis_total_ms,Payload_matriz_teorico_bytes,Bytes_asignados_durante_Warshall
+Express,0.027,0.006,0.097,36,656
+Axios,0.115,0.173,0.439,5329,13328
+Redux,0.022,0.002,0.054,289,1552
+Zustand,0.006,0.001,0.024,225,1240
+Vue runtime-core,0.079,0.108,0.287,4225,12912
+Execa,0.042,0.093,0.26,12100,20984
+ESLint,0.573,1.375,4.133,151321,175600
+Webpack,0.658,21.5,23.091,687241,769376

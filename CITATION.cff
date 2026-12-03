@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software or supplementary material, please cite the associated research article and this repository snapshot."
+title: "Supplementary Material: Detecting Critical Dependencies in Software Projects Using DFS and Warshall's Algorithm"
+version: 1.0.0
+date-released: 2026-12-03
+repository-code: https://github.com/4ttr1k/material_suplementario
+license: MIT
+authors:
+  - family-names: "Cámara"
+    given-names: "José Luis Cuya"
+    affiliation: "Software Engineering Program, Universidad Tecnológica del Perú (UTP), Lima, Peru"
+  - family-names: "Villanueva"
+    given-names: "Andy"
+    affiliation: "Software Engineering Program, Universidad Tecnológica del Perú (UTP), Lima, Peru"
+  - family-names: "Sullca"
+    given-names: "Carlos Miranda"
+    affiliation: "Software Engineering Program, Universidad Tecnológica del Perú (UTP), Lima, Peru"
+keywords:
+  - software dependencies
+  - dependency graphs
+  - cycle detection
+  - depth-first search
+  - transitive closure
+  - change impact analysis

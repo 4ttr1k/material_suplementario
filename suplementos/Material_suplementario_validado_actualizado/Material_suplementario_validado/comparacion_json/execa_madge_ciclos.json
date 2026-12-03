@@ -1,0 +1,35 @@
+﻿[
+  [
+    "ipc/forward.js",
+    "ipc/incoming.js",
+    "ipc/graceful.js"
+  ],
+  [
+    "ipc/send.js",
+    "ipc/outgoing.js",
+    "ipc/strict.js",
+    "ipc/forward.js",
+    "ipc/incoming.js",
+    "ipc/graceful.js"
+  ],
+  [
+    "ipc/outgoing.js",
+    "ipc/strict.js",
+    "ipc/forward.js",
+    "ipc/incoming.js"
+  ],
+  [
+    "ipc/strict.js",
+    "ipc/forward.js",
+    "ipc/incoming.js"
+  ],
+  [
+    "ipc/outgoing.js",
+    "ipc/strict.js"
+  ],
+  [
+    "ipc/send.js",
+    "ipc/outgoing.js",
+    "ipc/strict.js"
+  ]
+]

@@ -1,0 +1,17 @@
+﻿{
+  "application.js": [
+    "utils.js",
+    "view.js"
+  ],
+  "express.js": [
+    "application.js",
+    "request.js",
+    "response.js"
+  ],
+  "request.js": [],
+  "response.js": [
+    "utils.js"
+  ],
+  "utils.js": [],
+  "view.js": []
+}

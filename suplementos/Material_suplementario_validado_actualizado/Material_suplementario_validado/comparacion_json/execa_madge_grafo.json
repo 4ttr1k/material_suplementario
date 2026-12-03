@@ -1,0 +1,492 @@
+﻿{
+  "arguments/command-file.js": [],
+  "arguments/command.js": [
+    "arguments/escape.js",
+    "arguments/specific.js",
+    "return/duration.js",
+    "verbose/info.js",
+    "verbose/start.js"
+  ],
+  "arguments/cwd.js": [
+    "arguments/file-url.js"
+  ],
+  "arguments/encoding-option.js": [],
+  "arguments/escape.js": [],
+  "arguments/fd-options.js": [
+    "arguments/specific.js"
+  ],
+  "arguments/file-url.js": [],
+  "arguments/options.js": [
+    "arguments/command-file.js",
+    "arguments/cwd.js",
+    "arguments/encoding-option.js",
+    "arguments/file-url.js",
+    "arguments/specific.js",
+    "ipc/ipc-input.js",
+    "methods/node.js",
+    "terminate/cancel.js",
+    "terminate/graceful.js",
+    "terminate/kill.js",
+    "terminate/signal.js",
+    "terminate/timeout.js",
+    "utils/options.js"
+  ],
+  "arguments/shell.js": [],
+  "arguments/specific.js": [
+    "utils/options.js",
+    "utils/standard-stream.js"
+  ],
+  "convert/add.js": [
+    "convert/concurrent.js",
+    "convert/duplex.js",
+    "convert/iterable.js",
+    "convert/readable.js",
+    "convert/web.js",
+    "convert/writable.js"
+  ],
+  "convert/concurrent.js": [
+    "utils/deferred.js"
+  ],
+  "convert/duplex.js": [
+    "arguments/encoding-option.js",
+    "arguments/fd-options.js",
+    "convert/concurrent.js",
+    "convert/readable.js",
+    "convert/writable.js",
+    "utils/options.js"
+  ],
+  "convert/iterable.js": [
+    "arguments/encoding-option.js",
+    "arguments/fd-options.js",
+    "io/iterate.js",
+    "utils/options.js"
+  ],
+  "convert/readable.js": [
+    "arguments/encoding-option.js",
+    "arguments/fd-options.js",
+    "convert/concurrent.js",
+    "convert/shared.js",
+    "io/iterate.js",
+    "utils/deferred.js",
+    "utils/options.js"
+  ],
+  "convert/shared.js": [
+    "resolve/wait-stream.js"
+  ],
+  "convert/web.js": [],
+  "convert/writable.js": [
+    "arguments/fd-options.js",
+    "convert/concurrent.js",
+    "convert/shared.js",
+    "resolve/wait-stream.js",
+    "utils/options.js"
+  ],
+  "io/contents.js": [
+    "io/iterate.js",
+    "io/max-buffer.js",
+    "io/strip-newline.js",
+    "utils/uint-array.js",
+    "verbose/output.js"
+  ],
+  "io/input-sync.js": [
+    "arguments/encoding-option.js",
+    "stdio/type.js",
+    "transform/generator.js",
+    "utils/uint-array.js"
+  ],
+  "io/iterate.js": [
+    "transform/encoding-transform.js",
+    "transform/run-sync.js",
+    "transform/split.js"
+  ],
+  "io/max-buffer.js": [
+    "arguments/specific.js",
+    "utils/standard-stream.js"
+  ],
+  "io/output-async.js": [
+    "io/pipeline.js",
+    "stdio/type.js",
+    "utils/max-listeners.js",
+    "utils/standard-stream.js"
+  ],
+  "io/output-sync.js": [
+    "io/max-buffer.js",
+    "stdio/duplicate.js",
+    "stdio/type.js",
+    "transform/generator.js",
+    "transform/split.js",
+    "utils/uint-array.js",
+    "verbose/output.js"
+  ],
+  "io/pipeline.js": [
+    "utils/standard-stream.js"
+  ],
+  "io/strip-newline.js": [],
+  "ipc/array.js": [],
+  "ipc/buffer-messages.js": [
+    "arguments/specific.js",
+    "io/max-buffer.js",
+    "ipc/get-each.js",
+    "verbose/ipc.js"
+  ],
+  "ipc/forward.js": [
+    "ipc/incoming.js",
+    "ipc/reference.js"
+  ],
+  "ipc/get-each.js": [
+    "ipc/forward.js",
+    "ipc/reference.js",
+    "ipc/validation.js",
+    "utils/options.js"
+  ],
+  "ipc/get-one.js": [
+    "ipc/forward.js",
+    "ipc/reference.js",
+    "ipc/validation.js",
+    "utils/options.js"
+  ],
+  "ipc/graceful.js": [
+    "ipc/forward.js",
+    "ipc/send.js",
+    "ipc/validation.js"
+  ],
+  "ipc/incoming.js": [
+    "ipc/graceful.js",
+    "ipc/outgoing.js",
+    "ipc/reference.js",
+    "ipc/strict.js"
+  ],
+  "ipc/ipc-input.js": [
+    "ipc/send.js"
+  ],
+  "ipc/methods.js": [
+    "ipc/get-each.js",
+    "ipc/get-one.js",
+    "ipc/graceful.js",
+    "ipc/send.js"
+  ],
+  "ipc/outgoing.js": [
+    "arguments/specific.js",
+    "ipc/strict.js",
+    "utils/deferred.js"
+  ],
+  "ipc/reference.js": [],
+  "ipc/send.js": [
+    "ipc/outgoing.js",
+    "ipc/strict.js",
+    "ipc/validation.js",
+    "utils/options.js"
+  ],
+  "ipc/strict.js": [
+    "ipc/forward.js",
+    "ipc/outgoing.js",
+    "ipc/send.js",
+    "ipc/validation.js",
+    "utils/deferred.js",
+    "utils/max-listeners.js"
+  ],
+  "ipc/validation.js": [],
+  "methods/bind.js": [
+    "arguments/specific.js"
+  ],
+  "methods/command.js": [],
+  "methods/create.js": [
+    "methods/bind.js",
+    "methods/main-async.js",
+    "methods/main-sync.js",
+    "methods/parameters.js",
+    "methods/template.js"
+  ],
+  "methods/main-async.js": [
+    "arguments/command.js",
+    "arguments/fd-options.js",
+    "arguments/options.js",
+    "arguments/shell.js",
+    "convert/add.js",
+    "io/output-async.js",
+    "io/strip-newline.js",
+    "ipc/methods.js",
+    "ipc/outgoing.js",
+    "methods/promise.js",
+    "pipe/setup.js",
+    "resolve/all-async.js",
+    "resolve/wait-subprocess.js",
+    "return/early-error.js",
+    "return/reject.js",
+    "return/result.js",
+    "stdio/handle-async.js",
+    "terminate/cleanup.js",
+    "terminate/kill-descendants.js",
+    "terminate/kill.js",
+    "utils/deferred.js"
+  ],
+  "methods/main-sync.js": [
+    "arguments/command.js",
+    "arguments/options.js",
+    "arguments/shell.js",
+    "io/input-sync.js",
+    "io/max-buffer.js",
+    "io/output-sync.js",
+    "io/strip-newline.js",
+    "resolve/all-sync.js",
+    "resolve/exit-sync.js",
+    "return/reject.js",
+    "return/result.js",
+    "stdio/handle-sync.js"
+  ],
+  "methods/node.js": [
+    "arguments/file-url.js"
+  ],
+  "methods/parameters.js": [
+    "arguments/file-url.js"
+  ],
+  "methods/promise.js": [],
+  "methods/script.js": [],
+  "methods/template.js": [
+    "arguments/escape.js",
+    "return/final-error.js",
+    "utils/type-name.js",
+    "utils/uint-array.js"
+  ],
+  "pipe/abort.js": [
+    "pipe/streaming.js",
+    "pipe/throw.js"
+  ],
+  "pipe/pipe-arguments.js": [
+    "arguments/fd-options.js",
+    "arguments/file-url.js",
+    "methods/parameters.js",
+    "return/duration.js",
+    "utils/abort-signal.js",
+    "utils/options.js"
+  ],
+  "pipe/sequence.js": [],
+  "pipe/setup.js": [
+    "arguments/fd-options.js",
+    "convert/concurrent.js",
+    "convert/iterable.js",
+    "convert/readable.js",
+    "convert/web.js",
+    "ipc/get-each.js",
+    "ipc/get-one.js",
+    "pipe/abort.js",
+    "pipe/pipe-arguments.js",
+    "pipe/sequence.js",
+    "pipe/streaming.js",
+    "pipe/throw.js"
+  ],
+  "pipe/streaming.js": [
+    "io/pipeline.js",
+    "utils/max-listeners.js"
+  ],
+  "pipe/throw.js": [
+    "io/pipeline.js",
+    "return/result.js"
+  ],
+  "resolve/all-async.js": [
+    "io/contents.js",
+    "resolve/stdio.js",
+    "utils/standard-stream.js"
+  ],
+  "resolve/all-sync.js": [
+    "io/strip-newline.js",
+    "transform/split.js",
+    "utils/uint-array.js"
+  ],
+  "resolve/exit-async.js": [
+    "return/final-error.js"
+  ],
+  "resolve/exit-sync.js": [
+    "io/max-buffer.js",
+    "resolve/exit-async.js",
+    "return/final-error.js"
+  ],
+  "resolve/stdio.js": [
+    "io/contents.js",
+    "resolve/wait-stream.js"
+  ],
+  "resolve/wait-stream.js": [],
+  "resolve/wait-subprocess.js": [
+    "io/contents.js",
+    "ipc/buffer-messages.js",
+    "ipc/ipc-input.js",
+    "resolve/all-async.js",
+    "resolve/exit-async.js",
+    "resolve/stdio.js",
+    "resolve/wait-stream.js",
+    "stdio/type.js",
+    "terminate/cancel.js",
+    "terminate/graceful.js",
+    "terminate/timeout.js",
+    "utils/standard-stream.js"
+  ],
+  "return/duration.js": [],
+  "return/early-error.js": [
+    "return/reject.js",
+    "return/result.js",
+    "stdio/handle.js"
+  ],
+  "return/final-error.js": [],
+  "return/message.js": [
+    "arguments/cwd.js",
+    "arguments/escape.js",
+    "io/max-buffer.js",
+    "return/final-error.js",
+    "terminate/signal.js",
+    "utils/uint-array.js"
+  ],
+  "return/reject.js": [
+    "verbose/complete.js"
+  ],
+  "return/result.js": [
+    "resolve/all-sync.js",
+    "return/duration.js",
+    "return/final-error.js",
+    "return/message.js",
+    "terminate/signal.js"
+  ],
+  "stdio/direction.js": [
+    "stdio/type.js"
+  ],
+  "stdio/duplicate.js": [
+    "stdio/type.js"
+  ],
+  "stdio/handle-async.js": [
+    "arguments/encoding-option.js",
+    "io/input-sync.js",
+    "stdio/handle.js",
+    "stdio/type.js",
+    "transform/generator.js"
+  ],
+  "stdio/handle-sync.js": [
+    "stdio/handle.js",
+    "stdio/type.js",
+    "utils/uint-array.js"
+  ],
+  "stdio/handle.js": [
+    "stdio/direction.js",
+    "stdio/duplicate.js",
+    "stdio/input-option.js",
+    "stdio/native.js",
+    "stdio/stdio-option.js",
+    "stdio/type.js",
+    "transform/normalize.js",
+    "transform/object-mode.js",
+    "utils/options.js",
+    "utils/standard-stream.js"
+  ],
+  "stdio/input-option.js": [
+    "stdio/type.js",
+    "utils/uint-array.js"
+  ],
+  "stdio/native.js": [
+    "arguments/fd-options.js",
+    "utils/standard-stream.js",
+    "utils/uint-array.js"
+  ],
+  "stdio/stdio-option.js": [
+    "ipc/array.js",
+    "stdio/type.js",
+    "utils/standard-stream.js",
+    "utils/type-name.js",
+    "verbose/values.js"
+  ],
+  "stdio/type.js": [
+    "utils/options.js",
+    "utils/uint-array.js"
+  ],
+  "terminate/cancel.js": [
+    "utils/abort-signal.js"
+  ],
+  "terminate/cleanup.js": [],
+  "terminate/graceful.js": [
+    "ipc/graceful.js",
+    "terminate/kill.js",
+    "utils/abort-signal.js"
+  ],
+  "terminate/kill-descendants.js": [],
+  "terminate/kill.js": [
+    "return/final-error.js",
+    "terminate/signal.js",
+    "terminate/timeout.js"
+  ],
+  "terminate/signal.js": [],
+  "terminate/timeout.js": [
+    "return/final-error.js",
+    "utils/type-name.js"
+  ],
+  "transform/encoding-transform.js": [
+    "arguments/encoding-option.js",
+    "utils/uint-array.js"
+  ],
+  "transform/generator.js": [
+    "arguments/encoding-option.js",
+    "stdio/type.js",
+    "transform/encoding-transform.js",
+    "transform/run-async.js",
+    "transform/run-sync.js",
+    "transform/split.js",
+    "transform/validate.js"
+  ],
+  "transform/normalize.js": [
+    "arguments/encoding-option.js",
+    "stdio/type.js",
+    "transform/object-mode.js"
+  ],
+  "transform/object-mode.js": [
+    "stdio/type.js"
+  ],
+  "transform/run-async.js": [],
+  "transform/run-sync.js": [],
+  "transform/split.js": [
+    "arguments/encoding-option.js"
+  ],
+  "transform/validate.js": [
+    "utils/uint-array.js"
+  ],
+  "utils/abort-signal.js": [],
+  "utils/deferred.js": [],
+  "utils/max-listeners.js": [],
+  "utils/options.js": [],
+  "utils/standard-stream.js": [],
+  "utils/type-name.js": [],
+  "utils/uint-array.js": [],
+  "verbose/complete.js": [
+    "verbose/error.js",
+    "verbose/log.js",
+    "verbose/values.js"
+  ],
+  "verbose/custom.js": [
+    "verbose/values.js"
+  ],
+  "verbose/default.js": [],
+  "verbose/error.js": [
+    "verbose/log.js"
+  ],
+  "verbose/info.js": [
+    "verbose/values.js"
+  ],
+  "verbose/ipc.js": [
+    "verbose/log.js",
+    "verbose/values.js"
+  ],
+  "verbose/log.js": [
+    "arguments/escape.js",
+    "verbose/custom.js",
+    "verbose/default.js"
+  ],
+  "verbose/output.js": [
+    "arguments/encoding-option.js",
+    "stdio/type.js",
+    "utils/standard-stream.js",
+    "verbose/log.js",
+    "verbose/values.js"
+  ],
+  "verbose/start.js": [
+    "verbose/log.js",
+    "verbose/values.js"
+  ],
+  "verbose/values.js": [
+    "arguments/specific.js"
+  ]
+}

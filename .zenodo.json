@@ -1,0 +1,32 @@
+{
+  "upload_type": "software",
+  "title": "Supplementary Material: Detecting Critical Dependencies in Software Projects Using DFS and Warshall's Algorithm",
+  "creators": [
+    {
+      "name": "José Luis Cuya Cámara",
+      "affiliation": "Software Engineering Program, Universidad Tecnológica del Perú (UTP), Lima, Peru"
+    },
+    {
+      "name": "Andy Villanueva",
+      "affiliation": "Software Engineering Program, Universidad Tecnológica del Perú (UTP), Lima, Peru"
+    },
+    {
+      "name": "Carlos Miranda Sullca",
+      "affiliation": "Software Engineering Program, Universidad Tecnológica del Perú (UTP), Lima, Peru"
+    }
+  ],
+  "description": "Supplementary software and reproducibility package for the study Detecting Critical Dependencies in Software Projects Using Depth-First Search and Warshall’s Algorithm: Cycles, Reachability and Change Impact. Includes the Java application source, pinned source-repository references, reference dependency graphs, Madge and dependency-cruiser outputs, Java benchmark data, reachability metrics and reproduction script, explicit Table 6 entry-module list, and AST–Java audit outputs. The reported AST–Java comparison expresses agreement between extractors under aligned scope, not accuracy against a manually labelled ground truth. Third-party source repositories retain their own licenses.",
+  "access_right": "open",
+  "license": "MIT",
+  "version": "1.0.0",
+  "keywords": [
+    "software dependencies",
+    "dependency graphs",
+    "cycle detection",
+    "depth-first search",
+    "transitive closure",
+    "change impact analysis",
+    "JavaScript",
+    "TypeScript"
+  ]
+}
