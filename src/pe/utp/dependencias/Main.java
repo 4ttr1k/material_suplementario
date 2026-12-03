@@ -27,11 +27,12 @@ public class Main extends JFrame {
 
         JPanel actions=new JPanel(new FlowLayout(FlowLayout.LEFT));
         JButton folder=new JButton("Analizar carpeta JS/TS");
+        JButton ast=new JButton("Auditoría AST");
         JButton edgeFile=new JButton("Importar grafo CSV/TXT");
         JButton analyze=new JButton("Ejecutar análisis");
         JButton impact=new JButton("Consultar impacto");
         JButton export=new JButton("Exportar resultados");
-        actions.add(folder);actions.add(edgeFile);actions.add(analyze);actions.add(new JLabel("Módulo:"));actions.add(moduleBox);actions.add(impact);actions.add(export);
+        actions.add(folder);actions.add(ast);actions.add(edgeFile);actions.add(analyze);actions.add(new JLabel("Módulo:"));actions.add(moduleBox);actions.add(impact);actions.add(export);
         JPanel top=new JPanel(new BorderLayout(4,8)); top.add(heading,BorderLayout.NORTH); top.add(actions,BorderLayout.SOUTH);
         root.add(top,BorderLayout.NORTH);
 
@@ -44,6 +45,7 @@ public class Main extends JFrame {
         root.add(status,BorderLayout.SOUTH);
 
         folder.addActionListener(e->chooseFolder());
+        ast.addActionListener(e->runAstAudit());
         edgeFile.addActionListener(e->chooseEdgeFile());
         analyze.addActionListener(e->runAnalysis());
         impact.addActionListener(e->showImpact());
@@ -55,6 +57,31 @@ public class Main extends JFrame {
             graph=io.fromSourceDirectory(c.getSelectedFile().toPath()); afterLoad("Carpeta analizada: "+c.getSelectedFile());
         }catch(Exception ex){error(ex);}
     }
+    private void runAstAudit(){
+        JFileChooser chooser=new JFileChooser();chooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
+        chooser.setDialogTitle("Seleccione la carpeta del repositorio JS/TS para auditar con AST");
+        if(chooser.showOpenDialog(this)!=JFileChooser.APPROVE_OPTION)return;
+        Path project=chooser.getSelectedFile().toPath();
+        try{
+            Path appDir=Path.of(System.getProperty("user.dir")).toAbsolutePath();
+            Path script=appDir.resolve("ast-audit").resolve("audit.js");
+            if(!Files.exists(script))throw new IOException("No se encontró el módulo AST: "+script+"\nEjecute la aplicación desde la carpeta raíz del proyecto.");
+            Path outputDir=project.resolve("ast-results");
+            ProcessBuilder pb=new ProcessBuilder("node",script.toString(),project.toString(),outputDir.toString());
+            pb.directory(appDir.toFile());pb.redirectErrorStream(true);
+            Process process=pb.start();
+            String log=new String(process.getInputStream().readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);
+            int exit=process.waitFor();
+            if(exit!=0)throw new IOException("Falló la auditoría AST. Compruebe Node.js y ejecute npm install dentro de ast-audit.\n\n"+log);
+            Path summary=outputDir.resolve("ast_summary.json");
+            output.setText("AUDITORÍA AST COMPLETADA\n========================\n\n"+log+
+                "\nArchivos generados:\n"+summary+"\n"+outputDir.resolve("ast_imports.csv")+
+                "\n\nNota: la resolución es relativa y no cubre aliases de tsconfig, package exports ni imports calculados.");
+            status.setText("Auditoría AST finalizada. Resultados guardados en "+outputDir);
+            JOptionPane.showMessageDialog(this,"Auditoría AST completada.\n\n"+summary+"\n"+outputDir.resolve("ast_imports.csv"));
+        }catch(Exception ex){error(ex);}
+    }
+
     private void chooseEdgeFile(){
         JFileChooser c=new JFileChooser();
         if(c.showOpenDialog(this)==JFileChooser.APPROVE_OPTION) try{
@@ -79,7 +106,7 @@ public class Main extends JFrame {
             s.append("Aristas de retorno encontradas por DFS: ").append(result.backEdges()).append("\n");
             s.append(String.format(Locale.US,"Dependientes por módulo — mediana: %.2f; media: %.2f; máximo: %d%n",result.medianDependents(),result.meanDependents(),result.maxDependents()));
             s.append(String.format(Locale.US,"Impacto — mediana: %.2f%%; máximo: %.2f%%%n",result.medianImpactPercent(),result.maxImpactPercent()));
-            s.append("Tiempos: mediana de 15 ejecuciones, después de 3 calentamientos\n");
+            s.append("Tiempos: mediana de 30 ejecuciones, después de 10 calentamientos\n");
             s.append(String.format(Locale.US,"Tiempo DFS (DFS + Tarjan): %.3f ms%nTiempo Warshall: %.3f ms%nTiempo total: %.3f ms%n",result.dfsNanos()/1e6,result.warshallNanos()/1e6,result.totalNanos()/1e6));
             s.append("Memoria teórica: payload booleano de la matriz (no es memoria total JVM): ").append(result.approximateMemoryBytes()).append(" bytes\n");
             s.append("Coincidencia de módulos cíclicos DFS/Warshall: ").append(result.dfsWarshallAgreement()?"SÍ":"NO").append("\n\n");
